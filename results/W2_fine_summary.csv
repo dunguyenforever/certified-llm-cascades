@@ -1,0 +1,34 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W2 CGA-WIKI two filters (all),400,PlanCert frontier K=8 hoeffding,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (all),400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (all),400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.8412,0.3326,0.575
+W2 CGA-WIKI two filters (all),400,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all),400,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.8909,0.0321,0.0025
+W2 CGA-WIKI two filters (all),400,PlanCert fixed-seq IUT,400,0.0025,0.0025,0.0004,0.014,0.8849,0.0333,0.0025
+W2 CGA-WIKI two filters (all),400,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.8461,0.3319,0.5825
+W2 CGA-WIKI two filters (all),400,B6 posterior,400,0.0675,0.0125,0.0468,0.0964,0.2937,0.0223,0.0
+W2 CGA-WIKI two filters (all),400,B4 even split,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (all),400,PlanCert frontier K=8 eb,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (all),400,B2 fixed,400,0.0,0.0,0.0,0.0095,0.3496,0.0,0.0
+W2 CGA-WIKI two filters (all),800,B2 fixed,400,0.0,0.0,0.0,0.0095,0.3496,0.0,0.0
+W2 CGA-WIKI two filters (all),800,PlanCert frontier K=8 hoeffding,400,0.0,0.0,0.0,0.0095,1.2451,0.0,1.0
+W2 CGA-WIKI two filters (all),800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.5468,0.0394,0.0
+W2 CGA-WIKI two filters (all),800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.5607,0.1688,0.0475
+W2 CGA-WIKI two filters (all),800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all),800,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.9936,0.0285,0.0
+W2 CGA-WIKI two filters (all),800,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.9891,0.0287,0.0
+W2 CGA-WIKI two filters (all),800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.5665,0.1868,0.0625
+W2 CGA-WIKI two filters (all),800,B6 posterior,400,0.115,0.016,0.0873,0.15,0.4004,0.0139,0.0
+W2 CGA-WIKI two filters (all),800,B4 even split,400,0.0,0.0,0.0,0.0095,1.1953,0.1114,0.8175
+W2 CGA-WIKI two filters (all),800,PlanCert frontier K=8 eb,400,0.0,0.0,0.0,0.0095,0.9109,0.2891,0.4075
+W2 CGA-WIKI two filters (all),1600,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.7148,0.0493,0.0
+W2 CGA-WIKI two filters (all),1600,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all),1600,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,1.2223,0.0257,0.0
+W2 CGA-WIKI two filters (all),1600,PlanCert fixed-seq IUT,400,0.0025,0.0025,0.0004,0.014,1.218,0.0244,0.0
+W2 CGA-WIKI two filters (all),1600,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.7117,0.0473,0.0
+W2 CGA-WIKI two filters (all),1600,B6 posterior,400,0.105,0.0153,0.0786,0.1389,0.6396,0.0093,0.0
+W2 CGA-WIKI two filters (all),1600,B4 even split,400,0.0,0.0,0.0,0.0095,0.8849,0.0328,0.0
+W2 CGA-WIKI two filters (all),1600,PlanCert frontier K=8 eb,400,0.0,0.0,0.0,0.0095,0.7618,0.0613,0.0025
+W2 CGA-WIKI two filters (all),1600,B2 fixed,400,0.0,0.0,0.0,0.0095,0.3496,0.0,0.0
+W2 CGA-WIKI two filters (all),1600,PlanCert frontier K=8 hoeffding,400,0.0,0.0,0.0,0.0095,1.4826,0.0518,0.9775
+W2 CGA-WIKI two filters (all),1600,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.709,0.0185,0.0
