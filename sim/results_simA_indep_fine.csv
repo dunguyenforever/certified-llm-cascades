@@ -1,0 +1,14 @@
+scenario,n_cal,method,runs,violation_rate,viol_se,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+indep,400,Posterior(same sample),200,0.265,0.0312,0.5197,0.0541,0.0
+indep,400,LTT-Bonf(grid),200,0.0,0.0,1.0053,0.0,1.0
+indep,400,Ours-FS(IUT),200,0.0,0.0,0.8848,0.0767,0.11
+indep,400,Ours-Frontier(K=8),200,0.0,0.0,0.9993,0.0382,0.975
+indep,800,Posterior(same sample),200,0.175,0.0269,0.5052,0.0371,0.0
+indep,800,LTT-Bonf(grid),200,0.0,0.0,1.0088,0.0155,0.985
+indep,800,Ours-FS(IUT),200,0.005,0.005,0.8249,0.0602,0.01
+indep,800,Ours-Frontier(K=8),200,0.0,0.0,0.8639,0.1533,0.495
+indep,1600,Posterior(same sample),200,0.13,0.0238,0.4905,0.0258,0.0
+indep,1600,LTT-Bonf(grid),200,0.0,0.0,0.6627,0.0348,0.0
+indep,1600,Ours-FS(IUT),200,0.01,0.007,0.7862,0.0315,0.0
+indep,1600,Ours-Frontier(K=8),200,0.0,0.0,0.6768,0.0828,0.02
+indep,-1,"best feasible plan (exec only, hindsight)",0,0,0,0.4194,0,0

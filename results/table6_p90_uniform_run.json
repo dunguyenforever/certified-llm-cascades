@@ -1,0 +1,24 @@
+{
+  "args": {
+    "universe": "data/synthB",
+    "ns": "20000,80000,160000",
+    "R": 100,
+    "recall": 0.9,
+    "precision": 0.9,
+    "delta": 0.1,
+    "grid": "join",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8,16",
+    "methods": "PlanCert frontier K=8;PlanCert frontier K=8 hoeffding",
+    "labels": "all",
+    "h8": false,
+    "importance": false,
+    "seed": 20266105,
+    "out": "results/table6_p90_uniform"
+  },
+  "grid_size": 153,
+  "hindsight_exec_cost_ratio": 0.063465,
+  "oracle_plan_cost": 1000000.0,
+  "seconds": 662.6
+}

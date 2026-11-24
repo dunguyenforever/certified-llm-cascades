@@ -1,0 +1,34 @@
+scenario=corr N=100000 positives=39988 plans=2304 feasible=1152 oracle_cost=150050 best_feasible_exec_cost=58301
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Fixed(0.2,0.8)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.935, 'sd_cost_ratio': 0.0, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'EvenSplit+union', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.0053, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Posterior(same sample)', 'runs': 400, 'violation_rate': 0.04, 'viol_se': 0.0098, 'mean_cost_ratio': 0.4509, 'sd_cost_ratio': 0.0517, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'LTT-Bonf(grid)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.0049, 'sd_cost_ratio': 0.0067, 'oracle_fallback': 0.995}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Ours-Bonf(path)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.9648, 'sd_cost_ratio': 0.0563, 'oracle_fallback': 0.49}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Ours-FS(delta/2 split)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.9567, 'sd_cost_ratio': 0.0663, 'oracle_fallback': 0.49}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Ours-FS(IUT)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.9489, 'sd_cost_ratio': 0.0747, 'oracle_fallback': 0.49}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Ours-Frontier(K=8)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.8775, 'sd_cost_ratio': 0.1566, 'oracle_fallback': 0.5675}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Ours-Frontier(K=16)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.8785, 'sd_cost_ratio': 0.1564, 'oracle_fallback': 0.57}
+{'scenario': 'corr', 'n_cal': 400, 'method': 'Ours-FS(2-fold)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.9269, 'sd_cost_ratio': 0.062, 'oracle_fallback': 0.1325}
+n=400 done t=148s
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Fixed(0.2,0.8)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.935, 'sd_cost_ratio': 0.0, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'EvenSplit+union', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.9616, 'sd_cost_ratio': 0.0356, 'oracle_fallback': 0.19}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Posterior(same sample)', 'runs': 400, 'violation_rate': 0.035, 'viol_se': 0.0092, 'mean_cost_ratio': 0.426, 'sd_cost_ratio': 0.0366, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'LTT-Bonf(grid)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.6537, 'sd_cost_ratio': 0.0571, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Ours-Bonf(path)', 'runs': 400, 'violation_rate': 0.0025, 'viol_se': 0.0025, 'mean_cost_ratio': 0.9222, 'sd_cost_ratio': 0.0794, 'oracle_fallback': 0.2875}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Ours-FS(delta/2 split)', 'runs': 400, 'violation_rate': 0.005, 'viol_se': 0.0035, 'mean_cost_ratio': 0.9133, 'sd_cost_ratio': 0.0837, 'oracle_fallback': 0.2875}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Ours-FS(IUT)', 'runs': 400, 'violation_rate': 0.0075, 'viol_se': 0.0043, 'mean_cost_ratio': 0.9064, 'sd_cost_ratio': 0.086, 'oracle_fallback': 0.2875}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Ours-Frontier(K=8)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.6589, 'sd_cost_ratio': 0.1199, 'oracle_fallback': 0.0475}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Ours-Frontier(K=16)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.6577, 'sd_cost_ratio': 0.1186, 'oracle_fallback': 0.05}
+{'scenario': 'corr', 'n_cal': 800, 'method': 'Ours-FS(2-fold)', 'runs': 400, 'violation_rate': 0.0025, 'viol_se': 0.0025, 'mean_cost_ratio': 0.8567, 'sd_cost_ratio': 0.056, 'oracle_fallback': 0.015}
+n=800 done t=317s
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Fixed(0.2,0.8)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.935, 'sd_cost_ratio': 0.0, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'EvenSplit+union', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.8417, 'sd_cost_ratio': 0.0218, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Posterior(same sample)', 'runs': 400, 'violation_rate': 0.035, 'viol_se': 0.0092, 'mean_cost_ratio': 0.4169, 'sd_cost_ratio': 0.0212, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'LTT-Bonf(grid)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.5477, 'sd_cost_ratio': 0.0442, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Ours-Bonf(path)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.8666, 'sd_cost_ratio': 0.0668, 'oracle_fallback': 0.0875}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Ours-FS(delta/2 split)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.8622, 'sd_cost_ratio': 0.0654, 'oracle_fallback': 0.0875}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Ours-FS(IUT)', 'runs': 400, 'violation_rate': 0.0025, 'viol_se': 0.0025, 'mean_cost_ratio': 0.8613, 'sd_cost_ratio': 0.0654, 'oracle_fallback': 0.0875}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Ours-Frontier(K=8)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.5654, 'sd_cost_ratio': 0.0777, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Ours-Frontier(K=16)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.5561, 'sd_cost_ratio': 0.0729, 'oracle_fallback': 0.0}
+{'scenario': 'corr', 'n_cal': 1600, 'method': 'Ours-FS(2-fold)', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.8326, 'sd_cost_ratio': 0.0255, 'oracle_fallback': 0.0025}
+n=1600 done t=756s

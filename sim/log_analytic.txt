@@ -1,0 +1,21 @@
+Table 1: leading-term positives needed to certify recall T with gap g at delta=0.1: n_pos = 2 T (1-T) ln(1/delta) / g^2
+T=0.8: g=0.01: 7368, g=0.02: 1842, g=0.05: 295
+T=0.9: g=0.01: 4145, g=0.02: 1036, g=0.05: 166
+T=0.95: g=0.01: 2187, g=0.02: 547, g=0.05: 87
+Uniform pairs needed at prevalence 0.005 for T=0.9, g=0.02: 207233
+
+Worked allocation example: loss budget L=0.10 split across two operators, cost_j(l)=c_j exp(-a_j l)
+c=(1.0,1.0) a=(20,20): even split cost 0.7358; optimal l1=0.0500 cost 0.7358; even/optimal = 1.000
+c=(1.0,0.8) a=(30,8): even split cost 0.7594; optimal l1=0.0617 cost 0.7460; even/optimal = 1.018
+c=(1.0,0.5) a=(40,5): even split cost 0.5247; optimal l1=0.0727 cost 0.4908; even/optimal = 1.069
+
+Exact-variance version of Table 1: n_pos = 2 (T(1-T) + g(1-2T)) ln(1/delta) / g^2 (valid for small g)
+T=0.8: g=0.01: 7092, g=0.02: 1704, g=0.05: 239
+T=0.9: g=0.01: 3776, g=0.02: 852, g=0.05: 92
+T=0.95: g=0.01: 1773, g=0.02: 340, g=0.05: 5
+
+Smallest certifiable recall gap g*(n) = sqrt(2 T(1-T) ln(K/delta) / (n_test * pi)) (Bernstein leading term, K candidates tested at level delta/K by intersection-union)
+setup A, n=1600 (0.7 of sample tests), pi=0.25: expected positives in test part 284, g* = 0.053
+setup A, n=800: expected positives in test part 142, g* = 0.075
+setup B, n=80000, pi=0.005: expected positives in test part 280, g* = 0.053
+setup B, n=20000, pi=0.005: expected positives in test part 70, g* = 0.106

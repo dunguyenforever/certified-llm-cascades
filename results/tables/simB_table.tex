@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Simulated, setup B (one join, $10^6$ pairs, 0.5\% positives, $\Tr=0.9$, $\delta=0.1$). Cell: violation rate / total cost as a fraction of the always-oracle cost, with the share of repetitions that fell back to the oracle plan in brackets. Betting test unless stated.}\label{tab:simB}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llccc@{}}
+\toprule
+Precision target & Design & $n=2\!\times\!10^4$ & $8\!\times\!10^4$ & $1.6\!\times\!10^5$ \\
+\midrule
+0.9 & uniform & 0.000 / 0.92 [0.86] & 0.000 / 0.25 [0.00] & 0.000 / 0.28 [0.00] \\
+0.9 & importance & 0.000 / 1.02 [1.00] & 0.000 / 0.63 [0.27] & 0.000 / 0.31 [0.00] \\
+0.9 & uniform, Hoeffding & 0.000 / 1.02 [1.00] & 0.000 / 1.08 [1.00] & 0.000 / 1.16 [1.00] \\
+\midrule
+none & uniform & 0.000 / 0.68 [0.53] & 0.000 / 0.22 [0.00] & 0.000 / 0.26 [0.00] \\
+none & importance & 0.000 / 1.02 [1.00] & 0.000 / 0.37 [0.08] & 0.000 / 0.27 [0.00] \\
+none & uniform, Hoeffding & 0.000 / 1.02 [1.00] & 0.000 / 1.08 [1.00] & 0.000 / 1.16 [1.00] \\
+\midrule
+\multicolumn{5}{@{}l}{Hindsight best feasible execution cost: 0.063 (precision 0.9), 0.043 (recall only).} \\
+\bottomrule
+\end{tabular}}
+\end{table}

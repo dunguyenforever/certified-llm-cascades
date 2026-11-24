@@ -1,0 +1,31 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+setupA_corr,400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.8625,0.1667,0.535
+setupA_corr,400,PlanCert path Bonferroni,400,0.0,0.0,0.0,0.0095,0.965,0.059,0.52
+setupA_corr,400,B4 even split,400,0.0,0.0,0.0,0.0095,1.0053,0.0,1.0
+setupA_corr,400,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.9578,0.0678,0.52
+setupA_corr,400,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.8632,0.1667,0.5375
+setupA_corr,400,B2 fixed,400,0.0,0.0,0.0,0.0095,0.935,0.0,0.0
+setupA_corr,400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.0041,0.016,0.9925
+setupA_corr,400,PlanCert fixed-seq 2-fold,400,0.0,0.0,0.0,0.0095,0.9224,0.0634,0.1375
+setupA_corr,400,B6 posterior,400,0.0675,0.0125,0.0468,0.0964,0.4504,0.0554,0.0
+setupA_corr,400,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.9501,0.0759,0.52
+setupA_corr,800,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.9104,0.085,0.295
+setupA_corr,800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.6477,0.1128,0.0325
+setupA_corr,800,PlanCert path Bonferroni,400,0.0,0.0,0.0,0.0095,0.9222,0.08,0.295
+setupA_corr,800,B4 even split,400,0.0,0.0,0.0,0.0095,0.9609,0.0335,0.1575
+setupA_corr,800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.6468,0.1092,0.0325
+setupA_corr,800,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.9159,0.0829,0.295
+setupA_corr,800,B2 fixed,400,0.0,0.0,0.0,0.0095,0.935,0.0,0.0
+setupA_corr,800,B6 posterior,400,0.0325,0.0089,0.0191,0.0548,0.4253,0.0367,0.0
+setupA_corr,800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.6544,0.0543,0.0
+setupA_corr,800,PlanCert fixed-seq 2-fold,400,0.0,0.0,0.0,0.0095,0.8533,0.0549,0.02
+setupA_corr,1600,B2 fixed,400,0.0,0.0,0.0,0.0095,0.935,0.0,0.0
+setupA_corr,1600,B6 posterior,400,0.0275,0.0082,0.0154,0.0486,0.4174,0.021,0.0
+setupA_corr,1600,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.5464,0.0465,0.0
+setupA_corr,1600,PlanCert fixed-seq 2-fold,400,0.0,0.0,0.0,0.0095,0.8306,0.02,0.0
+setupA_corr,1600,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.8654,0.0682,0.0975
+setupA_corr,1600,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.5635,0.0802,0.0
+setupA_corr,1600,PlanCert path Bonferroni,400,0.0,0.0,0.0,0.0095,0.8709,0.0696,0.0975
+setupA_corr,1600,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.5564,0.0791,0.0
+setupA_corr,1600,B4 even split,400,0.0,0.0,0.0,0.0095,0.8435,0.022,0.0
+setupA_corr,1600,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.8675,0.0687,0.0975

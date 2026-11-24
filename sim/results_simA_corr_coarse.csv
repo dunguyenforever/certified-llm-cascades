@@ -1,0 +1,32 @@
+scenario,n_cal,method,runs,violation_rate,viol_se,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+corr,400,"Fixed(0.2,0.8)",400,0.0,0.0,0.935,0.0,0.0
+corr,400,EvenSplit+union,400,0.0,0.0,1.0053,0.0,1.0
+corr,400,Posterior(same sample),400,0.04,0.0098,0.4509,0.0517,0.0
+corr,400,LTT-Bonf(grid),400,0.0,0.0,1.0049,0.0067,0.995
+corr,400,Ours-Bonf(path),400,0.0,0.0,0.9648,0.0563,0.49
+corr,400,Ours-FS(delta/2 split),400,0.0,0.0,0.9567,0.0663,0.49
+corr,400,Ours-FS(IUT),400,0.0,0.0,0.9489,0.0747,0.49
+corr,400,Ours-Frontier(K=8),400,0.0,0.0,0.8775,0.1566,0.5675
+corr,400,Ours-Frontier(K=16),400,0.0,0.0,0.8785,0.1564,0.57
+corr,400,Ours-FS(2-fold),400,0.0,0.0,0.9269,0.062,0.1325
+corr,800,"Fixed(0.2,0.8)",400,0.0,0.0,0.935,0.0,0.0
+corr,800,EvenSplit+union,400,0.0,0.0,0.9616,0.0356,0.19
+corr,800,Posterior(same sample),400,0.035,0.0092,0.426,0.0366,0.0
+corr,800,LTT-Bonf(grid),400,0.0,0.0,0.6537,0.0571,0.0
+corr,800,Ours-Bonf(path),400,0.0025,0.0025,0.9222,0.0794,0.2875
+corr,800,Ours-FS(delta/2 split),400,0.005,0.0035,0.9133,0.0837,0.2875
+corr,800,Ours-FS(IUT),400,0.0075,0.0043,0.9064,0.086,0.2875
+corr,800,Ours-Frontier(K=8),400,0.0,0.0,0.6589,0.1199,0.0475
+corr,800,Ours-Frontier(K=16),400,0.0,0.0,0.6577,0.1186,0.05
+corr,800,Ours-FS(2-fold),400,0.0025,0.0025,0.8567,0.056,0.015
+corr,1600,"Fixed(0.2,0.8)",400,0.0,0.0,0.935,0.0,0.0
+corr,1600,EvenSplit+union,400,0.0,0.0,0.8417,0.0218,0.0
+corr,1600,Posterior(same sample),400,0.035,0.0092,0.4169,0.0212,0.0
+corr,1600,LTT-Bonf(grid),400,0.0,0.0,0.5477,0.0442,0.0
+corr,1600,Ours-Bonf(path),400,0.0,0.0,0.8666,0.0668,0.0875
+corr,1600,Ours-FS(delta/2 split),400,0.0,0.0,0.8622,0.0654,0.0875
+corr,1600,Ours-FS(IUT),400,0.0025,0.0025,0.8613,0.0654,0.0875
+corr,1600,Ours-Frontier(K=8),400,0.0,0.0,0.5654,0.0777,0.0
+corr,1600,Ours-Frontier(K=16),400,0.0,0.0,0.5561,0.0729,0.0
+corr,1600,Ours-FS(2-fold),400,0.0,0.0,0.8326,0.0255,0.0025
+corr,-1,"best feasible plan (exec only, hindsight)",0,0,0,0.3885,0,0

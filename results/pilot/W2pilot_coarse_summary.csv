@@ -1,0 +1,25 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W2 CGA-WIKI two filters (pilot),400,B2 fixed,100,0.0,0.0,0.0,0.037,0.3668,0.0,0.0
+W2 CGA-WIKI two filters (pilot),400,PlanCert fixed-seq delta/2,100,0.0,0.0,0.0,0.037,2.4554,0.0459,0.0
+W2 CGA-WIKI two filters (pilot),400,B4 even split,100,0.0,0.0,0.0,0.037,2.6771,0.0,1.0
+W2 CGA-WIKI two filters (pilot),400,B6 posterior,100,0.02,0.014,0.0055,0.07,1.8757,0.0313,0.0
+W2 CGA-WIKI two filters (pilot),400,PlanCert frontier K=8,100,0.0,0.0,0.0,0.037,2.4238,0.3096,0.59
+W2 CGA-WIKI two filters (pilot),400,B7 grid LTT,100,0.0,0.0,0.0,0.037,2.6514,0.1137,0.95
+W2 CGA-WIKI two filters (pilot),400,PlanCert frontier K=16,100,0.0,0.0,0.0,0.037,2.4232,0.3096,0.59
+W2 CGA-WIKI two filters (pilot),400,PlanCert fixed-seq IUT,100,0.01,0.0099,0.0018,0.0545,2.4475,0.0449,0.0
+W2 CGA-WIKI two filters (pilot),800,PlanCert frontier K=16,100,0.0,0.0,0.0,0.037,3.6863,0.1511,0.04
+W2 CGA-WIKI two filters (pilot),800,PlanCert fixed-seq IUT,100,0.0,0.0,0.0,0.037,4.0976,0.0296,0.0
+W2 CGA-WIKI two filters (pilot),800,B2 fixed,100,0.0,0.0,0.0,0.037,0.3668,0.0,0.0
+W2 CGA-WIKI two filters (pilot),800,B6 posterior,100,0.0,0.0,0.0,0.037,3.5304,0.0185,0.0
+W2 CGA-WIKI two filters (pilot),800,B4 even split,100,0.0,0.0,0.0,0.037,3.8954,0.0433,0.0
+W2 CGA-WIKI two filters (pilot),800,PlanCert fixed-seq delta/2,100,0.0,0.0,0.0,0.037,4.1065,0.0341,0.0
+W2 CGA-WIKI two filters (pilot),800,PlanCert frontier K=8,100,0.0,0.0,0.0,0.037,3.6848,0.1497,0.04
+W2 CGA-WIKI two filters (pilot),800,B7 grid LTT,100,0.0,0.0,0.0,0.037,3.6581,0.0356,0.0
+W2 CGA-WIKI two filters (pilot),1600,PlanCert fixed-seq delta/2,100,0.0,0.0,0.0,0.037,7.4402,0.0261,0.0
+W2 CGA-WIKI two filters (pilot),1600,B4 even split,100,0.0,0.0,0.0,0.037,7.1073,0.0519,0.0
+W2 CGA-WIKI two filters (pilot),1600,B6 posterior,100,0.0,0.0,0.0,0.037,6.87,0.013,0.0
+W2 CGA-WIKI two filters (pilot),1600,PlanCert frontier K=8,100,0.0,0.0,0.0,0.037,6.9476,0.0413,0.0
+W2 CGA-WIKI two filters (pilot),1600,B7 grid LTT,100,0.0,0.0,0.0,0.037,6.945,0.0208,0.0
+W2 CGA-WIKI two filters (pilot),1600,PlanCert frontier K=16,100,0.0,0.0,0.0,0.037,6.946,0.0375,0.0
+W2 CGA-WIKI two filters (pilot),1600,PlanCert fixed-seq IUT,100,0.0,0.0,0.0,0.037,7.438,0.026,0.0
+W2 CGA-WIKI two filters (pilot),1600,B2 fixed,100,0.0,0.0,0.0,0.037,0.3668,0.0,0.0

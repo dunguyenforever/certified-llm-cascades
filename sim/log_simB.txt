@@ -1,0 +1,26 @@
+M=1000000 positives=4956 configs=153
+{'precision_target': 0.9, 'n_cal': 20000, 'design': 'uniform', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.879, 'oracle_fallback': 0.8} t=62s
+{'precision_target': 0.9, 'n_cal': 20000, 'design': 'IS', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.02, 'oracle_fallback': 1.0} t=122s
+{'precision_target': 0.9, 'n_cal': 20000, 'design': 'uniform', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.02, 'oracle_fallback': 1.0} t=125s
+{'precision_target': 0.9, 'n_cal': 20000, 'design': 'IS', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.02, 'oracle_fallback': 1.0} t=128s
+{'precision_target': 0.9, 'n_cal': 80000, 'design': 'uniform', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.2401, 'oracle_fallback': 0.0} t=306s
+{'precision_target': 0.9, 'n_cal': 80000, 'design': 'IS', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.5751, 'oracle_fallback': 0.22} t=451s
+{'precision_target': 0.9, 'n_cal': 80000, 'design': 'uniform', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.08, 'oracle_fallback': 1.0} t=456s
+{'precision_target': 0.9, 'n_cal': 80000, 'design': 'IS', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.08, 'oracle_fallback': 1.0} t=463s
+{'precision_target': 0.9, 'n_cal': 160000, 'design': 'uniform', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.2879, 'oracle_fallback': 0.0} t=705s
+{'precision_target': 0.9, 'n_cal': 160000, 'design': 'IS', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.3022, 'oracle_fallback': 0.0} t=950s
+{'precision_target': 0.9, 'n_cal': 160000, 'design': 'uniform', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.16, 'oracle_fallback': 1.0} t=964s
+{'precision_target': 0.9, 'n_cal': 160000, 'design': 'IS', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.16, 'oracle_fallback': 1.0} t=982s
+{'precision_target': 0.0, 'n_cal': 20000, 'design': 'uniform', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.6291, 'oracle_fallback': 0.49} t=998s
+{'precision_target': 0.0, 'n_cal': 20000, 'design': 'IS', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.02, 'oracle_fallback': 1.0} t=1014s
+{'precision_target': 0.0, 'n_cal': 20000, 'design': 'uniform', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.02, 'oracle_fallback': 1.0} t=1016s
+{'precision_target': 0.0, 'n_cal': 20000, 'design': 'IS', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.02, 'oracle_fallback': 1.0} t=1017s
+{'precision_target': 0.0, 'n_cal': 80000, 'design': 'uniform', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.2087, 'oracle_fallback': 0.0} t=1077s
+{'precision_target': 0.0, 'n_cal': 80000, 'design': 'IS', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.334, 'oracle_fallback': 0.02} t=1143s
+{'precision_target': 0.0, 'n_cal': 80000, 'design': 'uniform', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.08, 'oracle_fallback': 1.0} t=1148s
+{'precision_target': 0.0, 'n_cal': 80000, 'design': 'IS', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.08, 'oracle_fallback': 1.0} t=1155s
+{'precision_target': 0.0, 'n_cal': 160000, 'design': 'uniform', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.2666, 'oracle_fallback': 0.0} t=1280s
+{'precision_target': 0.0, 'n_cal': 160000, 'design': 'IS', 'test': 'betting', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 0.2652, 'oracle_fallback': 0.0} t=1411s
+{'precision_target': 0.0, 'n_cal': 160000, 'design': 'uniform', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.16, 'oracle_fallback': 1.0} t=1425s
+{'precision_target': 0.0, 'n_cal': 160000, 'design': 'IS', 'test': 'hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'mean_cost_ratio': 1.16, 'oracle_fallback': 1.0} t=1443s
+hindsight best feasible exec cost ratio (precision .9): 0.063465  (recall only): 0.042673

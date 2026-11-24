@@ -1,0 +1,11 @@
+setupB: N=1000000, m=1, grid=(153,) (153 plans), methods=['PlanCert frontier K=8', 'PlanCert frontier K=8 hoeffding']
+[setupB] n=20000 done, 30s
+[setupB] n=80000 done, 148s
+[setupB] n=160000 done, 400s
+{'workload': 'setupB', 'n_cal': 20000, 'method': 'PlanCert frontier K=8 hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.037, 'mean_cost_ratio': 1.02, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupB', 'n_cal': 20000, 'method': 'PlanCert frontier K=8', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.037, 'mean_cost_ratio': 0.6777, 'sd_cost_ratio': 0.3775, 'oracle_fallback': 0.53}
+{'workload': 'setupB', 'n_cal': 80000, 'method': 'PlanCert frontier K=8 hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.037, 'mean_cost_ratio': 1.08, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupB', 'n_cal': 80000, 'method': 'PlanCert frontier K=8', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.037, 'mean_cost_ratio': 0.2178, 'sd_cost_ratio': 0.0368, 'oracle_fallback': 0.0}
+{'workload': 'setupB', 'n_cal': 160000, 'method': 'PlanCert frontier K=8 hoeffding', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.037, 'mean_cost_ratio': 1.16, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupB', 'n_cal': 160000, 'method': 'PlanCert frontier K=8', 'runs': 100, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.037, 'mean_cost_ratio': 0.2599, 'sd_cost_ratio': 0.0268, 'oracle_fallback': 0.0}
+hindsight best feasible execution cost / oracle: 0.042673

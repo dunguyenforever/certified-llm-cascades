@@ -1,0 +1,7 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+setupA_indep,400,B6 posterior,100,0.18,0.0384,0.117,0.2667,0.5214,0.0563,0.0
+setupA_indep,400,PlanCert frontier K=8,100,0.0,0.0,0.0,0.037,0.9959,0.0562,0.97
+setupA_indep,400,PlanCert fixed-seq IUT,100,0.0,0.0,0.0,0.037,0.8821,0.075,0.06
+setupA_indep,800,B6 posterior,100,0.12,0.0325,0.07,0.1981,0.4951,0.0324,0.0
+setupA_indep,800,PlanCert frontier K=8,100,0.0,0.0,0.0,0.037,0.8546,0.1606,0.49
+setupA_indep,800,PlanCert fixed-seq IUT,100,0.0,0.0,0.0,0.037,0.8231,0.0624,0.02

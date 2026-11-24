@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Cached universes (oracle outputs, scores) are large and may contain third-party data.
+# Publish them through the archival deposit only if the source license allows it.
+data/*
+!data/README.md
+# results/ is kept: the CSVs and tables behind the paper are small (a few MB).
+# API keys: never commit or upload. Copy api_keys.example.txt to api_keys.txt.
+api_keys.txt
+*.key
+.env
+.env.*

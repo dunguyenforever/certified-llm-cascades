@@ -1,0 +1,9 @@
+# PlanCert API keys (template). Copy this file to api_keys.txt in the same folder.
+# api_keys.txt is git-ignored and must never be committed, uploaded or deposited.
+#
+# One key per line, as:   label = key
+# The label is what the logs show; the key itself is never printed.
+# Keys are used top to bottom. When one account runs out of credit (or its key
+# is rejected), the runner switches to the next line automatically.
+account1 = PASTE-KEY-HERE
+account2 = PASTE-KEY-HERE

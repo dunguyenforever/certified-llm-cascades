@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plancert"
+version = "0.1.0"
+description = "Certified cascade plans: plan-level recall and precision guarantees for semantic filters and joins"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Du Nguyen"}]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+llm = ["anthropic"]
+
+[tool.setuptools]
+packages = ["plancert"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

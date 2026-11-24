@@ -1,0 +1,24 @@
+{
+  "args": {
+    "universe": "data/synthA_indep",
+    "ns": "400,800,1600",
+    "R": 200,
+    "recall": 0.9,
+    "precision": 0.9,
+    "delta": 0.1,
+    "grid": "fine",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8,16",
+    "methods": "B6 posterior;B7 grid LTT;PlanCert fixed-seq IUT;PlanCert frontier K=8",
+    "labels": "all",
+    "h8": false,
+    "importance": false,
+    "seed": 20261105,
+    "out": "results/table5"
+  },
+  "grid_size": 28900,
+  "hindsight_exec_cost_ratio": 0.4194373401534527,
+  "oracle_plan_cost": 150144.0,
+  "seconds": 1657.9
+}
