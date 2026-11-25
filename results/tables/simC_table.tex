@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Simulated, setup A (indep, 2304 plans), proxy strength and targets varied, 400 repetitions. Cell: violation rate / total cost as a fraction of the always-oracle cost. The last column is the hindsight execution cost, which excludes labels. Every method picks among its admissible plans by cost estimated on the calibration sample. Positive scores are Beta$(a,b)$ and negative scores Beta$(b,a)$; the reference proxy has $(a,b)=(4,2)$ and $(3,1.6)$ for the two filters, the weaker one $(3,2)$ and $(2.6,1.8)$, the weakest $(2.5,2)$ and $(2.2,1.8)$.}\label{tab:simC}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llccccc|c@{}}
+\toprule
+Setting & $n$ & B2 & B4 & B6 & B7 & \plancert{} & hind. \\
+\midrule
+Reference: $\tau=0.9$, proxy of Table~\ref{tab:simA} & 800 & 0.000 / 0.72 & 0.000 / 1.01 & 0.072 / 0.54 & 0.000 / 0.86 & 0.000 / 0.80 & 0.43 \\
+ & 1600 & 0.000 / 0.72 & 0.000 / 0.86 & 0.065 / 0.53 & 0.000 / 0.65 & 0.000 / 0.67 &  \\
+\midrule
+Weaker proxy ($\tau=0.9$) & 800 & 0.000 / 0.78 & 0.000 / 1.01 & 0.052 / 0.78 & 0.000 / 0.98 & 0.000 / 0.94 & 0.69 \\
+ & 1600 & 0.000 / 0.78 & 0.000 / 0.98 & 0.018 / 0.77 & 0.000 / 0.87 & 0.000 / 0.88 &  \\
+\midrule
+Weakest proxy ($\tau=0.9$) & 800 & 1.000 / 0.80 & 0.000 / 1.01 & 0.062 / 0.87 & 0.000 / 1.00 & 0.000 / 0.97 & 0.85 \\
+ & 1600 & 1.000 / 0.80 & 0.000 / 1.01 & 0.035 / 0.87 & 0.000 / 0.96 & 0.000 / 0.95 &  \\
+\midrule
+Low targets $\tau=0.8$ & 800 & 0.000 / 0.72 & 0.000 / 0.76 & 0.102 / 0.33 & 0.000 / 0.50 & 0.000 / 0.53 & 0.23 \\
+ & 1600 & 0.000 / 0.72 & 0.000 / 0.66 & 0.052 / 0.32 & 0.000 / 0.44 & 0.000 / 0.46 &  \\
+\midrule
+High targets $\tau=0.95$ & 800 & 0.000 / 0.72 & 0.000 / 1.01 & 0.022 / 0.69 & 0.000 / 1.01 & 0.000 / 1.00 & 0.57 \\
+ & 1600 & 0.000 / 0.72 & 0.000 / 1.02 & 0.003 / 0.67 & 0.000 / 0.95 & 0.000 / 0.86 &  \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,24 @@
+{
+  "args": {
+    "universe": "data/synthA_indep_weak",
+    "ns": "400,800,1600",
+    "R": 400,
+    "recall": 0.9,
+    "precision": 0.9,
+    "delta": 0.1,
+    "grid": "coarse",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8,16",
+    "methods": "B2 fixed;B4 even split;B6 posterior;B7 grid LTT;PlanCert frontier K=8",
+    "labels": "all",
+    "h8": false,
+    "importance": false,
+    "seed": 20261105,
+    "out": "results/simC_weak"
+  },
+  "grid_size": 2304,
+  "hindsight_exec_cost_ratio": 0.688678868286445,
+  "oracle_plan_cost": 150144.0,
+  "seconds": 645.9
+}

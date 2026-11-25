@@ -1,0 +1,20 @@
+setupA_indep: N=100000, m=2, grid=(48, 48) (2304 plans), methods=['B2 fixed', 'B4 even split', 'B6 posterior', 'B7 grid LTT', 'PlanCert frontier K=8']
+[setupA_indep] n=400 done, 83s
+[setupA_indep] n=800 done, 323s
+[setupA_indep] n=1600 done, 638s
+{'workload': 'setupA_indep', 'n_cal': 400, 'method': 'B2 fixed', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.722, 'sd_cost_ratio': 0.0, 'oracle_fallback': 0.0}
+{'workload': 'setupA_indep', 'n_cal': 400, 'method': 'B7 grid LTT', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0053, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 400, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0053, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 400, 'method': 'B6 posterior', 'runs': 400, 'violation_rate': 0.065, 'viol_se': 0.0123, 'wilson_lo': 0.0447, 'wilson_hi': 0.0935, 'mean_cost_ratio': 0.7328, 'sd_cost_ratio': 0.0631, 'oracle_fallback': 0.0}
+{'workload': 'setupA_indep', 'n_cal': 400, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0053, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 800, 'method': 'B2 fixed', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.722, 'sd_cost_ratio': 0.0, 'oracle_fallback': 0.0}
+{'workload': 'setupA_indep', 'n_cal': 800, 'method': 'B7 grid LTT', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0107, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 800, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.9958, 'sd_cost_ratio': 0.0513, 'oracle_fallback': 0.915}
+{'workload': 'setupA_indep', 'n_cal': 800, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0107, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 800, 'method': 'B6 posterior', 'runs': 400, 'violation_rate': 0.0225, 'viol_se': 0.0074, 'wilson_lo': 0.0119, 'wilson_hi': 0.0422, 'mean_cost_ratio': 0.6921, 'sd_cost_ratio': 0.0511, 'oracle_fallback': 0.0}
+{'workload': 'setupA_indep', 'n_cal': 1600, 'method': 'B2 fixed', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.722, 'sd_cost_ratio': 0.0, 'oracle_fallback': 0.0}
+{'workload': 'setupA_indep', 'n_cal': 1600, 'method': 'B7 grid LTT', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.9501, 'sd_cost_ratio': 0.0478, 'oracle_fallback': 0.15}
+{'workload': 'setupA_indep', 'n_cal': 1600, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.8646, 'sd_cost_ratio': 0.0991, 'oracle_fallback': 0.2325}
+{'workload': 'setupA_indep', 'n_cal': 1600, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0213, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 1600, 'method': 'B6 posterior', 'runs': 400, 'violation_rate': 0.0025, 'viol_se': 0.0025, 'wilson_lo': 0.0004, 'wilson_hi': 0.014, 'mean_cost_ratio': 0.6678, 'sd_cost_ratio': 0.0399, 'oracle_fallback': 0.0}
+hindsight best feasible execution cost / oracle: 0.5674818840579711

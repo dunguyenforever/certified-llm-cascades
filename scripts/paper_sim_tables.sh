@@ -1,6 +1,6 @@
 #!/bin/bash
 # Regenerates the simulated Tables 4-6 of the paper with the plancert package (estimated-cost selection).
-# Usage: bash scripts/paper_sim_tables.sh [table4|table5|table6|all]
+# Usage: bash scripts/paper_sim_tables.sh [table4|table5|table6|tableC|all]
 set -e
 cd "$(dirname "$0")/.."
 PY="python -I"
@@ -31,6 +31,17 @@ if [ "$which" = table6 ] || [ "$which" = all ]; then
     $PY scripts/run_replay.py data/synthB --grid join --ns 20000,80000,160000 --R 100 --seed 20266105 --labels all \
       --precision $P --importance --methods "$B" --out results/table6_${tag}_importance > results/table6_${tag}_importance.log 2>&1 &
   done
+fi
+if [ "$which" = tableC ] || [ "$which" = all ]; then
+  # proxy strength and targets (tab:simC); the reference row reuses table4_indep
+  C_METHODS="B2 fixed;B4 even split;B6 posterior;B7 grid LTT;PlanCert frontier K=8"
+  [ -f data/synthA_indep_weak/meta.json ] || $PY scripts/make_synthetic.py setupA_indep data/synthA_indep_weak --seed 20261105 --a1 3,2 --a2 2.6,1.8
+  [ -f data/synthA_indep_weakest/meta.json ] || $PY scripts/make_synthetic.py setupA_indep data/synthA_indep_weakest --seed 20261105 --a1 2.5,2 --a2 2.2,1.8
+  gen setupA_indep synthA_indep 20261105
+  $PY scripts/run_replay.py data/synthA_indep_weak    --ns 400,800,1600 --R 400 --seed 20261105 --methods "$C_METHODS" --out results/simC_weak    > results/simC_weak.log 2>&1 &
+  $PY scripts/run_replay.py data/synthA_indep_weakest --ns 400,800,1600 --R 400 --seed 20261105 --methods "$C_METHODS" --out results/simC_weakest > results/simC_weakest.log 2>&1 &
+  $PY scripts/run_replay.py data/synthA_indep --recall 0.8  --precision 0.8  --ns 400,800,1600 --R 400 --seed 20261105 --methods "$C_METHODS" --out results/simC_t80 > results/simC_t80.log 2>&1 &
+  $PY scripts/run_replay.py data/synthA_indep --recall 0.95 --precision 0.95 --ns 400,800,1600 --R 400 --seed 20261105 --methods "$C_METHODS" --out results/simC_t95 > results/simC_t95.log 2>&1 &
 fi
 wait
 echo done
