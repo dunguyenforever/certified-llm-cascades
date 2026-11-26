@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{W4 (one join over Rotten Tomatoes reviews, $N=90{,}000$ pairs, 153 plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=400$. Each cell: violation rate / total cost as a fraction of B1 (execution plus labels) / fallback rate to the oracle plan. Labels alone cost $0.02$, $0.08$, $0.16$; the cheapest feasible plan in hindsight costs $0.089$ to execute. With one operator, B4 and B7 run the same Bonferroni test over the grid.}\label{tab:w4}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & $n=1{,}800$ & $n=7{,}200$ & $n=14{,}400$ \\
+\midrule
+B2 Fixed (no guarantee) & 0 / 0.87 / 0 & 0 / 0.87 / 0 & 0 / 0.87 / 0 \\
+B4 Even split & 0 / 1.02 / 1.00 & 0 / 0.18 / 0 & 0 / 0.26 / 0 \\
+B6 Posterior & 0.080 / 0.12 / 0 & 0.060 / 0.17 / 0 & 0.050 / 0.25 / 0 \\
+B7 Grid LTT & 0 / 1.02 / 1.00 & 0.003 / 0.18 / 0 & 0 / 0.26 / 0 \\
+\plancert{} $K=8$ & 0 / 0.73 / 0.66 & 0 / 0.18 / 0 & 0 / 0.26 / 0 \\
+\plancert{} $K=16$ & 0 / 0.73 / 0.66 & 0 / 0.18 / 0 & 0 / 0.26 / 0 \\
+\plancert{} fixed-seq. & 0 / 0.24 / 0.12 & 0 / 0.18 / 0 & 0 / 0.26 / 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

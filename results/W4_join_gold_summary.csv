@@ -1,0 +1,52 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback,viol_run2_rate
+W4 Rotten Tomatoes reviews join (all),1800,B3 SUPG-style,400,0.0625,0.0121,0.0427,0.0906,0.1151,0.0066,0.0,0.015
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert frontier K=8 hoeffding,400,0.0,0.0,0.0,0.0095,1.02,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert frontier K=8 eb,400,0.0,0.0,0.0,0.0095,1.02,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.7256,0.413,0.6625,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.2427,0.2917,0.12,0.0
+W4 Rotten Tomatoes reviews join (all),1800,B6 posterior,400,0.08,0.0136,0.0572,0.1108,0.1154,0.0071,0.0,0.02
+W4 Rotten Tomatoes reviews join (all),1800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.02,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,B4 even split,400,0.0,0.0,0.0,0.0095,1.02,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.7256,0.413,0.6625,0.0
+W4 Rotten Tomatoes reviews join (all),1800,B5 plug-in,400,0.5125,0.025,0.4636,0.5611,0.1051,0.0065,0.0,0.41
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert path Bonferroni,400,0.0,0.0,0.0,0.0095,0.9931,0.1482,0.965,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert fixed-seq 2-fold,400,0.0,0.0,0.0,0.0095,0.6694,0.4248,0.5925,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert frontier K=16 eb,400,0.0,0.0,0.0,0.0095,1.02,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8678,0.0,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.2852,0.32,0.155,0.0
+W4 Rotten Tomatoes reviews join (all),1800,PlanCert frontier K=16 hoeffding,400,0.0,0.0,0.0,0.0095,1.02,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,B5 plug-in,400,0.41,0.0246,0.3629,0.4588,0.1658,0.0049,0.0,0.31
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert path Bonferroni,400,0.0,0.0,0.0,0.0095,0.1823,0.0035,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert fixed-seq 2-fold,400,0.0,0.0,0.0,0.0095,0.1806,0.0035,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8678,0.0,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert frontier K=16 eb,400,0.0,0.0,0.0,0.0095,0.2094,0.1187,0.0175,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.1814,0.0035,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert frontier K=16 hoeffding,400,0.0,0.0,0.0,0.0095,1.08,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,B3 SUPG-style,400,0.02,0.007,0.0102,0.039,0.1718,0.0046,0.0,0.015
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert frontier K=8 eb,400,0.0,0.0,0.0,0.0095,0.2094,0.1187,0.0175,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert frontier K=8 hoeffding,400,0.0,0.0,0.0,0.0095,1.08,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.179,0.013,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,B6 posterior,400,0.06,0.0119,0.0406,0.0877,0.1712,0.0046,0.0,0.03
+W4 Rotten Tomatoes reviews join (all),7200,B7 grid LTT,400,0.0025,0.0025,0.0004,0.014,0.1786,0.0027,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.1809,0.004,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,B4 even split,400,0.0,0.0,0.0,0.0095,0.1794,0.0039,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),7200,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.179,0.013,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert frontier K=16 hoeffding,400,0.0,0.0,0.0,0.0095,1.16,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,B3 SUPG-style,400,0.0125,0.0056,0.0054,0.0289,0.2503,0.0035,0.0,0.01
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert frontier K=8 hoeffding,400,0.0,0.0,0.0,0.0095,1.16,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert frontier K=8 eb,400,0.0,0.0,0.0,0.0095,0.2582,0.0016,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.257,0.0032,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert fixed-seq delta/2,400,0.0,0.0,0.0,0.0095,0.2605,0.0036,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.2599,0.004,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,B6 posterior,400,0.05,0.0109,0.0326,0.076,0.2496,0.0033,0.0,0.0275
+W4 Rotten Tomatoes reviews join (all),14400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.2578,0.0019,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,B4 even split,400,0.0,0.0,0.0,0.0095,0.258,0.0015,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.257,0.0032,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,B5 plug-in,400,0.4,0.0245,0.3532,0.4487,0.2463,0.0044,0.0,0.2475
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert path Bonferroni,400,0.0,0.0,0.0,0.0095,0.2613,0.0028,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert fixed-seq 2-fold,400,0.0,0.0,0.0,0.0095,0.2602,0.0039,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,PlanCert frontier K=16 eb,400,0.0,0.0,0.0,0.0095,0.2582,0.0016,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),14400,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8678,0.0,0.0,0.0
