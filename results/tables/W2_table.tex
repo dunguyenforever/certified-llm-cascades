@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{W2 (two filters, $N=4{,}176$), fine grid ($28{,}900$ plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=400$. Each cell: violation rate / total cost as a fraction of B1 (execution plus labels) / fallback rate to the oracle plan. Labels alone cost $0.12$, $0.25$ and $0.49$; the cheapest feasible plan in hindsight costs $0.136$ to execute. B4 and B6 are our reimplementations in the spirit of BARGAIN and Stretto, not their code.}\label{tab:w2}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & $n=400$ & $n=800$ & $n=1{,}600$ \\
+\midrule
+B2 Fixed (no guarantee) & 0 / 0.35 / 0 & 0 / 0.35 / 0 & 0 / 0.35 / 0 \\
+B4 Even split & 0 / 1.12 / 1.00 & 0 / 1.20 / 0.82 & 0 / 0.88 / 0 \\
+B6 Posterior & 0.068 / 0.29 / 0 & \textbf{0.115} / 0.40 / 0 & \textbf{0.105} / 0.64 / 0 \\
+B7 Grid LTT & 0 / 1.12 / 1.00 & 0 / 0.55 / 0 & 0 / 0.71 / 0 \\
+\plancert{} $K=8$ & 0 / 0.84 / 0.58 & 0 / 0.56 / 0.05 & 0 / 0.71 / 0 \\
+\plancert{} $K=16$ & 0 / 0.85 / 0.58 & 0 / 0.57 / 0.06 & 0 / 0.71 / 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

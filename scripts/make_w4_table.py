@@ -9,6 +9,7 @@ violation rates is printed for the text.
 import csv
 import json
 import os
+from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RES = os.path.join(ROOT, "results")
@@ -18,12 +19,17 @@ METHODS = [("B2 fixed", r"B2 Fixed (no guarantee)"), ("B4 even split", r"B4 Even
            ("PlanCert fixed-seq IUT", r"\plancert{} fixed-seq.")]
 
 
+def rnd(x, d):
+    """Round half up on the decimal value as stored in the CSV (0.575 -> 0.58), not on its binary float."""
+    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+
+
 def fmt_v(x):
-    return "0" if x == 0 else f"{x:.3f}"
+    return "0" if x == 0 else rnd(x, 3)
 
 
 def fmt_f(x):
-    return "0" if x == 0 else ("1.00" if x == 1 else f"{x:.2f}")
+    return "0" if x == 0 else ("1.00" if x == 1 else rnd(x, 2))
 
 
 def main():
@@ -38,8 +44,9 @@ def main():
          + r" plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=" + str(rows[0]["runs"]) + r"$. Each cell: violation rate / "
          r"total cost as a fraction of B1 (execution plus labels) / fallback rate to the oracle plan. Labels alone "
          r"cost " + labels + r"; the cheapest feasible plan in hindsight costs $"
-         + f"{run['hindsight_exec_cost_ratio']:.3f}" + r"$ to execute. With one operator, B4 and B7 run the same "
-         r"Bonferroni test over the grid.}\label{tab:w4}",
+         + f"{run['hindsight_exec_cost_ratio']:.3f}" + r"$ to execute. With one operator, B4 is a Bonferroni test "
+         r"over the same grid as B7, with $\delta$ split between a recall test and a false-accept test. B4 and B6 are "
+         r"our reimplementations in the spirit of BARGAIN and Stretto, not their code.}\label{tab:w4}",
          r"\resizebox{\columnwidth}{!}{\begin{tabular}{@{}l" + "c" * len(ns) + r"@{}}", r"\toprule",
          "Method & " + " & ".join(f"$n={n:,}$".replace(",", "{,}") for n in ns) + r" \\", r"\midrule"]
     for m, label in METHODS:
@@ -50,7 +57,7 @@ def main():
             vs = fmt_v(v)
             if v > 0.1:
                 vs = r"\textbf{" + vs + "}"
-            cells.append(f"{vs} / {float(r['mean_cost_ratio']):.2f} / {fmt_f(float(r['oracle_fallback']))}")
+            cells.append(f"{vs} / {rnd(r['mean_cost_ratio'], 2)} / {fmt_f(float(r['oracle_fallback']))}")
         L.append(label + " & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
     os.makedirs(os.path.join(RES, "tables"), exist_ok=True)
