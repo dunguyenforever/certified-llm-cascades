@@ -1,0 +1,67 @@
+W4 Rotten Tomatoes reviews join: N = 90000, R = 400, grid = 153 plans, hindsight best execution cost = 0.089
+H1: PlanCert violation rate <= 0.130 in every cell
+  worst PlanCert cell: 0.0000 (n=1800, PlanCert frontier K=16) -> PASS
+H2: B6 violation > 0.10 in some cell
+  n=1800: 0.0800 [0.057, 0.111]
+  n=7200: 0.0600 [0.041, 0.088]
+  n=14400: 0.0500 [0.033, 0.076]
+  -> FAIL on W4
+H6: labels > 25% of PlanCert frontier K=8 total cost at the largest n certifying in >= half the runs; total cost >= 1 at every n > (1 - rho)N
+  n=  1800: fallback 0.662; mean exec 0.706 + labels 0.020 = 0.726 of the oracle plan; label share 2.8%; rho = 0.706, (1 - rho)N = 26499
+  n=  7200: fallback 0.000; mean exec 0.099 + labels 0.080 = 0.179 of the oracle plan; label share 44.7%; rho = 0.099, (1 - rho)N = 81091
+  n= 14400: fallback 0.000; mean exec 0.097 + labels 0.160 = 0.257 of the oracle plan; label share 62.3%; rho = 0.097, (1 - rho)N = 81271
+  (a) largest certifying n = 14400: label share 62.3% -> PASS
+  (b) no n in the frozen grid exceeds (1 - rho)N -> holds vacuously (not informative)
+
+Mean total cost / oracle plan, violation rate, fallback rate
+  n=  1800 B1 oracle                          cost 1.000  viol 0.0000  fallback 1.000
+  n=  1800 B2 fixed                           cost 0.868  viol 0.0000  fallback 0.000
+  n=  1800 PlanCert frontier K=16             cost 0.726  viol 0.0000  fallback 0.662
+  n=  1800 B5 plug-in                         cost 0.105  viol 0.5125  fallback 0.000
+  n=  1800 B6 posterior                       cost 0.115  viol 0.0800  fallback 0.000
+  n=  1800 PlanCert fixed-seq IUT             cost 0.243  viol 0.0000  fallback 0.120
+  n=  1800 B4 even split                      cost 1.020  viol 0.0000  fallback 1.000
+  n=  1800 PlanCert frontier K=8 eb           cost 1.020  viol 0.0000  fallback 1.000
+  n=  1800 B7 grid LTT                        cost 1.020  viol 0.0000  fallback 1.000
+  n=  1800 PlanCert path Bonferroni           cost 0.993  viol 0.0000  fallback 0.965
+  n=  1800 B3 SUPG-style                      cost 0.115  viol 0.0625  fallback 0.000
+  n=  1800 PlanCert frontier K=16 eb          cost 1.020  viol 0.0000  fallback 1.000
+  n=  1800 PlanCert fixed-seq delta/2         cost 0.285  viol 0.0000  fallback 0.155
+  n=  1800 PlanCert fixed-seq 2-fold          cost 0.669  viol 0.0000  fallback 0.593
+  n=  1800 PlanCert frontier K=8 hoeffding    cost 1.020  viol 0.0000  fallback 1.000
+  n=  1800 PlanCert frontier K=16 hoeffding   cost 1.020  viol 0.0000  fallback 1.000
+  n=  1800 PlanCert frontier K=8              cost 0.726  viol 0.0000  fallback 0.662
+  n=  7200 B4 even split                      cost 0.179  viol 0.0000  fallback 0.000
+  n=  7200 PlanCert frontier K=8 eb           cost 0.209  viol 0.0000  fallback 0.018
+  n=  7200 B7 grid LTT                        cost 0.179  viol 0.0025  fallback 0.000
+  n=  7200 PlanCert path Bonferroni           cost 0.182  viol 0.0000  fallback 0.000
+  n=  7200 B3 SUPG-style                      cost 0.172  viol 0.0200  fallback 0.000
+  n=  7200 PlanCert frontier K=16 eb          cost 0.209  viol 0.0000  fallback 0.018
+  n=  7200 PlanCert fixed-seq delta/2         cost 0.181  viol 0.0000  fallback 0.000
+  n=  7200 PlanCert frontier K=8 hoeffding    cost 1.080  viol 0.0000  fallback 1.000
+  n=  7200 PlanCert frontier K=16 hoeffding   cost 1.080  viol 0.0000  fallback 1.000
+  n=  7200 PlanCert fixed-seq 2-fold          cost 0.181  viol 0.0000  fallback 0.000
+  n=  7200 PlanCert frontier K=8              cost 0.179  viol 0.0000  fallback 0.000
+  n=  7200 B1 oracle                          cost 1.000  viol 0.0000  fallback 1.000
+  n=  7200 B2 fixed                           cost 0.868  viol 0.0000  fallback 0.000
+  n=  7200 B5 plug-in                         cost 0.166  viol 0.4100  fallback 0.000
+  n=  7200 PlanCert frontier K=16             cost 0.179  viol 0.0000  fallback 0.000
+  n=  7200 B6 posterior                       cost 0.171  viol 0.0600  fallback 0.000
+  n=  7200 PlanCert fixed-seq IUT             cost 0.181  viol 0.0000  fallback 0.000
+  n= 14400 PlanCert frontier K=8              cost 0.257  viol 0.0000  fallback 0.000
+  n= 14400 B1 oracle                          cost 1.000  viol 0.0000  fallback 1.000
+  n= 14400 B2 fixed                           cost 0.868  viol 0.0000  fallback 0.000
+  n= 14400 B5 plug-in                         cost 0.246  viol 0.4000  fallback 0.000
+  n= 14400 PlanCert frontier K=16             cost 0.257  viol 0.0000  fallback 0.000
+  n= 14400 B6 posterior                       cost 0.250  viol 0.0500  fallback 0.000
+  n= 14400 PlanCert fixed-seq IUT             cost 0.260  viol 0.0000  fallback 0.000
+  n= 14400 B4 even split                      cost 0.258  viol 0.0000  fallback 0.000
+  n= 14400 PlanCert frontier K=8 eb           cost 0.258  viol 0.0000  fallback 0.000
+  n= 14400 B7 grid LTT                        cost 0.258  viol 0.0000  fallback 0.000
+  n= 14400 PlanCert path Bonferroni           cost 0.261  viol 0.0000  fallback 0.000
+  n= 14400 B3 SUPG-style                      cost 0.250  viol 0.0125  fallback 0.000
+  n= 14400 PlanCert frontier K=16 eb          cost 0.258  viol 0.0000  fallback 0.000
+  n= 14400 PlanCert frontier K=8 hoeffding    cost 1.160  viol 0.0000  fallback 1.000
+  n= 14400 PlanCert fixed-seq delta/2         cost 0.261  viol 0.0000  fallback 0.000
+  n= 14400 PlanCert fixed-seq 2-fold          cost 0.260  viol 0.0000  fallback 0.000
+  n= 14400 PlanCert frontier K=16 hoeffding   cost 1.160  viol 0.0000  fallback 1.000

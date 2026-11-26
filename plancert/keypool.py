@@ -121,7 +121,9 @@ class KeyPool:
         if self._factory is not None:
             return self._factory(key)
         import anthropic
-        return anthropic.Anthropic(api_key=key, max_retries=self._max_retries)
+        # 2-minute timeout per HTTP call (the SDK default is 10 minutes), so a stalled connection is retried
+        # instead of freezing a long batch run.
+        return anthropic.Anthropic(api_key=key, max_retries=self._max_retries, timeout=120.0)
 
     def client_for(self, label: str):
         if label not in self._clients:
