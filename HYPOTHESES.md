@@ -60,3 +60,33 @@ Not tested in this submission: H5 (IUT vs δ/2 is reported as a simulation ablat
   - B4 is 1.12, 1.18 and 0.85. B7 is 1.12, 0.56 and 0.71.
   - No PlanCert cell violated more than 1%.
 - f, ε and K were **not** tuned on the pilot. They keep the §8 values (f = 0.3, ε = 0.02, K = 8) so that the simulation and the real study use one configuration.
+
+## 6. Amendment, 2026-11-25: W4 design and calibration sizes (before the full W4 oracle pass)
+Written after the W4 pilot below and before the full oracle pass was submitted. The git commit that adds this
+section is the timestamp. Nothing in §1–§5 changes; this fixes what §1 left open for W4.
+
+- **Data:** Rotten Tomatoes critic reviews, Kaggle `andrezaza/clapper-massive-rotten-tomatoes-movies-and-reviews`
+  (v4), the Reviews join of FDJ and SemBench. One predicate, `same_movie_same_verdict`: both reviews are about the
+  same movie and both are favorable or both unfavorable. Each record shows the movie title and the review text.
+- **Universe:** 10 movies drawn at random (seed 20261126) from the 5,938 with at least 60 reviews of 40–1,000
+  characters; 30 reviews per side per movie; L = R = 300 reviews, N = 90,000 pairs. IDs in `workloads/W4/records.csv`.
+- **Stages:** proxy = cosine similarity of `sentence-transformers/all-MiniLM-L6-v2` embeddings of
+  "Movie: title. Review: text", clipped to [0, 1], run locally, stage cost 0. The clip (instead of (cos + 1) / 2)
+  was chosen on fake data before any real label existed, so that the join grid's reject thresholds can bite.
+  Oracle = `claude-opus-5-5`, yes/no, effort low, one cached run per pair (prompt in `workloads/W4/prompts.json`).
+- **Second label:** the gold label (same movie id and same Rotten Tomatoes `scoreSentiment`) is kept as
+  `oracle2`. Validity is still measured against Opus; the gold label is used only to report oracle variation.
+- **Calibration sizes:** n ∈ {1,800, 7,200, 14,400} sampled pairs = 2%, 8% and 16% of N, the same fractions of N as
+  simulation setup B (20k, 80k, 160k of 1M). Not tuned on the pilot. All other settings as §2 (δ = 0.1,
+  τ_R = τ_P = 0.9, R = 400, seed 20261105, f = 0.3, ε = 0.02, K = 8 headline and 16 ablation, label_mode all),
+  with the join grid `StageGrid.uniform(0.6, 0.5, 0.05)` (153 plans) of setup B.
+- **Hypotheses on W4:** H1 (every W4 cell), H2 (B6 in at least one W2 or W4 cell) and H6 exactly as frozen in §3.
+- **Replay:**
+  ```
+  python scripts/run_replay.py data/W4 --grid join --ns 1800,7200,14400 --R 400 --K 8,16 --labels all --out results/W4_join
+  ```
+- **Pilot that came before this amendment:** 1,000 random pairs (seed 20261126), $1.07, 477 input / 12 output
+  tokens per call. Gold base rate on the universe π = 0.0568 (5,112 pairs). Opus vs gold on the pilot: agreement
+  0.988 (TP 55, FP 3, FN 9, TN 933); the 12 disagreements are lukewarm reviews. Opus said yes to 0 of the 896
+  different-movie pilot pairs. Proxy AUC vs gold 0.977 (same movie 0.999; verdict within a movie 0.506).
+  The pilot pairs are part of the universe.

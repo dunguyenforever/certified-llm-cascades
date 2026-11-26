@@ -1,0 +1,22 @@
+{
+  "workload": "W4: one semantic join over Rotten Tomatoes critic reviews (the Reviews task of FDJ and SemBench), 300 x 300 pairs",
+  "oracle_model": "claude-opus-5-5",
+  "proxy_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "system": "You compare two movie reviews written by professional critics, for a research study. Each review comes with the title of the movie it is about. Judge only from the text shown.",
+  "predicates": [
+    {
+      "name": "same_movie_same_verdict",
+      "question": "Are these two reviews about the same movie, and do they give the same overall verdict on it, meaning both are favorable or both are unfavorable?"
+    }
+  ],
+  "oracle_instruction": "Answer with JSON: {\"answer\": true} if the answer is yes, {\"answer\": false} if it is no.",
+  "design": {
+    "seed": 20261126,
+    "movies": 10,
+    "reviews_per_side_per_movie": 30,
+    "min_reviews_per_movie": 60,
+    "min_review_chars": 40,
+    "max_review_chars": 1000,
+    "pilot_pairs": 1000
+  }
+}
