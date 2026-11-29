@@ -1,0 +1,7 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+pilotfit emb->haiku->opus,1800,PlanCert frontier K=8,200,0.0,0.0,0.0,0.0188,0.267,0.2146,0.075
+pilotfit emb->haiku->opus,1800,B1 oracle,200,0.0,0.0,0.0,0.0188,1.0,0.0,1.0
+pilotfit emb->haiku->opus,7200,B1 oracle,200,0.0,0.0,0.0,0.0188,1.0,0.0,1.0
+pilotfit emb->haiku->opus,7200,PlanCert frontier K=8,200,0.0,0.0,0.0,0.0188,0.2584,0.0049,0.0
+pilotfit emb->haiku->opus,14400,PlanCert frontier K=8,200,0.0,0.0,0.0,0.0188,0.3361,0.0051,0.0
+pilotfit emb->haiku->opus,14400,B1 oracle,200,0.0,0.0,0.0,0.0188,1.0,0.0,1.0

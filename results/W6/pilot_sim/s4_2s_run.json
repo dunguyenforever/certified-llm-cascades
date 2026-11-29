@@ -1,0 +1,25 @@
+{
+  "args": {
+    "universe": "data/W6sim/s4_2s",
+    "ns": "1800,7200,14400",
+    "R": 200,
+    "recall": 0.9,
+    "precision": 0.9,
+    "delta": 0.1,
+    "grid": "join",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8",
+    "methods": "B1 oracle;PlanCert frontier K=8",
+    "labels": "all",
+    "h8": false,
+    "importance": false,
+    "seed": 20261109,
+    "shard": null,
+    "out": "results/W6/pilot_sim\\s4_2s"
+  },
+  "grid_size": 153,
+  "hindsight_exec_cost_ratio": 0.20675555555555555,
+  "oracle_plan_cost": 90000.0,
+  "seconds": 187.9
+}

@@ -1,0 +1,11 @@
+pilotfit emb->haiku->opus: N=90000, m=1, grid=(2448,) (2448 plans), methods=['B1 oracle', 'PlanCert frontier K=8']
+[pilotfit emb->haiku->opus] n=1800 done, 65s
+[pilotfit emb->haiku->opus] n=7200 done, 208s
+[pilotfit emb->haiku->opus] n=14400 done, 442s
+{'workload': 'pilotfit emb->haiku->opus', 'n_cal': 1800, 'method': 'PlanCert frontier K=8', 'runs': 200, 'violation_rate': 0.005, 'viol_se': 0.005, 'wilson_lo': 0.0009, 'wilson_hi': 0.0278, 'mean_cost_ratio': 0.2876, 'sd_cost_ratio': 0.2168, 'oracle_fallback': 0.08}
+{'workload': 'pilotfit emb->haiku->opus', 'n_cal': 1800, 'method': 'B1 oracle', 'runs': 200, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0188, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'pilotfit emb->haiku->opus', 'n_cal': 7200, 'method': 'PlanCert frontier K=8', 'runs': 200, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0188, 'mean_cost_ratio': 0.2579, 'sd_cost_ratio': 0.0066, 'oracle_fallback': 0.0}
+{'workload': 'pilotfit emb->haiku->opus', 'n_cal': 7200, 'method': 'B1 oracle', 'runs': 200, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0188, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'pilotfit emb->haiku->opus', 'n_cal': 14400, 'method': 'B1 oracle', 'runs': 200, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0188, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'pilotfit emb->haiku->opus', 'n_cal': 14400, 'method': 'PlanCert frontier K=8', 'runs': 200, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0188, 'mean_cost_ratio': 0.3351, 'sd_cost_ratio': 0.0007, 'oracle_fallback': 0.0}
+hindsight best feasible execution cost / oracle: 0.1582823673148122
