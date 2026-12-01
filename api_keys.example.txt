@@ -7,3 +7,6 @@
 # is rejected), the runner switches to the next line automatically.
 account1 = PASTE-KEY-HERE
 account2 = PASTE-KEY-HERE
+
+# OpenAI key, for the second oracle family (P2). Lines whose label starts with OPENAI are never sent to Anthropic.
+OPENAI_API_KEY = PASTE-KEY-HERE

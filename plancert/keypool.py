@@ -33,13 +33,11 @@ class NoKeysLeft(RuntimeError):
     """Every key in the file is exhausted or invalid."""
 
 
-def load_keys(path: Optional[os.PathLike] = None) -> list[tuple[str, str]]:
-    """Read ``label = key`` lines (or bare keys). Skips comments, blanks and placeholders."""
-    p = Path(path or os.environ.get("PLANCERT_KEY_FILE") or DEFAULT_KEY_FILE)
-    if not p.exists():
-        raise FileNotFoundError(
-            f"{p} not found. Copy api_keys.example.txt to api_keys.txt and paste your keys.")
-    keys: list[tuple[str, str]] = []
+OPENAI_PREFIX = "OPENAI"   # lines whose label starts with this hold OpenAI keys, never sent to Anthropic
+
+
+def _key_lines(p: Path) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
     for line in p.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -47,13 +45,42 @@ def load_keys(path: Optional[os.PathLike] = None) -> list[tuple[str, str]]:
         if "=" in line:
             label, key = (s.strip() for s in line.split("=", 1))
         else:
-            label, key = f"key{len(keys) + 1}", line
+            label, key = "", line
         if not key or key.upper().startswith("PASTE"):
+            continue
+        out.append((label, key))
+    return out
+
+
+def _key_file(path: Optional[os.PathLike]) -> Path:
+    p = Path(path or os.environ.get("PLANCERT_KEY_FILE") or DEFAULT_KEY_FILE)
+    if not p.exists():
+        raise FileNotFoundError(
+            f"{p} not found. Copy api_keys.example.txt to api_keys.txt and paste your keys.")
+    return p
+
+
+def load_keys(path: Optional[os.PathLike] = None) -> list[tuple[str, str]]:
+    """Read the Anthropic ``label = key`` lines (or bare keys). Skips comments, blanks, placeholders and
+    OpenAI lines (label starting with ``OPENAI``)."""
+    p = _key_file(path)
+    keys: list[tuple[str, str]] = []
+    for label, key in _key_lines(p):
+        if label.upper().startswith(OPENAI_PREFIX):
             continue
         keys.append((label or f"key{len(keys) + 1}", key))
     if not keys:
         raise NoKeysLeft(f"No usable keys in {p} (only placeholders or comments).")
     return keys
+
+
+def openai_key(path: Optional[os.PathLike] = None) -> str:
+    """The OpenAI key from the ``OPENAI_API_KEY = ...`` line of api_keys.txt. Never printed."""
+    p = _key_file(path)
+    for label, key in _key_lines(p):
+        if label.upper().startswith(OPENAI_PREFIX):
+            return key
+    raise NoKeysLeft(f"No OpenAI key in {p}: put it on the line 'OPENAI_API_KEY = ...'.")
 
 
 def _error_code(err) -> str:
@@ -94,8 +121,16 @@ class KeyPool:
     def __init__(self, path: Optional[os.PathLike] = None,
                  log: Callable[[str], None] = print,
                  client_factory: Optional[Callable[[str], object]] = None,
-                 max_retries: int = 4):
+                 max_retries: int = 4,
+                 only: Optional[list[str]] = None):
         self._keys = load_keys(path)
+        # Restrict the pool to some labels (argument, or PLANCERT_KEY_ONLY="account1,account2").
+        only = only or [s.strip() for s in os.environ.get("PLANCERT_KEY_ONLY", "").split(",") if s.strip()]
+        if only:
+            unknown = set(only) - {lab for lab, _ in self._keys}
+            if unknown:
+                raise NoKeysLeft(f"labels not in the key file: {sorted(unknown)}")
+            self._keys = [(lab, k) for lab, k in self._keys if lab in only]
         self._i = 0
         self._lock = threading.Lock()
         self._clients: dict[str, object] = {}

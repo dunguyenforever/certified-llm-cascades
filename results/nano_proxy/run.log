@@ -1,0 +1,142 @@
+wrote workloads/W2/all_nano_low: 4176 units, stage cost 0.015667 ($0.0000468 per call); dropped 0
+wrote data/W2_nano_low: N=4176, |Y*|=1795, predicates=['personal_attack', 'content_dispute']
+wrote workloads/W2/all_nano_min: 4176 units, stage cost 0.006907 ($0.0000207 per call); dropped 0
+wrote data/W2_nano_min: N=4176, |Y*|=1795, predicates=['personal_attack', 'content_dispute']
+pairing check 2026-11-29 10:51: 42 rows (reps 0 and 200 at n = 400, 800, 1600; 7 methods) re-run with the current code and compared with results/W2_fine_raw.csv on recall, precision, violated, exec_cost, label_cost, cost_ratio, fallback
+mismatches: 0
+result: PASS
+seconds: 30
+[10:51:46] replay results/nano_proxy/W2_nano_low_fine (4 shards)
+merged 4 shards: 8400 raw rows -> results/nano_proxy/W2_nano_low_fine_raw.csv, _summary.csv, _run.json
+[11:22:52] replay results/nano_proxy/W2_nano_min_fine (4 shards)
+merged 4 shards: 8400 raw rows -> results/nano_proxy/W2_nano_min_fine_raw.csv, _summary.csv, _run.json
+H12 (amendments/2026-11-29_weak_proxy.md): W2 with gpt-5-nano as the proxy, two arms
+pairing check 2026-11-29 10:51: 42 rows (reps 0 and 200 at n = 400, 800, 1600; 7 methods) re-run with the current code and compared with results/W2_fine_raw.csv on recall, precision, violated, exec_cost, label_cost, cost_ratio, fallback
+mismatches: 0
+result: PASS
+
+== arm low: gpt-5-nano (reasoning effort low; API reports ['gpt-5-nano-2025-08-07']), oracle claude-opus-5-5 ==
+N 4176; dropped units 0; units and Opus labels identical to tab:w2: True
+personal_attack: AUC against Opus 0.7415 (Haiku 0.9737)
+content_dispute: AUC against Opus 0.7412 (Haiku 0.9289)
+mean AUC 0.7413 (Haiku 0.9513); weaker iff <= 0.9013: weaker
+personal_attack (arm): share of scores >= 0.95 0.005; >= 0.8 0.500 (Opus yes among them 0.751); < 0.2 0.266 (Opus yes among them 0.119); between 0.234; 31 distinct values
+personal_attack (Haiku): share of scores >= 0.95 0.078; >= 0.8 0.366 (Opus yes among them 0.988); < 0.2 0.313 (Opus yes among them 0.014); between 0.321; 49 distinct values
+content_dispute (arm): share of scores >= 0.95 0.000; >= 0.8 0.699 (Opus yes among them 0.815); < 0.2 0.069 (Opus yes among them 0.055); between 0.232; 33 distinct values
+content_dispute (Haiku): share of scores >= 0.95 0.046; >= 0.8 0.497 (Opus yes among them 0.969); < 0.2 0.187 (Opus yes among them 0.118); between 0.315; 43 distinct values
+stage cost 0.015667 (Haiku 0.023354); $ per call {'gpt-5-nano': 4.684370090996169e-05, 'opus': 0.00299}; mean tokens {'input_tokens': 732.74688697318, 'output_tokens': 144.45617816091954, 'reasoning_tokens': 124.93486590038314}
+hindsight-best execution cost / B1: 0.712 (Haiku 0.136); grid 28900 plans
+
+violation [Wilson] / cost / fallback (Haiku, tab:w2, in brackets); paired cost difference arm - Haiku
+  n=400 B1 oracle: 0.000 [0.000, 0.010] / 1.000 / 1.00  (Haiku 0.000 / 1.000 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=400 B2 fixed: 1.000 [0.990, 1.000] / 0.265 / 0.00  (Haiku 0.000 / 0.350 / 0.00); diff -0.084 [-0.084, -0.084]; misses median 0.1594 max 0.1594
+  n=400 B4 even split: 0.000 [0.000, 0.010] / 1.123 / 1.00  (Haiku 0.000 / 1.123 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=400 B6 posterior: 0.100 [0.074, 0.133] / 0.874 / 0.00  (Haiku 0.068 / 0.294 / 0.00); diff +0.581 [+0.574, +0.587]; misses median 0.0124 max 0.0434
+  n=400 B7 grid LTT: 0.000 [0.000, 0.010] / 1.123 / 1.00  (Haiku 0.000 / 1.123 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=400 PlanCert frontier K=8: 0.003 [0.000, 0.014] / 1.081 / 0.23  (Haiku 0.000 / 0.841 / 0.57); diff +0.240 [+0.208, +0.273]; misses median 0.0089 max 0.0089
+  n=400 PlanCert frontier K=16: 0.003 [0.000, 0.014] / 1.081 / 0.23  (Haiku 0.000 / 0.846 / 0.58); diff +0.235 [+0.202, +0.268]; misses median 0.0089 max 0.0089
+  n=800 B1 oracle: 0.000 [0.000, 0.010] / 1.000 / 1.00  (Haiku 0.000 / 1.000 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=800 B2 fixed: 1.000 [0.990, 1.000] / 0.265 / 0.00  (Haiku 0.000 / 0.350 / 0.00); diff -0.084 [-0.084, -0.084]; misses median 0.1594 max 0.1594
+  n=800 B4 even split: 0.000 [0.000, 0.010] / 1.244 / 0.86  (Haiku 0.000 / 1.195 / 0.82); diff +0.048 [+0.038, +0.059]
+  n=800 B6 posterior: 0.115 [0.087, 0.150] / 0.982 / 0.00  (Haiku 0.115 / 0.400 / 0.00); diff +0.581 [+0.577, +0.586]; misses median 0.0103 max 0.0420
+  n=800 B7 grid LTT: 0.000 [0.000, 0.010] / 1.199 / 0.00  (Haiku 0.000 / 0.547 / 0.00); diff +0.652 [+0.647, +0.657]
+  n=800 PlanCert frontier K=8: 0.000 [0.000, 0.010] / 1.154 / 0.03  (Haiku 0.000 / 0.561 / 0.05); diff +0.593 [+0.574, +0.610]
+  n=800 PlanCert frontier K=16: 0.000 [0.000, 0.010] / 1.151 / 0.02  (Haiku 0.000 / 0.567 / 0.06); diff +0.584 [+0.564, +0.603]
+  n=1600 B1 oracle: 0.000 [0.000, 0.010] / 1.000 / 1.00  (Haiku 0.000 / 1.000 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=1600 B2 fixed: 1.000 [0.990, 1.000] / 0.265 / 0.00  (Haiku 0.000 / 0.350 / 0.00); diff -0.084 [-0.084, -0.084]; misses median 0.1594 max 0.1594
+  n=1600 B4 even split: 0.000 [0.000, 0.010] / 1.457 / 0.00  (Haiku 0.000 / 0.885 / 0.00); diff +0.572 [+0.568, +0.575]
+  n=1600 B6 posterior: 0.115 [0.087, 0.150] / 1.221 / 0.00  (Haiku 0.105 / 0.640 / 0.00); diff +0.581 [+0.578, +0.585]; misses median 0.0008 max 0.0209
+  n=1600 B7 grid LTT: 0.000 [0.000, 0.010] / 1.325 / 0.00  (Haiku 0.000 / 0.709 / 0.00); diff +0.616 [+0.611, +0.620]
+  n=1600 PlanCert frontier K=8: 0.000 [0.000, 0.010] / 1.319 / 0.00  (Haiku 0.000 / 0.715 / 0.00); diff +0.604 [+0.596, +0.612]
+  n=1600 PlanCert frontier K=16: 0.000 [0.000, 0.010] / 1.314 / 0.00  (Haiku 0.000 / 0.712 / 0.00); diff +0.602 [+0.595, +0.610]
+
+PlanCert K=8 against B1 (cost / B1 with its bootstrap interval)
+  n=400: 1.081 [1.076, 1.087] of B1; fallback 0.23
+  n=800: 1.154 [1.146, 1.161] of B1; fallback 0.03
+  n=1600: 1.319 [1.312, 1.326] of B1; fallback 0.00
+PlanCert K=8 minus the baselines on the same repetitions
+  n=400: PlanCert K=8 - B2 fixed: +0.816 [+0.811, +0.822]
+  n=400: PlanCert K=8 - B4 even split: -0.041 [-0.047, -0.035]
+  n=400: PlanCert K=8 - B6 posterior: +0.207 [+0.200, +0.215]
+  n=400: PlanCert K=8 - B7 grid LTT: -0.041 [-0.047, -0.035]
+  n=800: PlanCert K=8 - B2 fixed: +0.888 [+0.881, +0.896]
+  n=800: PlanCert K=8 - B4 even split: -0.090 [-0.098, -0.083]
+  n=800: PlanCert K=8 - B6 posterior: +0.172 [+0.163, +0.180]
+  n=800: PlanCert K=8 - B7 grid LTT: -0.045 [-0.053, -0.038]
+  n=1600: PlanCert K=8 - B2 fixed: +1.054 [+1.047, +1.061]
+  n=1600: PlanCert K=8 - B4 even split: -0.138 [-0.144, -0.131]
+  n=1600: PlanCert K=8 - B6 posterior: +0.098 [+0.091, +0.105]
+  n=1600: PlanCert K=8 - B7 grid LTT: -0.006 [-0.012, +0.001]
+
+H12 (low) informativeness: mean AUC 0.7413 <= 0.9013 -> weaker proxy
+H12 (low) (a) PlanCert K=8 violation <= 0.13 at every n: 0.0025, 0.0000, 0.0000 -> PASS
+H12 (low) (b) B2 violates: recall 0.9370, precision 0.7406 -> PASS
+H12 (low) (c) PlanCert K=8 costs more than with Haiku at every n: n=400 +0.240 [+0.208, +0.273]; n=800 +0.593 [+0.574, +0.610]; n=1600 +0.604 [+0.596, +0.612] -> PASS
+H12 (low): (a) holds, (b) holds, (c) holds
+
+== arm minimal: gpt-5-nano (reasoning effort minimal; API reports ['gpt-5-nano-2025-08-07']), oracle claude-opus-5-5 ==
+N 4176; dropped units 0; units and Opus labels identical to tab:w2: True
+personal_attack: AUC against Opus 0.9025 (Haiku 0.9737)
+content_dispute: AUC against Opus 0.7742 (Haiku 0.9289)
+mean AUC 0.8383 (Haiku 0.9513); weaker iff <= 0.9013: weaker
+personal_attack (arm): share of scores >= 0.95 0.000; >= 0.8 0.040 (Opus yes among them 0.97); < 0.2 0.174 (Opus yes among them 0.034); between 0.785; 62 distinct values
+personal_attack (Haiku): share of scores >= 0.95 0.078; >= 0.8 0.366 (Opus yes among them 0.988); < 0.2 0.313 (Opus yes among them 0.014); between 0.321; 49 distinct values
+content_dispute (arm): share of scores >= 0.95 0.000; >= 0.8 0.036 (Opus yes among them 0.926); < 0.2 0.005 (Opus yes among them 0.0); between 0.960; 56 distinct values
+content_dispute (Haiku): share of scores >= 0.95 0.046; >= 0.8 0.497 (Opus yes among them 0.969); < 0.2 0.187 (Opus yes among them 0.118); between 0.315; 43 distinct values
+stage cost 0.006907 (Haiku 0.023354); $ per call {'gpt-5-nano': 2.06516558908046e-05, 'opus': 0.00299}; mean tokens {'input_tokens': 732.74688697318, 'output_tokens': 19.99940134099617, 'reasoning_tokens': 0.0}
+hindsight-best execution cost / B1: 0.446 (Haiku 0.136); grid 28900 plans
+
+violation [Wilson] / cost / fallback (Haiku, tab:w2, in brackets); paired cost difference arm - Haiku
+  n=400 B1 oracle: 0.000 [0.000, 0.010] / 1.000 / 1.00  (Haiku 0.000 / 1.000 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=400 B2 fixed: 0.000 [0.000, 0.010] / 0.852 / 0.00  (Haiku 0.000 / 0.350 / 0.00); diff +0.502 [+0.502, +0.502]
+  n=400 B4 even split: 0.000 [0.000, 0.010] / 1.123 / 1.00  (Haiku 0.000 / 1.123 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=400 B6 posterior: 0.107 [0.081, 0.142] / 0.619 / 0.00  (Haiku 0.068 / 0.294 / 0.00); diff +0.325 [+0.321, +0.330]; misses median 0.0130 max 0.0465
+  n=400 B7 grid LTT: 0.000 [0.000, 0.010] / 1.123 / 1.00  (Haiku 0.000 / 1.123 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=400 PlanCert frontier K=8: 0.003 [0.000, 0.014] / 0.987 / 0.45  (Haiku 0.000 / 0.841 / 0.57); diff +0.146 [+0.113, +0.179]; misses median 0.0153 max 0.0153
+  n=400 PlanCert frontier K=16: 0.003 [0.000, 0.014] / 0.988 / 0.46  (Haiku 0.000 / 0.846 / 0.58); diff +0.142 [+0.109, +0.175]; misses median 0.0153 max 0.0153
+  n=800 B1 oracle: 0.000 [0.000, 0.010] / 1.000 / 1.00  (Haiku 0.000 / 1.000 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=800 B2 fixed: 0.000 [0.000, 0.010] / 0.852 / 0.00  (Haiku 0.000 / 0.350 / 0.00); diff +0.502 [+0.502, +0.502]
+  n=800 B4 even split: 0.000 [0.000, 0.010] / 1.235 / 0.82  (Haiku 0.000 / 1.195 / 0.82); diff +0.039 [+0.031, +0.048]
+  n=800 B6 posterior: 0.075 [0.053, 0.105] / 0.722 / 0.00  (Haiku 0.115 / 0.400 / 0.00); diff +0.322 [+0.319, +0.324]; misses median 0.0066 max 0.0320
+  n=800 B7 grid LTT: 0.000 [0.000, 0.010] / 0.972 / 0.00  (Haiku 0.000 / 0.547 / 0.00); diff +0.425 [+0.419, +0.431]
+  n=800 PlanCert frontier K=8: 0.000 [0.000, 0.010] / 0.906 / 0.02  (Haiku 0.000 / 0.561 / 0.05); diff +0.345 [+0.325, +0.363]
+  n=800 PlanCert frontier K=16: 0.000 [0.000, 0.010] / 0.904 / 0.03  (Haiku 0.000 / 0.567 / 0.06); diff +0.337 [+0.316, +0.357]
+  n=1600 B1 oracle: 0.000 [0.000, 0.010] / 1.000 / 1.00  (Haiku 0.000 / 1.000 / 1.00); diff +0.000 [+0.000, +0.000]
+  n=1600 B2 fixed: 0.000 [0.000, 0.010] / 0.852 / 0.00  (Haiku 0.000 / 0.350 / 0.00); diff +0.502 [+0.502, +0.502]
+  n=1600 B4 even split: 0.000 [0.000, 0.010] / 1.293 / 0.00  (Haiku 0.000 / 0.885 / 0.00); diff +0.408 [+0.405, +0.411]
+  n=1600 B6 posterior: 0.055 [0.037, 0.082] / 0.957 / 0.00  (Haiku 0.105 / 0.640 / 0.00); diff +0.318 [+0.316, +0.319]; misses median 0.0017 max 0.0190
+  n=1600 B7 grid LTT: 0.000 [0.000, 0.010] / 1.077 / 0.00  (Haiku 0.000 / 0.709 / 0.00); diff +0.368 [+0.364, +0.373]
+  n=1600 PlanCert frontier K=8: 0.000 [0.000, 0.010] / 1.063 / 0.00  (Haiku 0.000 / 0.715 / 0.00); diff +0.348 [+0.340, +0.356]
+  n=1600 PlanCert frontier K=16: 0.000 [0.000, 0.010] / 1.058 / 0.00  (Haiku 0.000 / 0.712 / 0.00); diff +0.346 [+0.339, +0.353]
+
+PlanCert K=8 against B1 (cost / B1 with its bootstrap interval)
+  n=400: 0.987 [0.973, 1.001] of B1; fallback 0.45
+  n=800: 0.906 [0.895, 0.916] of B1; fallback 0.02
+  n=1600: 1.063 [1.056, 1.070] of B1; fallback 0.00
+PlanCert K=8 minus the baselines on the same repetitions
+  n=400: PlanCert K=8 - B2 fixed: +0.136 [+0.122, +0.149]
+  n=400: PlanCert K=8 - B4 even split: -0.135 [-0.149, -0.121]
+  n=400: PlanCert K=8 - B6 posterior: +0.368 [+0.355, +0.382]
+  n=400: PlanCert K=8 - B7 grid LTT: -0.135 [-0.149, -0.121]
+  n=800: PlanCert K=8 - B2 fixed: +0.054 [+0.043, +0.065]
+  n=800: PlanCert K=8 - B4 even split: -0.329 [-0.340, -0.318]
+  n=800: PlanCert K=8 - B6 posterior: +0.183 [+0.173, +0.194]
+  n=800: PlanCert K=8 - B7 grid LTT: -0.066 [-0.076, -0.055]
+  n=1600: PlanCert K=8 - B2 fixed: +0.211 [+0.204, +0.218]
+  n=1600: PlanCert K=8 - B4 even split: -0.230 [-0.237, -0.224]
+  n=1600: PlanCert K=8 - B6 posterior: +0.105 [+0.099, +0.112]
+  n=1600: PlanCert K=8 - B7 grid LTT: -0.015 [-0.021, -0.008]
+
+H12 (minimal) informativeness: mean AUC 0.8383 <= 0.9013 -> weaker proxy
+H12 (minimal) (a) PlanCert K=8 violation <= 0.13 at every n: 0.0025, 0.0000, 0.0000 -> PASS
+H12 (minimal) (b) B2 violates: recall 0.9894, precision 0.9961 -> FAIL
+H12 (minimal) (c) PlanCert K=8 costs more than with Haiku at every n: n=400 +0.146 [+0.113, +0.179]; n=800 +0.345 [+0.325, +0.363]; n=1600 +0.348 [+0.340, +0.356] -> PASS
+H12 (minimal): (a) holds, (b) fails, (c) holds
+
+== run record ==
+low: smoke calls 0; pass requests scored 8352, failed attempts 0 , direct retries 0; $0.3912 billed (conservative $0.4286); batches batch_6b0c46160c408190b96fe0afa8857d67 (8352 req, created 2026-11-29T10:34:46, collected 2026-11-29T10:47:21, completed)
+minimal: smoke calls 5; pass requests scored 8352, failed attempts 0 , direct retries 0; $0.1727 billed (conservative $0.2071); batches batch_6b0c461f3d1881908a7064eca4616c13 (8352 req, created 2026-11-29T10:34:55, collected 2026-11-29T10:50:26, completed)
+study spend (both arms, smoke included): $0.5639 billed, $0.6358 conservative; cap $5.00
+
+exploratory: PlanCert K=8 cost, minimal - low: n=400 -0.094 [-0.109, -0.080]; n=800 -0.248 [-0.261, -0.235]; n=1600 -0.256 [-0.266, -0.247]
+[12:03:47] all done

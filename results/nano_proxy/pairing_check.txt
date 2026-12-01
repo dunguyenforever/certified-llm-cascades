@@ -1,0 +1,14 @@
+pairing check 2026-11-29 10:51: 42 rows (reps 0 and 200 at n = 400, 800, 1600; 7 methods) re-run with the current code and compared with results/W2_fine_raw.csv on recall, precision, violated, exec_cost, label_cost, cost_ratio, fallback
+mismatches: 0
+result: PASS
+seconds: 30
+code used (sha256, first 16 hex):
+  22a21039234e18b4  plancert\__init__.py
+  fe0d60b86d4856a0  plancert\baselines.py
+  7acd3f7b8d795555  plancert\keypool.py
+  dac07d06af8d2ada  plancert\plans.py
+  95198cdff9c4d5a0  plancert\replay.py
+  5a9d3c393312ab65  plancert\select.py
+  bfe5efe333aa040b  plancert\stats.py
+  67fa70e14330a26d  plancert\universe.py
+  3583ba3f49ad5f81  scripts\run_replay.py

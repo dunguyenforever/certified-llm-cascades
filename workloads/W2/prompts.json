@@ -2,6 +2,7 @@
   "workload": "W2: two semantic filters over Wikipedia talk-page conversations (CGA-WIKI)",
   "oracle_model": "claude-opus-5-5",
   "proxy_model": "claude-haiku-5-5",
+  "middle_model": "claude-sonnet-5-5",
   "max_chars": 20000,
   "system": "You label Wikipedia talk-page conversations for a research study. Read the whole conversation and answer the question about it. Judge only from the text shown.",
   "predicates": [

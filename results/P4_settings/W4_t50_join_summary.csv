@@ -1,0 +1,16 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W4 Rotten Tomatoes reviews join (all),50,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.0006,0.0,1.0
+W4 Rotten Tomatoes reviews join (all),50,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8678,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),50,B6 posterior,400,0.0,0.0,0.0,0.0095,0.7299,0.4266,0.7125
+W4 Rotten Tomatoes reviews join (all),50,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W4 Rotten Tomatoes reviews join (all),50,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.0006,0.0,1.0
+W4 Rotten Tomatoes reviews join (all),100,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.9988,0.0462,0.9975
+W4 Rotten Tomatoes reviews join (all),100,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8678,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),100,B6 posterior,400,0.0,0.0,0.0,0.0095,0.2496,0.3712,0.195
+W4 Rotten Tomatoes reviews join (all),100,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W4 Rotten Tomatoes reviews join (all),100,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.0011,0.0,1.0
+W4 Rotten Tomatoes reviews join (all),150,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.9742,0.1562,0.97
+W4 Rotten Tomatoes reviews join (all),150,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8678,0.0,0.0
+W4 Rotten Tomatoes reviews join (all),150,B6 posterior,400,0.0,0.0,0.0,0.0095,0.0858,0.1708,0.0325
+W4 Rotten Tomatoes reviews join (all),150,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W4 Rotten Tomatoes reviews join (all),150,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.0017,0.0,1.0

@@ -1,0 +1,16 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W2 CGA-WIKI two filters (all),50,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all),50,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.5247,0.421,0.42
+W2 CGA-WIKI two filters (all),50,B6 posterior,400,0.0,0.0,0.0,0.0095,0.0641,0.0277,0.0
+W2 CGA-WIKI two filters (all),50,B2 fixed,400,0.0,0.0,0.0,0.0095,0.3496,0.0,0.0
+W2 CGA-WIKI two filters (all),50,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.0153,0.0,1.0
+W2 CGA-WIKI two filters (all),100,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all),100,B2 fixed,400,0.0,0.0,0.0,0.0095,0.3496,0.0,0.0
+W2 CGA-WIKI two filters (all),100,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.1641,0.1892,0.0425
+W2 CGA-WIKI two filters (all),100,B6 posterior,400,0.0,0.0,0.0,0.0095,0.0587,0.01,0.0
+W2 CGA-WIKI two filters (all),100,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.2049,0.1356,0.0225
+W2 CGA-WIKI two filters (all),150,B2 fixed,400,0.0,0.0,0.0,0.0095,0.3496,0.0,0.0
+W2 CGA-WIKI two filters (all),150,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.1196,0.0603,0.0025
+W2 CGA-WIKI two filters (all),150,B6 posterior,400,0.0,0.0,0.0,0.0095,0.0702,0.0058,0.0
+W2 CGA-WIKI two filters (all),150,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all),150,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.1378,0.0295,0.0

@@ -16,6 +16,10 @@ spec.json:
 Each predicate CSV has `unit_id`, the oracle output (0/1), one score column per proxy stage (in [0,1], in stage
 order) and optionally a second oracle run. For a join, unit_id identifies a pair and a one-sided predicate is
 repeated for every pair that contains the row. Costs are per call, in any unit (e.g. dollars or oracle-call equivalents).
+
+Optional per predicate: "broadcast": {"sep": "_", "part": 0}. The predicate CSV then has one line per row (its
+unit_id is a row id, e.g. L007), and each pair unit u reads the row u.split(sep)[part]; the predicate is stored per
+pair with `groups` = the row's position in the CSV (see plancert/universe.py). Its costs in the spec are per pair.
 """
 import csv
 import json
@@ -45,6 +49,13 @@ def main():
     for p in spec["predicates"]:
         rows = read_csv(os.path.join(base, p["file"]))
         N = len(units)
+        groups = None
+        if p.get("broadcast"):
+            b = p["broadcast"]
+            row_pos = {r["unit_id"]: k for k, r in enumerate(rows)}
+            groups = np.array([row_pos[u.split(b["sep"])[b["part"]]] for u in units], dtype=np.int64)
+            per_row = rows
+            rows = [dict(per_row[g], unit_id=u) for u, g in zip(units, groups)]
         orc = np.full(N, -1); sc = np.full((N, len(p["score_columns"])), np.nan)
         o2 = np.full(N, -1) if p.get("oracle2_column") else None
         for r in rows:
@@ -59,7 +70,7 @@ def main():
         if np.isnan(sc).any() or sc.min() < 0 or sc.max() > 1:
             raise SystemExit(f"{p['name']}: scores missing or outside [0, 1]")
         preds.append(Predicate(p["name"], orc.astype(bool), sc, p["stage_costs"], p["oracle_cost"],
-                               oracle2=None if o2 is None else o2.astype(bool)))
+                               oracle2=None if o2 is None else o2.astype(bool), groups=groups))
     U = Universe(spec["name"], preds, meta=dict(notes=spec.get("notes", {}), units_file=spec["units"]))
     U.save(out)
     print(f"wrote {out}: N={U.N}, |Y*|={int(U.y_star().sum())}, predicates={[p.name for p in preds]}")

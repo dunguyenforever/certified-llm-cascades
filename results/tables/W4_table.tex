@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
-\caption{W4 (one join over Rotten Tomatoes reviews, $N=90{,}000$ pairs, 153 plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=400$. Each cell: violation rate / total cost as a fraction of B1 (execution plus labels) / fallback rate to the oracle plan. Labels alone cost $0.02$, $0.08$, $0.16$; the cheapest feasible plan in hindsight costs $0.089$ to execute. With one operator, B4 is a Bonferroni test over the same grid as B7, with $\delta$ split between a recall test and a false-accept test. B4 and B6 are our reimplementations in the spirit of BARGAIN and Stretto, not their code.}\label{tab:w4}
+\caption{W4 (one join over Rotten Tomatoes reviews, $N=90{,}000$ pairs, 153 plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=400$. Cell: violation rate / total cost (execution plus labels) as a fraction of B1 / oracle-fallback rate. Labels alone cost $0.02$, $0.08$, $0.16$; the hindsight-optimal execution costs $0.089$. Wilson 95\% intervals: upper bound $0.0095$ at 0 violations and $0.014$ at 1; B6, by $n$: $[0.057,0.111]$, $[0.041,0.088]$, $[0.033,0.076]$. With one operator, B4 is a Bonferroni test over the same grid as B7, with $\delta$ split between a recall test and a false-accept test. B4 and B6 are our reimplementations in the spirit of BARGAIN and Stretto, not their code.}\label{tab:w4}
 \resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
 \toprule
 Method & $n=1{,}800$ & $n=7{,}200$ & $n=14{,}400$ \\

@@ -1,0 +1,22 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W2 CGA-WIKI two filters (all_gptproxy),400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (all_gptproxy),400,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all_gptproxy),400,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.9069,0.2519,0.525
+W2 CGA-WIKI two filters (all_gptproxy),400,B6 posterior,400,0.1075,0.0155,0.0808,0.1417,0.3172,0.0971,0.0
+W2 CGA-WIKI two filters (all_gptproxy),400,B2 fixed,400,1.0,0.0,0.9905,1.0,0.0697,0.0,0.0
+W2 CGA-WIKI two filters (all_gptproxy),400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.8914,0.2543,0.4925
+W2 CGA-WIKI two filters (all_gptproxy),400,B4 even split,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (all_gptproxy),800,B4 even split,400,0.0,0.0,0.0,0.0095,1.2105,0.079,0.8225
+W2 CGA-WIKI two filters (all_gptproxy),800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.7502,0.1135,0.0
+W2 CGA-WIKI two filters (all_gptproxy),800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all_gptproxy),800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.6681,0.165,0.0325
+W2 CGA-WIKI two filters (all_gptproxy),800,B6 posterior,400,0.0875,0.0141,0.0636,0.1193,0.3869,0.0489,0.0
+W2 CGA-WIKI two filters (all_gptproxy),800,B2 fixed,400,1.0,0.0,0.9905,1.0,0.0697,0.0,0.0
+W2 CGA-WIKI two filters (all_gptproxy),800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.6724,0.1746,0.025
+W2 CGA-WIKI two filters (all_gptproxy),1600,B6 posterior,400,0.105,0.0153,0.0786,0.1389,0.616,0.0223,0.0
+W2 CGA-WIKI two filters (all_gptproxy),1600,B2 fixed,400,1.0,0.0,0.9905,1.0,0.0697,0.0,0.0
+W2 CGA-WIKI two filters (all_gptproxy),1600,PlanCert frontier K=8,400,0.0025,0.0025,0.0004,0.014,0.7888,0.1089,0.0
+W2 CGA-WIKI two filters (all_gptproxy),1600,B4 even split,400,0.0,0.0,0.0,0.0095,1.1175,0.0166,0.0
+W2 CGA-WIKI two filters (all_gptproxy),1600,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.8379,0.0503,0.0
+W2 CGA-WIKI two filters (all_gptproxy),1600,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all_gptproxy),1600,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,0.7939,0.0982,0.0

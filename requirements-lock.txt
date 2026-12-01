@@ -1,0 +1,21 @@
+# Exact versions with which a clean copy of this repository reproduced the results on Nov 30, 2026
+# (Python 3.12.8 on Windows 11, in a fresh virtual environment):
+#   pip install -r requirements-lock.txt
+#   pip install -e . --no-deps
+# tqdm is needed only for BARGAIN's library (scripts/reproduce_all.sh bargain).
+cloudpickle==3.1.2
+joblib==1.6.0
+narwhals==2.27.1
+numpy==2.2.2
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.7.0
+tqdm==4.70.1
+# Not needed to reproduce: the model runners (scripts/run_w*.py) need the packages below; these are the versions
+# installed on the machine that made the model calls, as of Nov 30, 2026.
+# anthropic==2.14.0
+# requests==2.32.5
+# convokit==5.0.0
+# pandas==2.3.2
+# sentence-transformers==6.3.0
+# torch==2.15.0

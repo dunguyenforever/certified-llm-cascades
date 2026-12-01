@@ -7,6 +7,12 @@
     python scripts/run_w2_wiki.py status               # progress and dollars spent per key
     python scripts/run_w2_wiki.py export               # CSVs + spec.json for scripts/build_universe.py
 
+Amendment of 2026-11-26 (HYPOTHESES.md section 7), two more roles on the same units and prompts:
+    --role oracle2   a second, independent Opus run with the oracle prompt (oracle variation, H8 / P4)
+    --role middle    Sonnet with the proxy (confidence) prompt, the middle stage of a three-stage cascade (H7 / P5)
+    python scripts/run_w2_wiki.py export --set all --stages haiku,sonnet --oracle2 --name all3
+Add --key account1 (before the command) to use only that key.
+
 Every step is safe to re-run. Results are appended to data/W2_run/results.jsonl the moment they are
 downloaded, and `submit` sends only (role, predicate, unit) triples that have no result and are not
 waiting in an unfinished batch. If a key runs out of credit, the key pool moves to the next key in
@@ -32,9 +38,11 @@ WL = os.path.join(ROOT, "workloads", "W2")
 RUN = os.path.join(ROOT, "data", "W2_run")
 RAW = os.path.join(ROOT, "data", "raw")
 PROMPTS = json.load(open(os.path.join(WL, "prompts.json"), encoding="utf8"))
-MODELS = {"oracle": PROMPTS["oracle_model"], "proxy": PROMPTS["proxy_model"]}
+MODELS = {"oracle": PROMPTS["oracle_model"], "proxy": PROMPTS["proxy_model"],
+          "oracle2": PROMPTS["oracle_model"], "middle": PROMPTS["middle_model"]}
+KIND = {"oracle": "oracle", "oracle2": "oracle", "proxy": "proxy", "middle": "proxy"}   # prompt and schema used
 # $ per 1M tokens (input, output), standard API rates; batches are billed at half.
-PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50)}
+PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}
 BATCH_DISCOUNT = 0.5
 MAX_PER_BATCH = 5000
 SCHEMAS = {
@@ -79,13 +87,14 @@ def unit_index():
     return _UNIT_INDEX
 
 
-ROLE_OF = {r[0]: r for r in ("oracle", "proxy")}
+PREFIX = {"oracle": "o", "proxy": "p", "oracle2": "r", "middle": "m"}   # o/p are the frozen W2 custom_ids
+ROLE_OF = {v: k for k, v in PREFIX.items()}
 PRED_NAMES = [p["name"] for p in PROMPTS["predicates"]]
 
 
 def cid(role, pred, unit):
     # custom_id allows [A-Za-z0-9_-], max 64 chars: e.g. "o0-1234" = oracle, predicate 0, unit 1234
-    return f"{role[0]}{PRED_NAMES.index(pred)}-{unit_index()[unit]}"
+    return f"{PREFIX[role]}{PRED_NAMES.index(pred)}-{unit_index()[unit]}"
 
 
 def split_cid(custom_id):
@@ -102,12 +111,13 @@ def texts():
 
 
 def request_params(role, pred, text):
-    instr = PROMPTS["oracle_instruction" if role == "oracle" else "proxy_instruction"]
+    kind = KIND[role]
+    instr = PROMPTS["oracle_instruction" if kind == "oracle" else "proxy_instruction"]
     user = f"Conversation:\n<conversation>\n{text}\n</conversation>\n\nQuestion: {pred['question']}\n\n{instr}"
-    return dict(model=MODELS[role], max_tokens=4000 if role == "oracle" else 2000,
+    return dict(model=MODELS[role], max_tokens=4000 if kind == "oracle" else 2000,
                 system=PROMPTS["system"], messages=[{"role": "user", "content": user}],
                 output_config={"effort": "low",
-                               "format": {"type": "json_schema", "schema": SCHEMAS[role]}})
+                               "format": {"type": "json_schema", "schema": SCHEMAS[kind]}})
 
 
 def parse(role, msg):
@@ -121,7 +131,7 @@ def parse(role, msg):
         return None, "no text block"
     try:
         d = json.loads(text)
-        if role == "oracle":
+        if KIND[role] == "oracle":
             return int(bool(d["answer"])), None
         return min(100, max(0, int(d["confidence_yes"]))) / 100.0, None
     except (ValueError, KeyError, TypeError) as e:
@@ -140,6 +150,9 @@ def usage_dict(u):
 
 
 # ---------------------------------------------------------------- commands
+KEYS = None
+
+
 def cmd_prepare(a):
     from convokit import Corpus, download
     os.makedirs(RUN, exist_ok=True)
@@ -200,7 +213,7 @@ def cmd_submit(a):
     if not todo:
         print("nothing to submit: every request has a result or is in a running batch")
         return
-    pool = KeyPool()
+    pool = KeyPool(only=KEYS)
     for s in range(0, len(todo), MAX_PER_BATCH):
         chunk = todo[s:s + MAX_PER_BATCH]
         reqs = [Request(custom_id=cid(a.role, p["name"], u),
@@ -214,11 +227,16 @@ def cmd_submit(a):
 
 
 def cmd_collect(a):
-    pool = KeyPool()
+    pool = KeyPool(only=KEYS)
     batches = jl_read(P_BATCHES)
+    have = {r["batch_id"] for r in jl_read(P_RESULTS)}   # guard: two collect runs at once must not append twice
     changed = False
     for b in batches:
         if b.get("collected"):
+            continue
+        if b["batch_id"] in have:
+            b["collected"] = True
+            changed = True
             continue
         client = pool.client_for(b["key"])
         info = client.messages.batches.retrieve(b["batch_id"])
@@ -274,7 +292,7 @@ def cmd_status(a):
     spend = {}
     for r in res:
         if r.get("usage"):
-            spend[r["key"]] = spend.get(r["key"], 0.0) + cost(r["model"], r["usage"])
+            spend[r["key"]] = spend.get(r["key"], 0.0) + cost(r["model"], r["usage"], batch=r.get("batch", True))
     for k, v in spend.items():
         print(f"spent on key '{k}': ${v:.2f}")
     if ok:
@@ -286,11 +304,42 @@ def cmd_status(a):
             print(f"{role}: ${avg:.5f} per call; full run of {n_units * n_pred} calls: about ${avg * n_units * n_pred:.2f}")
 
 
+def cmd_retry(a):
+    """Send the still-missing requests of one role as direct (non-batch) calls with a larger max_tokens.
+    Used for the 3 middle-model requests that hit max_tokens = 2000 in the batch (2026-11-26)."""
+    ids = read_ids(P_UNITS)
+    T = texts()
+    done, pending = done_and_pending()
+    todo = [(p, u) for p in PROMPTS["predicates"] for u in ids if cid(a.role, p["name"], u) not in done | pending]
+    print(f"{len(todo)} {a.role} requests missing")
+    pool = KeyPool(only=KEYS)
+    rows = []
+    for p, u in todo:
+        params = request_params(a.role, p, T[u])
+        params["max_tokens"] = a.max_tokens
+        if a.max_tokens > 16000:   # stream long requests so the HTTP timeout does not cut them off
+            def go(c):
+                with c.messages.stream(**params) as st:
+                    return st.get_final_message()
+            msg = pool.call(go)
+        else:
+            msg = pool.call(lambda c: c.messages.create(**params))
+        val, err = parse(a.role, msg)
+        if msg.model != MODELS[a.role]:
+            val, err = None, f"model mismatch: {msg.model}"
+        row = {"custom_id": cid(a.role, p["name"], u), "role": a.role, "predicate": p["name"], "unit_id": u,
+               "batch_id": f"direct-max{a.max_tokens}", "key": pool.label, "value": val, "error": err,
+               "model": msg.model, "usage": usage_dict(msg.usage), "batch": False}
+        rows.append(row)
+        print(f"{row['custom_id']}: value={val} err={err} usage={row['usage']}")
+    jl_append(P_RESULTS, rows)
+
+
 def cmd_smoke(a):
     T = texts()
     u = read_ids(P_PILOT)[0]
-    pool = KeyPool()
-    for role in MODELS:
+    pool = KeyPool(only=KEYS)
+    for role in (a.roles.split(",") if a.roles else ["oracle", "proxy"]):
         for p in PROMPTS["predicates"]:
             msg = pool.call(lambda c: c.messages.create(**request_params(role, p, T[u])))
             val, err = parse(role, msg)
@@ -304,60 +353,85 @@ def cmd_export(a):
     for r in jl_read(P_RESULTS):
         if r.get("value") is not None:
             best[(r["role"], r["predicate"], r["unit_id"])] = r
-    out = os.path.join(WL, a.set)
+    out = os.path.join(WL, a.name or a.set)
     os.makedirs(out, exist_ok=True)
     preds, missing = [], 0
-    oracle_cost = proxy_cost = None
-    costs = {"oracle": [], "proxy": []}
+    stage_role = {"haiku": "proxy", "sonnet": "middle"}
+    stages = [s.strip() for s in a.stages.split(",")]
+    costs = {r: [] for r in MODELS}
     for r in best.values():
         costs[r["role"]].append(cost(r["model"], r["usage"]))
-    if costs["oracle"] and costs["proxy"]:
-        oracle_cost = sum(costs["oracle"]) / len(costs["oracle"])
-        proxy_cost = sum(costs["proxy"]) / len(costs["proxy"])
+    mean = {r: (sum(c) / len(c) if c else None) for r, c in costs.items()}
+    roles = ["oracle"] + [stage_role[s] for s in stages] + (["oracle2"] if a.oracle2 else [])
+    cols = ["oracle"] + [f"proxy_{s}" for s in stages] + (["oracle2"] if a.oracle2 else [])
+    deferred = []
+    if a.defer_failed:
+        # A proxy-stage request that was sent but never returned a score (e.g. max_tokens every time) is a
+        # pass-through: score 0.5, which no grid level of `three` accepts or rejects, so the unit goes on.
+        tried = {(r["role"], r["predicate"], r["unit_id"]) for r in jl_read(P_RESULTS)}
+        for key in tried:
+            if KIND[key[0]] == "proxy" and key not in best and key[0] in roles:
+                best[key] = {"value": 0.5, "role": key[0], "deferred": True}
+                deferred.append("/".join(key))
     for p in PROMPTS["predicates"]:
         rows = []
         for u in ids:
-            o, s = best.get(("oracle", p["name"], u)), best.get(("proxy", p["name"], u))
-            if o is None or s is None:
+            got = [best.get((r, p["name"], u)) for r in roles]
+            if any(g is None for g in got):
                 missing += 1
                 continue
-            rows.append([u, o["value"], s["value"]])
+            rows.append([u] + [g["value"] for g in got])
         with open(os.path.join(out, f"{p['name']}.csv"), "w", newline="", encoding="utf8") as f:
             w = csv.writer(f)
-            w.writerow(["unit_id", "oracle", "proxy_haiku"])
+            w.writerow(["unit_id"] + cols)
             w.writerows(rows)
+        sc = [round(mean[stage_role[s]] / mean["oracle"], 6) if mean["oracle"] and mean[stage_role[s]] else 0.02
+              for s in stages]
         preds.append({"name": p["name"], "file": f"{p['name']}.csv", "oracle_column": "oracle",
-                      "score_columns": ["proxy_haiku"],
-                      "stage_costs": [round(proxy_cost / oracle_cost, 6) if oracle_cost else 0.02],
-                      "oracle_cost": 1.0, "oracle2_column": None})
+                      "score_columns": [f"proxy_{s}" for s in stages],
+                      "stage_costs": sc,
+                      "oracle_cost": 1.0, "oracle2_column": "oracle2" if a.oracle2 else None})
     with open(os.path.join(out, "units.csv"), "w", newline="", encoding="utf8") as f:
         w = csv.writer(f)
         w.writerow(["unit_id"])
         w.writerows([[u] for u in ids])
-    spec = {"name": f"W2 CGA-WIKI two filters ({a.set})", "units": "units.csv",
+    spec = {"name": f"W2 CGA-WIKI two filters ({a.name or a.set})", "units": "units.csv",
             "notes": {"dataset": "Conversations Gone Awry, Wikipedia version (ConvoKit), Zhang et al. 2018",
                       "license": "Wikipedia talk-page text, CC BY-SA 4.0; this file holds IDs and model outputs only",
                       "oracle_model": MODELS["oracle"], "proxy_model": MODELS["proxy"],
+                      "stage_models": [MODELS[stage_role[s]] for s in stages],
+                      "oracle2": "second independent run of the oracle model" if a.oracle2 else None,
+                      "deferred_failed_proxy_calls": deferred,
                       "costs": "oracle = 1; proxy stage cost = measured mean $ per call ratio",
                       "date": time.strftime("%Y-%m-%d")},
             "predicates": preds}
     json.dump(spec, open(os.path.join(out, "spec.json"), "w", encoding="utf8"), indent=2)
-    print(f"wrote {out}: {len(ids)} units, {missing} (predicate, unit) pairs still missing a result")
+    print(f"wrote {os.path.relpath(out, ROOT).replace(os.sep, '/')}: {len(ids)} units, {missing} (predicate, unit) pairs still missing a result")
     if missing:
         print("  build_universe.py needs every unit; finish submit/collect first")
 
 
 def main():
+    global KEYS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--key", default=None, help="comma-separated key labels to use (default: all, in file order)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("prepare"); s.add_argument("--pilot", type=int, default=300)
-    sub.add_parser("smoke")
+    s = sub.add_parser("smoke"); s.add_argument("--roles", default=None, help="e.g. oracle2,middle")
     s = sub.add_parser("submit"); s.add_argument("--role", choices=list(MODELS), required=True)
     s.add_argument("--set", choices=["pilot", "all"], default="pilot")
     sub.add_parser("collect")
+    s = sub.add_parser("retry"); s.add_argument("--role", choices=list(MODELS), required=True)
+    s.add_argument("--max-tokens", dest="max_tokens", type=int, default=8000)
     sub.add_parser("status")
     s = sub.add_parser("export"); s.add_argument("--set", choices=["pilot", "all"], default="pilot")
+    s.add_argument("--stages", default="haiku", help="proxy stages in order: haiku, sonnet or haiku,sonnet")
+    s.add_argument("--oracle2", action="store_true", help="add the second oracle run as column oracle2")
+    s.add_argument("--name", default=None, help="output folder under workloads/W2 (default: the --set name)")
+    s.add_argument("--defer-failed", dest="defer_failed", action="store_true",
+                   help="proxy-stage requests that never returned a score get 0.5 (pass to the next stage)")
     a = ap.parse_args()
+    KEYS = [k.strip() for k in a.key.split(",")] if a.key else None
     globals()[f"cmd_{a.cmd}"](a)
 
 

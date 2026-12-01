@@ -1,4 +1,4 @@
-"""Monte Carlo checks of the guarantees (Theorems 4.2 and 4.4, Appendix B). Each asserts the observed failure rate
+"""Monte Carlo checks of the guarantees (Theorems 4.2 and 4.4, and the fixed-sequence variant of Section 4.4). Each asserts the observed failure rate
 is at most the nominal level plus three standard errors, so a correct implementation fails with tiny probability."""
 import numpy as np
 

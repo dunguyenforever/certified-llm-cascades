@@ -698,7 +698,7 @@ def cmd_export(a):
                                 "score_columns": cols, "stage_costs": costs, "oracle_cost": 1.0,
                                 "oracle2_column": "gold"}]}
         json.dump(spec, open(os.path.join(out, fn), "w", encoding="utf8"), indent=2)
-    print(f"wrote {out}: {len(ids)} pairs, {len(miss_h)} without a Haiku score (exported as 0.50); "
+    print(f"wrote {os.path.relpath(out, ROOT).replace(os.sep, '/')}: {len(ids)} pairs, {len(miss_h)} without a Haiku score (exported as 0.50); "
           f"c_H = {c_h:.6f}; ${pc['oracle']:.6f} per Opus call, ${pc['proxy']:.6f} per Haiku call")
 
 

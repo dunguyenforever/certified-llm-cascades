@@ -3,9 +3,13 @@ replay protocol of Section 7.6). Everything downstream is computed from this cac
 
 On disk a universe is a directory with
     meta.json      name, N, predicate names, stage costs, oracle costs, free-form notes
-    arrays.npz     oracle_<j> (N,) uint8, scores_<j> (N, S_j) float32, optional oracle2_<j> (N,) uint8
+    arrays.npz     oracle_<j> (N,) uint8, scores_<j> (N, S_j) float32, optional oracle2_<j> (N,) uint8,
+                   optional groups_<j> (N,) int64
 Units are rows for a filter workload and pairs for a join workload; for a join, a predicate that reads one
-side of the pair is stored per pair (broadcast), see Section 3.
+side of the pair is stored per pair (broadcast), see Section 3. Such a predicate may carry `groups`: the id of
+the row each unit (pair) reads. Its oracle_cost and stage_costs are then per pair, i.e. the per-row call cost
+divided by the number of pairs that contain the row, so that execution cost is exact when every pair of a row
+gets the same decision. Label mode 'rows' charges one oracle call per distinct row in a calibration sample.
 """
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ class Predicate:
     stage_costs: Sequence[float]       # (S,) cost of one call to each proxy stage
     oracle_cost: float                 # cost of one oracle call
     oracle2: Optional[np.ndarray] = None   # optional second, independent oracle run (H8)
+    groups: Optional[np.ndarray] = None    # optional (N,) int: id of the row a one-sided predicate reads
 
     def __post_init__(self):
         self.oracle = np.asarray(self.oracle).astype(bool)
@@ -39,6 +44,18 @@ class Predicate:
             raise ValueError(f"{self.name}: NaN scores")
         if self.oracle2 is not None:
             self.oracle2 = np.asarray(self.oracle2).astype(bool)
+        if self.groups is not None:
+            self.groups = np.asarray(self.groups).astype(np.int64)
+            if self.groups.shape != self.oracle.shape:
+                raise ValueError(f"{self.name}: groups and oracle have different lengths")
+            if self.groups.min() < 0:
+                raise ValueError(f"{self.name}: negative group id")
+
+    def row_cost(self) -> np.ndarray:
+        """Oracle cost of one call on each row (group id): the per-unit oracle cost times the row's unit count."""
+        if self.groups is None:
+            raise ValueError(f"{self.name}: no groups")
+        return self.oracle_cost * np.bincount(self.groups).astype(np.float64)
 
     @property
     def n_stages(self) -> int:
@@ -86,7 +103,8 @@ class Universe:
     def label_cost(self, mode: str = "all") -> np.ndarray:
         """Oracle cost of labeling each unit for calibration.
         mode='all': every predicate's oracle is called (conservative; what the simulations charge).
-        mode='short': short-circuit labeling, stop at the first predicate the oracle rejects."""
+        mode='short': short-circuit labeling, stop at the first predicate the oracle rejects.
+        mode='rows' is not per unit; see label_cost_sample."""
         if mode == "all":
             return np.full(self.N, sum(p.oracle_cost for p in self.predicates))
         if mode == "short":
@@ -98,6 +116,22 @@ class Universe:
             return c
         raise ValueError(mode)
 
+    def label_cost_sample(self, idx: np.ndarray, mode: str = "all") -> float:
+        """Oracle cost of labeling the calibration sample idx (with repeats, as drawn).
+        mode='all' / 'short': the per-unit costs of label_cost(mode), summed over idx.
+        mode='rows': a predicate with groups is called once per distinct row in idx, at that row's call cost
+        (Predicate.row_cost); a predicate without groups is called on every sampled unit, as in 'all'."""
+        idx = np.asarray(idx)
+        if mode != "rows":
+            return float(self.label_cost(mode)[idx].sum())
+        c = 0.0
+        for p in self.predicates:
+            if p.groups is None:
+                c += p.oracle_cost * len(idx)
+            else:
+                c += float(p.row_cost()[np.unique(p.groups[idx])].sum())
+        return float(c)
+
     # ------------------------------------------------------------------ IO
     def save(self, path: str) -> None:
         os.makedirs(path, exist_ok=True)
@@ -108,6 +142,8 @@ class Universe:
             arrays[f"scores_{j}"] = p.scores.astype(np.float32)
             if p.oracle2 is not None:
                 arrays[f"oracle2_{j}"] = p.oracle2.astype(np.uint8)
+            if p.groups is not None:
+                arrays[f"groups_{j}"] = p.groups.astype(np.int64)
             meta["predicates"].append(dict(name=p.name, stage_costs=list(p.stage_costs), oracle_cost=p.oracle_cost))
         np.savez_compressed(os.path.join(path, "arrays.npz"), **arrays)
         with open(os.path.join(path, "meta.json"), "w", encoding="utf8") as f:
@@ -122,5 +158,6 @@ class Universe:
         for j, pm in enumerate(meta["predicates"]):
             preds.append(Predicate(name=pm["name"], oracle=arr[f"oracle_{j}"], scores=arr[f"scores_{j}"],
                                    stage_costs=pm["stage_costs"], oracle_cost=pm["oracle_cost"],
-                                   oracle2=arr[f"oracle2_{j}"] if f"oracle2_{j}" in arr.files else None))
+                                   oracle2=arr[f"oracle2_{j}"] if f"oracle2_{j}" in arr.files else None,
+                                   groups=arr[f"groups_{j}"] if f"groups_{j}" in arr.files else None))
         return cls(name=meta["name"], predicates=preds, meta=meta.get("meta", {}))

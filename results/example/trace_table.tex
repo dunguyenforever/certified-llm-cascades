@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{One \plancert{} run on W2 (fine grid, $n=800$, $K=8$; repetition 349, the certified run of median total cost). The candidates proposed on split $A$ (240 units), conservative first: thresholds $(a,b)$ for \texttt{personal\_attack} and \texttt{content\_dispute}, and the slack and execution cost (fraction of B1) estimated on $A$. $W_R$ and $W_P$: the largest recall and precision wealth reached on $B$ (560 units); a test rejects at $K/\delta=80$, and a candidate is certified when both reject. Population recall, precision and execution cost are unknown to \plancert{}. $\star$: delivered.}\label{tab:example}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}cccccrrccc@{}}
+\toprule
+& \multicolumn{2}{c}{Thresholds} & \multicolumn{2}{c}{Estimated on $A$} & \multicolumn{2}{c}{Wealth on $B$} & \multicolumn{3}{c}{Population} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-10}
+\# & attack & dispute & slack & cost & $W_R$ & $W_P$ & Rec & Prec & cost \\
+\midrule
+1 & $(0.15,0.85)$ & $(0.15,0.90)$ & $1.00$ & $0.53$ & $1.8{\times}10^{5}$ & $7.0{\times}10^{5}$ & $0.990$ & $0.998$ & $0.55$ \\
+2 & $(0.15,0.85)$ & $(0.15,0.75)$ & $0.89$ & $0.40$ & $1.8{\times}10^{5}$ & $8.8{\times}10^{4}$ & $0.990$ & $0.990$ & $0.43$ \\
+3 & $(0.15,0.55)$ & $(0.15,0.75)$ & $0.78$ & $0.32$ & $1.8{\times}10^{5}$ & $4.2{\times}10^{3}$ & $0.990$ & $0.966$ & $0.31$ \\
+4 & $(0.20,0.55)$ & $(0.15,0.75)$ & $0.78$ & $0.28$ & $8.3{\times}10^{4}$ & $4.0{\times}10^{3}$ & $0.984$ & $0.966$ & $0.29$ \\
+5$^\star$ & $(0.25,0.55)$ & $(0.15,0.75)$ & $0.66$ & $0.25$ & $3.5{\times}10^{4}$ & $3.8{\times}10^{3}$ & $0.975$ & $0.965$ & $0.27$ \\
+6 & $(0.20,0.55)$ & $(0.15,0.65)$ & $0.57$ & $0.25$ & $8.3{\times}10^{4}$ & $12$ & $0.984$ & $0.954$ & $0.26$ \\
+7 & $(0.25,0.50)$ & $(0.15,0.65)$ & $0.35$ & $0.22$ & $3.5{\times}10^{4}$ & $7.5$ & $0.975$ & $0.952$ & $0.24$ \\
+8 & $(0.25,0.50)$ & $(0.20,0.65)$ & $0.33$ & $0.21$ & $3.5{\times}10^{4}$ & $7.5$ & $0.963$ & $0.951$ & $0.22$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,60 @@
+{
+  "bargain_repo": "https://github.com/ucbepic/BARGAIN",
+  "bargain_commit": "3502b1a4ffa33ae5e5e99edecada8a127f222a58",
+  "bargain_commit_date": "2026-06-10 18:15:05 -0700",
+  "downloaded": "2026-11-29",
+  "bargain_root": "external\\BARGAIN-3502b1a",
+  "source_sha256": {
+    "process/BARGAIN_PR.py": "5677d5c218ab1d0f7ae6c3ade8de40b154245e4aafab7df3fe99c8cd33e56e21",
+    "process/BARGAIN_P.py": "6c77ffb95fd8e69e2193636ffe9ef1a2d7ad1a00c7348fe93f85dfd83cf090ad",
+    "process/BARGAIN_R.py": "9b5e1ed26964c6947d39587410e807ff18822ee64ce40f03d2cc0007572668e2",
+    "process/BARGAIN_A.py": "0f4a2dd664239f2d36901e61b788e93c4fb5e74c70b4994fd10511b19ede2bc9",
+    "bounds/betting_bounds.py": "f3b70e06622e0f780aac2a744b12d05568b199e8083c7e612ced7ea269767035",
+    "sampler/wor_sampler.py": "955e1ad1247583d2794ccea5498790a8fd65b4da35cc2bbaddf9940b44dedc00",
+    "models/AbstractModels.py": "cc9ce60dc452e409caf8c05985725c04063d1af66cacc387b68af0e8773c8d1a"
+  },
+  "yes_cutoff": 0.5,
+  "delta": 0.1,
+  "target": 0.9,
+  "seeds": "0-399",
+  "workloads": {
+    "W4": {
+      "file": "workloads/W4/all/same_movie_same_verdict.csv",
+      "units": "workloads/W4/all/units.csv",
+      "score": "proxy_emb",
+      "stage_cost": 0.0,
+      "ns": [
+        1800,
+        7200,
+        14400
+      ],
+      "desc": "W4 join (same_movie_same_verdict), MiniLM cosine proxy"
+    },
+    "W2_personal_attack": {
+      "file": "workloads/W2/all/personal_attack.csv",
+      "units": "workloads/W2/all/units.csv",
+      "score": "proxy_haiku",
+      "stage_cost": 0.023354,
+      "ns": [
+        400,
+        800,
+        1600
+      ],
+      "desc": "W2 filter personal_attack alone, Haiku proxy"
+    },
+    "W2_content_dispute": {
+      "file": "workloads/W2/all/content_dispute.csv",
+      "units": "workloads/W2/all/units.csv",
+      "score": "proxy_haiku",
+      "stage_cost": 0.023354,
+      "ns": [
+        400,
+        800,
+        1600
+      ],
+      "desc": "W2 filter content_dispute alone, Haiku proxy"
+    }
+  },
+  "python": "3.12.8",
+  "numpy": "2.2.2"
+}

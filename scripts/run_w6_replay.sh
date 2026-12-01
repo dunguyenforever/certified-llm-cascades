@@ -14,12 +14,21 @@ COMMON=(--ns 1800,7200,14400 --R 400 --K 8,16 --labels all --seed 20261105 --h8 
 mkdir -p results/W6
 o2=results/W6/W6_2s_join
 o3=results/W6/W6_3s_join_three
+rm -f "$o3".s[0-9]*                     # shard files left by an earlier run must not be merged
 $PY scripts/run_replay.py data/W6_2s --grid join "${COMMON[@]}" --methods "$M" --out "$o2" > "$o2.log" 2>&1 &
+pid2=$!
+pids=()
 for ((k = 0; k < JOBS; k++)); do
   $PY scripts/run_replay.py data/W6_3s --grid join+three "${COMMON[@]}" --methods "$M" --shard "$k/$JOBS" \
     --out "$o3.s$k" > "$o3.s$k.log" 2>&1 &
+  pids[k]=$!
 done
-wait
+failed=0                                # a bare `wait` returns 0 even when a replay failed
+wait "$pid2" || { echo "two-stage replay failed, see $o2.log" >&2; failed=1; }
+for ((k = 0; k < JOBS; k++)); do
+  wait "${pids[k]}" || { echo "shard $k/$JOBS failed, see $o3.s$k.log" >&2; failed=1; }
+done
+[ "$failed" = 0 ] || exit 1
 $PY scripts/merge_shards.py "$o3" "$JOBS"
 for ((k = 0; k < JOBS; k++)); do rm -f "$o3.s${k}_raw.csv" "$o3.s${k}_summary.csv" "$o3.s${k}_run.json"; done
 cat "$o3".s*.log > "$o3.log" && rm -f "$o3".s*.log

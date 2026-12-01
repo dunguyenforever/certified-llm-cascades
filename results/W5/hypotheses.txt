@@ -1,0 +1,90 @@
+W5 Rotten Tomatoes filter then join: N = 90000 pairs (300 x 300), R = 400, grid = 2448 plans (filter `three` x join `join`), labels = rows
+  filter mentions_acting (left review): Opus yes on 65 of 300 reviews (0.217); Haiku AUC vs Opus 0.990
+  join same_movie_same_verdict: Opus yes on 5028 of 90000 pairs (0.0559)
+  |Y*| = 1057 pairs (0.0117)
+  costs (unit = one W4 Opus join call): filter per review Opus c_O = 0.9242, Haiku c_H = 0.02190; join oracle 1, embedding 0
+  B1 = 19777.25 = filter 277.25 (300 Opus calls) + join 19500 (pairs whose left review Opus accepts); hindsight best execution cost = 0.0838 of B1
+
+H10 (a): every PlanCert method violates at a rate <= 0.130 at every n
+  PlanCert frontier K=8    n=1800: 0.0000  n=7200: 0.0000  n=14400: 0.0000  n=28800: 0.0000
+  PlanCert frontier K=16   n=1800: 0.0000  n=7200: 0.0000  n=14400: 0.0000  n=28800: 0.0000
+  PlanCert fixed-seq IUT   n=1800: 0.0000  n=7200: 0.0000  n=14400: 0.0000  n=28800: 0.0000
+  worst: 0.0000 (PlanCert frontier K=8, n=1800) -> PASS
+H10 (b): PlanCert frontier K=8 mean total cost < 1 at some n
+  n=1800: 1.1050; n=7200: 1.3493; n=14400: 1.2075; n=28800: 1.5875 -> FAIL
+H10 (c): PlanCert frontier K=8 below B4 at some n and <= B4 + 0.01 at every n
+  n=  1800: B4 1.1050, PlanCert 1.1050; saving (B4 - PC)/B4 = 0.0% [0.0%, 0.0%]
+  n=  7200: B4 1.3781, PlanCert 1.3493; saving (B4 - PC)/B4 = 2.1% [1.1%, 3.2%]
+  n= 14400: B4 1.7421, PlanCert 1.2075; saving (B4 - PC)/B4 = 30.7% [28.2%, 33.2%]
+  n= 28800: B4 2.2971, PlanCert 1.5875; saving (B4 - PC)/B4 = 29.0% [27.7%, 30.4%]
+  -> PASS
+H10 (d): label share of PlanCert frontier K=8 total cost > 25% at the largest n certifying in >= half the runs
+  split of the mean total cost (fractions of B1)
+  n=  1800: fallback 1.000; filter exec 0.0140 + join exec 0.9860 + labels 0.1050 (join 0.0910, filter 0.0140 = 299.3 distinct left reviews) = 1.1050; label share 9.5%
+  n=  7200: fallback 0.968; filter exec 0.0137 + join exec 0.9575 + labels 0.3781 (join 0.3641, filter 0.0140 = 300.0 distinct left reviews) = 1.3493; label share 28.0%
+  n= 14400: fallback 0.395; filter exec 0.0080 + join exec 0.4574 + labels 0.7421 (join 0.7281, filter 0.0140 = 300.0 distinct left reviews) = 1.2075; label share 61.5%
+  n= 28800: fallback 0.015; filter exec 0.0038 + join exec 0.1134 + labels 1.4702 (join 1.4562, filter 0.0140 = 300.0 distinct left reviews) = 1.5875; label share 92.6%
+  largest certifying n = 28800: label share 92.6% -> PASS
+  break-even n (labels alone = B1 - PlanCert's mean execution cost at n=28800): about 17,182 pairs (19.1% of N)
+
+Paired differences of mean total cost / B1 (outside the hypotheses), mean [95% bootstrap CI, 10,000 resamples]
+  n=  1800 PlanCert frontier K=8 - B7 grid LTT: +0.0000 [+0.0000, +0.0000]
+  n=  7200 PlanCert frontier K=8 - B7 grid LTT: -0.0288 [-0.0444, -0.0153]
+  n= 14400 PlanCert frontier K=8 - B7 grid LTT: -0.4432 [-0.4897, -0.3967]
+  n= 28800 PlanCert frontier K=8 - B7 grid LTT: +0.0138 [+0.0044, +0.0254]
+  n=  1800 PlanCert fixed-seq IUT - PlanCert frontier K=8: +0.0000 [+0.0000, +0.0000]
+  n=  7200 PlanCert fixed-seq IUT - PlanCert frontier K=8: -0.5540 [-0.5973, -0.5116]
+  n= 14400 PlanCert fixed-seq IUT - PlanCert frontier K=8: -0.3357 [-0.3796, -0.2915]
+  n= 28800 PlanCert fixed-seq IUT - PlanCert frontier K=8: -0.0148 [-0.0264, -0.0054]
+  n=  1800 PlanCert fixed-seq IUT - B7 grid LTT: +0.0000 [+0.0000, +0.0000]
+  n=  7200 PlanCert fixed-seq IUT - B7 grid LTT: -0.5827 [-0.6248, -0.5425]
+  n= 14400 PlanCert fixed-seq IUT - B7 grid LTT: -0.7789 [-0.8059, -0.7501]
+  n= 28800 PlanCert fixed-seq IUT - B7 grid LTT: -0.0010 [-0.0015, -0.0005]
+  n=  1800 PlanCert fixed-seq IUT - B1 oracle: +0.1050 [+0.1050, +0.1050]
+  n=  7200 PlanCert fixed-seq IUT - B1 oracle: -0.2047 [-0.2468, -0.1645]
+  n= 14400 PlanCert fixed-seq IUT - B1 oracle: -0.1283 [-0.1405, -0.1136]
+  n= 28800 PlanCert fixed-seq IUT - B1 oracle: +0.5727 [+0.5723, +0.5730]
+
+Mean execution cost / B1 (labels excluded)
+  B1 oracle                n=1800: 1.0000  n=7200: 1.0000  n=14400: 1.0000  n=28800: 1.0000
+  B7 grid LTT              n=1800: 1.0000  n=7200: 1.0000  n=14400: 0.9085  n=28800: 0.1034
+  PlanCert fixed-seq IUT   n=1800: 1.0000  n=7200: 0.4173  n=14400: 0.1296  n=28800: 0.1024
+  PlanCert frontier K=16   n=1800: 1.0000  n=7200: 0.9712  n=14400: 0.4653  n=28800: 0.1168
+  PlanCert frontier K=8    n=1800: 1.0000  n=7200: 0.9712  n=14400: 0.4653  n=28800: 0.1172
+  B2 fixed                 n=1800: 0.8837  n=7200: 0.8837  n=14400: 0.8837  n=28800: 0.8837
+  B4 even split            n=1800: 1.0000  n=7200: 1.0000  n=14400: 1.0000  n=28800: 0.8269
+  B6 posterior             n=1800: 0.4981  n=7200: 0.0959  n=14400: 0.0933  n=28800: 0.0900
+
+Mean total cost / B1, violation rate [Wilson 95%], fallback rate
+  n=  1800 B1 oracle                cost 1.0000  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  1800 B7 grid LTT              cost 1.1050  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  1800 PlanCert fixed-seq IUT   cost 1.1050  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  1800 PlanCert frontier K=16   cost 1.1050  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  1800 PlanCert frontier K=8    cost 1.1050  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  1800 B2 fixed                 cost 0.8837  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n=  1800 B4 even split            cost 1.1050  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  1800 B6 posterior             cost 0.6031  viol 0.0525 [0.035, 0.079]  fallback 0.435
+  n=  7200 PlanCert frontier K=16   cost 1.3493  viol 0.0000 [0.000, 0.009]  fallback 0.968
+  n=  7200 PlanCert frontier K=8    cost 1.3493  viol 0.0000 [0.000, 0.009]  fallback 0.968
+  n=  7200 B2 fixed                 cost 0.8837  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n=  7200 B4 even split            cost 1.3781  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  7200 B6 posterior             cost 0.4740  viol 0.0100 [0.004, 0.025]  fallback 0.000
+  n=  7200 B1 oracle                cost 1.0000  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  7200 B7 grid LTT              cost 1.3781  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n=  7200 PlanCert fixed-seq IUT   cost 0.7953  viol 0.0000 [0.000, 0.009]  fallback 0.010
+  n= 14400 B1 oracle                cost 1.0000  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n= 14400 B7 grid LTT              cost 1.6506  viol 0.0000 [0.000, 0.009]  fallback 0.892
+  n= 14400 PlanCert fixed-seq IUT   cost 0.8717  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 14400 PlanCert frontier K=16   cost 1.2075  viol 0.0000 [0.000, 0.009]  fallback 0.395
+  n= 14400 PlanCert frontier K=8    cost 1.2075  viol 0.0000 [0.000, 0.009]  fallback 0.395
+  n= 14400 B2 fixed                 cost 0.8837  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 14400 B4 even split            cost 1.7421  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n= 14400 B6 posterior             cost 0.8354  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 28800 PlanCert frontier K=8    cost 1.5875  viol 0.0000 [0.000, 0.009]  fallback 0.015
+  n= 28800 B2 fixed                 cost 0.8837  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 28800 B4 even split            cost 2.2971  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 28800 B6 posterior             cost 1.5602  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 28800 B1 oracle                cost 1.0000  viol 0.0000 [0.000, 0.009]  fallback 1.000
+  n= 28800 B7 grid LTT              cost 1.5737  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 28800 PlanCert fixed-seq IUT   cost 1.5727  viol 0.0000 [0.000, 0.009]  fallback 0.000
+  n= 28800 PlanCert frontier K=16   cost 1.5870  viol 0.0000 [0.000, 0.009]  fallback 0.015

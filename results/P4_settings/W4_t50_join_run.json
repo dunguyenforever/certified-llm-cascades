@@ -1,0 +1,27 @@
+{
+  "args": {
+    "universe": "data/W4",
+    "ns": "50,100,150",
+    "R": 400,
+    "recall": 0.5,
+    "precision": 0.5,
+    "delta": 0.05,
+    "grid": "join",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8",
+    "methods": "B1 oracle;B2 fixed;B6 posterior;B7 grid LTT;PlanCert frontier K=8",
+    "labels": "all",
+    "h8": false,
+    "importance": false,
+    "seed": 20261105,
+    "shard": null,
+    "out": "results/P4_settings/W4_t50_join",
+    "shards": 4
+  },
+  "grid_size": 153,
+  "hindsight_exec_cost_ratio": 0.0,
+  "oracle_plan_cost": 90000.0,
+  "seconds": 8.8,
+  "seconds_total_cpu": 32.8
+}

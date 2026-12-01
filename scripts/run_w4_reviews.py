@@ -397,7 +397,7 @@ def cmd_export(a):
                             "score_columns": ["proxy_emb"], "stage_costs": [0.0], "oracle_cost": 1.0,
                             "oracle2_column": "gold"}]}
     json.dump(spec, open(os.path.join(out, "spec.json"), "w", encoding="utf8"), indent=2)
-    print(f"wrote {out}: {len(ids)} pairs, {missing} still missing an oracle result")
+    print(f"wrote {os.path.relpath(out, ROOT).replace(os.sep, '/')}: {len(ids)} pairs, {missing} still missing an oracle result")
 
 
 def main():

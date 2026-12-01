@@ -1,4 +1,4 @@
-"""Deterministic checks: Appendix A, Proposition 4.1, Proposition 5.1, Section 4.1 weights, plan evaluation."""
+"""Deterministic checks: the twelve-unit example (sim/toy_example.py), Proposition 4.1, Proposition 5.1, Section 4.1 weights, plan evaluation."""
 import os
 import tempfile
 

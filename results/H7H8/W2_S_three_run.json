@@ -1,0 +1,25 @@
+{
+  "args": {
+    "universe": "data/W2_S",
+    "ns": "400,800,1600",
+    "R": 400,
+    "recall": 0.9,
+    "precision": 0.9,
+    "delta": 0.1,
+    "grid": "three",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8",
+    "methods": "B1 oracle;B2 fixed;B4 even split;B6 posterior;B7 grid LTT;PlanCert frontier K=8",
+    "labels": "all",
+    "h8": false,
+    "importance": false,
+    "seed": 20261105,
+    "shard": null,
+    "out": "results/H7H8/W2_S_three"
+  },
+  "grid_size": 256,
+  "hindsight_exec_cost_ratio": 0.5738563938598426,
+  "oracle_plan_cost": 6529.0,
+  "seconds": 512.3
+}

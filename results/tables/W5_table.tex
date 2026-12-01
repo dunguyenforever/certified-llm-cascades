@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{W5 (a filter on the left review, then the W4 join, $N=90{,}000$ pairs, 2{,}448 plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=400$. Cell: violation rate / total cost (execution plus labels) as a fraction of B1 / oracle-fallback rate. The filter is labeled once per distinct left review in the sample and the join once per sampled pair; labels alone cost $0.10$, $0.38$, $0.74$, $1.47$ of B1. The hindsight-optimal execution costs $0.084$. Wilson 95\% intervals: upper bound $0.0095$ at 0 violations; B6, by $n$: $[0.035,0.079]$, $[0.004,0.025]$, $[0.000,0.010]$, $[0.000,0.010]$.}\label{tab:w5}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & $n=1{,}800$ & $n=7{,}200$ & $n=14{,}400$ & $n=28{,}800$ \\
+\midrule
+B2 Fixed (no guarantee) & 0 / 0.88 / 0 & 0 / 0.88 / 0 & 0 / 0.88 / 0 & 0 / 0.88 / 0 \\
+B4 Even split & 0 / 1.11 / 1.00 & 0 / 1.38 / 1.00 & 0 / 1.74 / 1.00 & 0 / 2.30 / 0 \\
+B6 Posterior & 0.053 / 0.60 / 0.44 & 0.010 / 0.47 / 0 & 0 / 0.84 / 0 & 0 / 1.56 / 0 \\
+B7 Grid LTT & 0 / 1.11 / 1.00 & 0 / 1.38 / 1.00 & 0 / 1.65 / 0.89 & 0 / 1.57 / 0 \\
+\plancert{} $K=8$ & 0 / 1.11 / 1.00 & 0 / 1.35 / 0.97 & 0 / 1.21 / 0.40 & 0 / 1.59 / 0.02 \\
+\plancert{} $K=16$ & 0 / 1.11 / 1.00 & 0 / 1.35 / 0.97 & 0 / 1.21 / 0.40 & 0 / 1.59 / 0.02 \\
+\plancert{} fixed-seq. & 0 / 1.11 / 1.00 & 0 / 0.80 / 0.01 & 0 / 0.87 / 0 & 0 / 1.57 / 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

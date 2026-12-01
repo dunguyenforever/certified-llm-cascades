@@ -1,0 +1,22 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W2 CGA-WIKI two filters (weak proxy),400,B4 even split,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (weak proxy),400,B6 posterior,400,0.1175,0.0161,0.0895,0.1528,0.8559,0.0336,0.0
+W2 CGA-WIKI two filters (weak proxy),400,B2 fixed,400,1.0,0.0,0.9905,1.0,0.6088,0.0,0.0
+W2 CGA-WIKI two filters (weak proxy),400,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.0651,0.0728,0.5125
+W2 CGA-WIKI two filters (weak proxy),400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.0629,0.0738,0.4975
+W2 CGA-WIKI two filters (weak proxy),400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.1225,0.0,1.0
+W2 CGA-WIKI two filters (weak proxy),400,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (weak proxy),800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.0897,0.0558,0.0425
+W2 CGA-WIKI two filters (weak proxy),800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.0943,0.0598,0.04
+W2 CGA-WIKI two filters (weak proxy),800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.1083,0.0304,0.0
+W2 CGA-WIKI two filters (weak proxy),800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (weak proxy),800,B4 even split,400,0.0,0.0,0.0,0.0095,1.244,0.004,0.91
+W2 CGA-WIKI two filters (weak proxy),800,B6 posterior,400,0.0975,0.0148,0.0721,0.1305,0.9647,0.0248,0.0
+W2 CGA-WIKI two filters (weak proxy),800,B2 fixed,400,1.0,0.0,0.9905,1.0,0.6088,0.0,0.0
+W2 CGA-WIKI two filters (weak proxy),1600,B2 fixed,400,1.0,0.0,0.9905,1.0,0.6088,0.0,0.0
+W2 CGA-WIKI two filters (weak proxy),1600,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.279,0.0292,0.0
+W2 CGA-WIKI two filters (weak proxy),1600,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.2846,0.0338,0.0
+W2 CGA-WIKI two filters (weak proxy),1600,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.284,0.0176,0.0
+W2 CGA-WIKI two filters (weak proxy),1600,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (weak proxy),1600,B4 even split,400,0.0,0.0,0.0,0.0095,1.4386,0.0157,0.0
+W2 CGA-WIKI two filters (weak proxy),1600,B6 posterior,400,0.07,0.0128,0.0489,0.0993,1.1942,0.02,0.0

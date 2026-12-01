@@ -1,0 +1,46 @@
+{
+ "low": {
+  "smoke": 0,
+  "scored": 8352,
+  "failed": 0,
+  "direct": 0,
+  "spent": 0.39123859,
+  "spent_c": 0.4286383775,
+  "models": [
+   "gpt-5-nano-2025-08-07"
+  ],
+  "batches": [
+   {
+    "batch_id": "batch_6b0c46160c408190b96fe0afa8857d67",
+    "requests": 8352,
+    "created": "2026-11-29T10:34:46",
+    "collected_at": "2026-11-29T10:47:21",
+    "final_status": "completed"
+   }
+  ],
+  "commit": "sha256 2986cc934eeeb5c46b9d0cabfcf83ee3b545c620d297205f2904249b74c06273\ncommit 7420ed0e8e4b262656c307c19f4777cd4004fb8c 2026-11-29T10:33:51-05:00\nchecked before the first call 2026-11-29T10:34:19-0500",
+  "errors": {}
+ },
+ "minimal": {
+  "smoke": 5,
+  "scored": 8352,
+  "failed": 0,
+  "direct": 0,
+  "spent": 0.17270238000000002,
+  "spent_c": 0.207129505,
+  "models": [
+   "gpt-5-nano-2025-08-07"
+  ],
+  "batches": [
+   {
+    "batch_id": "batch_6b0c461f3d1881908a7064eca4616c13",
+    "requests": 8352,
+    "created": "2026-11-29T10:34:55",
+    "collected_at": "2026-11-29T10:50:26",
+    "final_status": "completed"
+   }
+  ],
+  "commit": "sha256 2986cc934eeeb5c46b9d0cabfcf83ee3b545c620d297205f2904249b74c06273\ncommit 7420ed0e8e4b262656c307c19f4777cd4004fb8c 2026-11-29T10:33:51-05:00\nchecked before the first call 2026-11-29T10:34:19-0500",
+  "errors": {}
+ }
+}

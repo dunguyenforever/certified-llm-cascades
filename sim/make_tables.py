@@ -59,6 +59,6 @@ for pt, ptn in (('0.9', '0.9'), ('0.0', 'none')):
         out.append(f"{ptn} & {nm} & " + " & ".join(cs) + r" \\")
     out.append(r"\midrule")
 if hind:
-    out.append(r"\multicolumn{5}{@{}l}{Hindsight best feasible execution cost: %.3f (precision 0.9), %.3f (recall only).} \\" % (float(hind[0]['mean_cost_ratio']), float(hind[0]['oracle_fallback'])))
+    out.append(r"\multicolumn{5}{@{}l}{Hindsight best feasible execution cost: %.3f (precision 0.9), %.3f (recall only).} \\" % (float(hind[0]['mean_cost_ratio']), float(hind[0]['hindsight_recall_only'])))
 out += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
 open('../simB_table.tex', 'w').write("\n".join(out) + "\n" if rows else "")

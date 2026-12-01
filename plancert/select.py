@@ -148,7 +148,7 @@ def plancert(space: PlanSpace, idx: np.ndarray, t: Targets, q: Optional[np.ndarr
     proposal: 'frontier' (enumerate the grid on A), 'path' (coordinate moves), or 'auto' (frontier if the grid has at
               most grid_limit plans).
     multiplicity: 'union' tests K candidates at delta/K and returns the cheapest certified (Theorem 4.4);
-                  'fixed_sequence' tests in order at delta each and returns the last certified prefix plan (App. B).
+                  'fixed_sequence' tests in order at delta each and returns the last certified prefix plan (fixed-sequence variant, Section 4.4).
     joint: 'iut' (no split of delta, Proposition 4.3) or 'split' (delta/2 per target).
     """
     idx = np.asarray(idx)

@@ -10,7 +10,7 @@ sys.path.insert(0, here)
 sys.path.insert(0, os.path.dirname(here))
 
 failed = 0
-for mod in ("test_exact", "test_validity_mc", "test_pipeline", "test_keypool"):
+for mod in ("test_exact", "test_validity_mc", "test_pipeline", "test_keypool", "test_shared_rows"):
     m = importlib.import_module(mod)
     for name in sorted(n for n in dir(m) if n.startswith("test_")):
         t0 = time.time()

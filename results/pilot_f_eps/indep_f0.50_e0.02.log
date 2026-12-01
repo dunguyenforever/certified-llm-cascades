@@ -1,0 +1,8 @@
+setupA_indep: N=100000, m=2, grid=(48, 48) (2304 plans), methods=['PlanCert frontier K=8']
+[setupA_indep] n=400 done, 1s
+[setupA_indep] n=800 done, 2s
+[setupA_indep] n=1600 done, 5s
+{'workload': 'setupA_indep', 'n_cal': 400, 'method': 'PlanCert frontier K=8', 'runs': 30, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.1135, 'mean_cost_ratio': 1.0053, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'setupA_indep', 'n_cal': 800, 'method': 'PlanCert frontier K=8', 'runs': 30, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.1135, 'mean_cost_ratio': 0.9079, 'sd_cost_ratio': 0.1086, 'oracle_fallback': 0.4667}
+{'workload': 'setupA_indep', 'n_cal': 1600, 'method': 'PlanCert frontier K=8', 'runs': 30, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.1135, 'mean_cost_ratio': 0.7105, 'sd_cost_ratio': 0.0832, 'oracle_fallback': 0.0}
+hindsight best feasible execution cost / oracle: 0.4586104089268921

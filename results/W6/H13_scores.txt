@@ -1,0 +1,93 @@
+W6 Rotten Tomatoes reviews join: N = 90000, R = 400, n = [1800, 7200, 14400]; |Y*| = 12514 (Opus yes), pi = 0.1390
+  2s = MiniLM -> Opus: grid join (153 plans), hindsight-best execution cost 0.2068 of B1; stage costs [0.0]
+  3s = MiniLM -> Haiku -> Opus: grid join+three (2448 plans), hindsight-best execution cost 0.1089 of B1; stage costs [0.0, 0.02630841967933021]
+
+H13 (a): every PlanCert cell, both arms, violation rate <= 0.130
+  2s: 9 cells; worst 0.0000 [0.000, 0.009] (PlanCert frontier K=8, n = 1800)
+  3s: 9 cells; worst 0.0100 [0.004, 0.025] (PlanCert fixed-seq IUT, n = 1800)
+  -> PASS
+
+H13 (b): 3s arm, PlanCert frontier K=8, every n: certified in >= 85% of runs and bootstrap upper end of the mean total cost < 0.4
+  n =   1800: certified 370/400 = 0.925; mean total cost 0.2606 [0.2397, 0.2828] -> pass
+  n =   7200: certified 400/400 = 1.000; mean total cost 0.2409 [0.2404, 0.2413] -> pass
+  n =  14400: certified 400/400 = 1.000; mean total cost 0.3203 [0.3199, 0.3207] -> pass
+  -> PASS
+
+H13 (c): 2s arm, PlanCert frontier K=8, n = 1,800: certified runs above W4's
+  W6: 392/400 = 0.980 [0.961, 0.990]; W4: 135/400 = 0.3375 [0.293, 0.385] -> PASS
+
+Reported regardless
+  same-movie reference plan (Opus on every same-movie pair, all others rejected, no labels): cost 0.2500 of B1; recall 1.0000, precision 1 against Opus; against gold recall 0.8329, precision 0.8872
+  Opus vs gold: agree 0.9596, kappa 0.836; TP 11103 FP 1411 FN 2228 TN 75258; Opus yes on different-movie pairs 0; pi Opus 0.1390, gold 0.1481; Opus within a movie 0.556
+  AUC against Opus: haiku_all 0.9778, haiku_within_movie 0.8278, minilm_all 0.9386, minilm_within_movie 0.5242, minilm_same_vs_different 0.9999
+  n =   1800: PlanCert frontier K=8 3s - 2s total cost -0.0148 [-0.0326, +0.0041] (paired, same samples)
+  n =   7200: PlanCert frontier K=8 3s - 2s total cost -0.0629 [-0.0636, -0.0623] (paired, same samples)
+  n =  14400: PlanCert frontier K=8 3s - 2s total cost -0.0619 [-0.0623, -0.0615] (paired, same samples)
+  2s n =   1800: saving of PlanCert frontier K=8 over B4 even split (B - P)/B -0.042 [-0.084, -0.005]
+  2s n =   1800: saving of PlanCert frontier K=8 over B7 grid LTT (B - P)/B -0.051 [-0.095, -0.013]
+  2s n =   7200: saving of PlanCert frontier K=8 over B4 even split (B - P)/B +0.010 [+0.008, +0.013]
+  2s n =   7200: saving of PlanCert frontier K=8 over B7 grid LTT (B - P)/B -0.001 [-0.003, +0.000]
+  2s n =  14400: saving of PlanCert frontier K=8 over B4 even split (B - P)/B +0.001 [+0.000, +0.002]
+  2s n =  14400: saving of PlanCert frontier K=8 over B7 grid LTT (B - P)/B -0.000 [-0.000, +0.000]
+  3s n =   1800: saving of PlanCert frontier K=8 over B4 even split (B - P)/B -0.052 [-0.140, +0.029]
+  3s n =   1800: saving of PlanCert frontier K=8 over B7 grid LTT (B - P)/B -0.205 [-0.303, -0.113]
+  3s n =   7200: saving of PlanCert frontier K=8 over B4 even split (B - P)/B +0.002 [+0.000, +0.004]
+  3s n =   7200: saving of PlanCert frontier K=8 over B7 grid LTT (B - P)/B +0.001 [-0.001, +0.003]
+  3s n =  14400: saving of PlanCert frontier K=8 over B4 even split (B - P)/B +0.002 [+0.001, +0.004]
+  3s n =  14400: saving of PlanCert frontier K=8 over B7 grid LTT (B - P)/B +0.001 [-0.000, +0.002]
+  2s n =   1800: PlanCert frontier K=8 execution 0.2554 + labels 0.0200 of B1; label share 7.3%
+  2s n =   7200: PlanCert frontier K=8 execution 0.2238 + labels 0.0800 of B1; label share 26.3%
+  2s n =  14400: PlanCert frontier K=8 execution 0.2222 + labels 0.1600 of B1; label share 41.9%
+  3s n =   1800: PlanCert frontier K=8 execution 0.2406 + labels 0.0200 of B1; label share 7.7%
+  3s n =   7200: PlanCert frontier K=8 execution 0.1609 + labels 0.0800 of B1; label share 33.2%
+  3s n =  14400: PlanCert frontier K=8 execution 0.1603 + labels 0.1600 of B1; label share 50.0%
+
+Every cell: mean total cost / B1, violation rate [Wilson 95%] against Opus, against gold, fallback
+  2s n=  1800 B4 even split              cost 0.2643  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n=  1800 B2 fixed                   cost 0.8769  viol 1.0000 [0.991, 1.000]  gold 1.0000  fallback 0.000
+  2s n=  1800 PlanCert frontier K=8      cost 0.2754  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.020
+  2s n=  1800 B7 grid LTT                cost 0.2622  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n=  1800 B1 oracle                  cost 1.0000  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 1.000
+  2s n=  1800 PlanCert fixed-seq IUT     cost 1.0162  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.985
+  2s n=  1800 B6 posterior               cost 0.2412  viol 0.0125 [0.005, 0.029]  gold 0.0125  fallback 0.000
+  2s n=  1800 PlanCert frontier K=16     cost 0.2754  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.020
+  2s n=  7200 PlanCert frontier K=16     cost 0.3038  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n=  7200 B4 even split              cost 0.3072  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n=  7200 B2 fixed                   cost 0.8769  viol 1.0000 [0.991, 1.000]  gold 1.0000  fallback 0.000
+  2s n=  7200 B7 grid LTT                cost 0.3034  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n=  7200 PlanCert frontier K=8      cost 0.3038  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n=  7200 B1 oracle                  cost 1.0000  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 1.000
+  2s n=  7200 B6 posterior               cost 0.2990  viol 0.0025 [0.000, 0.014]  gold 0.0025  fallback 0.000
+  2s n=  7200 PlanCert fixed-seq IUT     cost 1.0250  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.922
+  2s n= 14400 B4 even split              cost 0.3826  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n= 14400 B2 fixed                   cost 0.8769  viol 1.0000 [0.991, 1.000]  gold 1.0000  fallback 0.000
+  2s n= 14400 B1 oracle                  cost 1.0000  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 1.000
+  2s n= 14400 B7 grid LTT                cost 0.3822  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n= 14400 PlanCert frontier K=8      cost 0.3822  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n= 14400 PlanCert fixed-seq IUT     cost 1.0558  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.860
+  2s n= 14400 B6 posterior               cost 0.3780  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  2s n= 14400 PlanCert frontier K=16     cost 0.3822  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n=  1800 PlanCert frontier K=8      cost 0.2606  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.075
+  3s n=  1800 PlanCert fixed-seq IUT     cost 0.9768  viol 0.0100 [0.004, 0.025]  gold 0.0100  fallback 0.398
+  3s n=  1800 B7 grid LTT                cost 0.2156  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n=  1800 B4 even split              cost 0.2604  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.022
+  3s n=  1800 B6 posterior               cost 0.1708  viol 0.0850 [0.061, 0.116]  gold 0.0850  fallback 0.000
+  3s n=  1800 B2 fixed                   cost 0.8769  viol 1.0000 [0.991, 1.000]  gold 1.0000  fallback 0.000
+  3s n=  1800 PlanCert frontier K=16     cost 0.2603  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.075
+  3s n=  1800 B1 oracle                  cost 1.0000  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 1.000
+  3s n=  7200 B6 posterior               cost 0.2183  viol 0.0900 [0.066, 0.122]  gold 0.0900  fallback 0.000
+  3s n=  7200 B2 fixed                   cost 0.8769  viol 1.0000 [0.991, 1.000]  gold 1.0000  fallback 0.000
+  3s n=  7200 PlanCert frontier K=16     cost 0.2404  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n=  7200 B1 oracle                  cost 1.0000  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 1.000
+  3s n=  7200 PlanCert frontier K=8      cost 0.2409  viol 0.0025 [0.000, 0.014]  gold 0.0025  fallback 0.000
+  3s n=  7200 PlanCert fixed-seq IUT     cost 0.9803  viol 0.0075 [0.003, 0.022]  gold 0.0075  fallback 0.230
+  3s n=  7200 B7 grid LTT                cost 0.2411  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n=  7200 B4 even split              cost 0.2414  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n= 14400 B6 posterior               cost 0.2942  viol 0.0725 [0.051, 0.102]  gold 0.0725  fallback 0.000
+  3s n= 14400 B2 fixed                   cost 0.8769  viol 1.0000 [0.991, 1.000]  gold 1.0000  fallback 0.000
+  3s n= 14400 PlanCert frontier K=16     cost 0.3197  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n= 14400 B1 oracle                  cost 1.0000  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 1.000
+  3s n= 14400 PlanCert frontier K=8      cost 0.3203  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n= 14400 B7 grid LTT                cost 0.3207  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000
+  3s n= 14400 PlanCert fixed-seq IUT     cost 0.9993  viol 0.0025 [0.000, 0.014]  gold 0.0025  fallback 0.105
+  3s n= 14400 B4 even split              cost 0.3211  viol 0.0000 [0.000, 0.009]  gold 0.0000  fallback 0.000

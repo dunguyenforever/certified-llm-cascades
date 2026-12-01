@@ -1,0 +1,18 @@
+{
+  "workload": "W5: a semantic filter on the left review, then the W4 join, over W4's 300 x 300 Rotten Tomatoes review pairs",
+  "oracle_model": "claude-opus-5-5",
+  "proxy_model": "claude-haiku-5-5",
+  "system": "You label movie reviews written by professional critics, for a research study. Each review comes with the title of the movie it is about. Judge only from the text shown.",
+  "predicates": [
+    {
+      "name": "mentions_acting",
+      "side": "L",
+      "question": "Does the review comment on the acting or on the actors' performances?"
+    }
+  ],
+  "join_predicate": "same_movie_same_verdict",
+  "oracle_instruction": "Answer with JSON: {\"answer\": true} if the answer is yes, {\"answer\": false} if it is no.",
+  "proxy_instruction": "Answer with JSON: {\"confidence_yes\": N}, where N is an integer from 0 to 100 giving how likely the answer is yes.",
+  "cost_unit_usd": 0.0010691096666666667,
+  "cost_unit": "mean Batch API dollar cost of one W4 Opus join call over its 90,000 calls (42,739,800 input and 1,074,027 output tokens at $4 / $20 per 1M, halved)"
+}

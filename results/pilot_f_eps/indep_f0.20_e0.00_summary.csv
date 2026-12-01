@@ -1,0 +1,4 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+setupA_indep,400,PlanCert frontier K=8,30,0.0,0.0,0.0,0.1135,1.0053,0.0,1.0
+setupA_indep,800,PlanCert frontier K=8,30,0.0,0.0,0.0,0.1135,0.8684,0.1539,0.5
+setupA_indep,1600,PlanCert frontier K=8,30,0.0,0.0,0.0,0.1135,0.6811,0.0893,0.0

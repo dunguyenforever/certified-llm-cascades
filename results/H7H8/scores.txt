@@ -1,0 +1,29 @@
+== H8: second Opus run on W2 ==
+personal_attack: agreement 0.978, kappa 0.955, positives run1 2353 run2 2341, run1-yes/run2-no 52, run1-no/run2-yes 40
+content_dispute: agreement 0.971, kappa 0.933, positives run1 2880 run2 2872, run1-yes/run2-no 64, run1-no/run2-yes 56
+|Y*| run1 1795, run2 1779, agreement on Y* membership 0.968; recall of Y*(run1) w.r.t. Y*(run2) 0.967, precision 0.959
+n=400: B1 oracle: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 1.00; B2 fixed: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.35; B4 even split: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 1.12; B6 posterior: viol run1 0.068 run2 0.037 (Wilson hi 0.061), cost 0.29; B7 grid LTT: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 1.12; PlanCert frontier K=8: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.84
+n=800: B1 oracle: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 1.00; B2 fixed: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.35; B4 even split: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 1.20; B6 posterior: viol run1 0.115 run2 0.050 (Wilson hi 0.076), cost 0.40; B7 grid LTT: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.55; PlanCert frontier K=8: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.56
+n=1600: B1 oracle: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 1.00; B2 fixed: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.35; B4 even split: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.88; B6 posterior: viol run1 0.105 run2 0.028 (Wilson hi 0.049), cost 0.64; B7 grid LTT: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.71; PlanCert frontier K=8: viol run1 0.000 run2 0.000 (Wilson hi 0.010), cost 0.71
+H8 (PlanCert K=8 violation against run 2 <= 0.13 at every n): PASS
+
+== H7: three-stage cascade on W2 (grid 'three') ==
+personal_attack: stage costs [0.023354, 0.444227] (Haiku, Sonnet; Opus = 1); AUC vs Opus run 1: Haiku 0.974, Sonnet 0.986
+content_dispute: stage costs [0.023354, 0.444227] (Haiku, Sonnet; Opus = 1); AUC vs Opus run 1: Haiku 0.929, Sonnet 0.975
+H: 256 plans, hindsight exec 0.2298610578440181
+  n=400: B2 fixed: viol 0.000 cost 0.35 fallback 0.00; B4 even split: viol 0.000 cost 1.12 fallback 1.00; B6 posterior: viol 0.015 cost 0.36 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.57 fallback 0.01; PlanCert frontier K=8: viol 0.000 cost 0.65 fallback 0.29
+  n=800: B2 fixed: viol 0.000 cost 0.35 fallback 0.00; B4 even split: viol 0.000 cost 0.83 fallback 0.00; B6 posterior: viol 0.000 cost 0.48 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.52 fallback 0.00; PlanCert frontier K=8: viol 0.000 cost 0.53 fallback 0.01
+  n=1600: B2 fixed: viol 0.000 cost 0.35 fallback 0.00; B4 even split: viol 0.000 cost 0.96 fallback 0.00; B6 posterior: viol 0.000 cost 0.72 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.73 fallback 0.00; PlanCert frontier K=8: viol 0.000 cost 0.73 fallback 0.00
+S: 256 plans, hindsight exec 0.5738563938598426
+  n=400: B2 fixed: viol 0.000 cost 0.71 fallback 0.00; B4 even split: viol 0.000 cost 1.12 fallback 1.00; B6 posterior: viol 0.000 cost 0.71 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.85 fallback 0.01; PlanCert frontier K=8: viol 0.000 cost 0.85 fallback 0.17
+  n=800: B2 fixed: viol 0.000 cost 0.71 fallback 0.00; B4 even split: viol 0.000 cost 1.01 fallback 0.00; B6 posterior: viol 0.000 cost 0.82 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.88 fallback 0.00; PlanCert frontier K=8: viol 0.000 cost 0.88 fallback 0.01
+  n=1600: B2 fixed: viol 0.000 cost 0.71 fallback 0.00; B4 even split: viol 0.000 cost 1.19 fallback 0.00; B6 posterior: viol 0.000 cost 1.06 fallback 0.00; B7 grid LTT: viol 0.000 cost 1.09 fallback 0.00; PlanCert frontier K=8: viol 0.000 cost 1.09 fallback 0.00
+HS: 65536 plans, hindsight exec 0.18966679645225526
+  n=400: B2 fixed: viol 0.000 cost 0.35 fallback 0.00; B4 even split: viol 0.000 cost 1.12 fallback 1.00; B6 posterior: viol 0.018 cost 0.33 fallback 0.00; B7 grid LTT: viol 0.000 cost 1.12 fallback 1.00; PlanCert frontier K=8: viol 0.000 cost 0.80 fallback 0.51
+  n=800: B2 fixed: viol 0.000 cost 0.35 fallback 0.00; B4 even split: viol 0.000 cost 1.24 fallback 0.99; B6 posterior: viol 0.003 cost 0.44 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.61 fallback 0.00; PlanCert frontier K=8: viol 0.000 cost 0.56 fallback 0.04
+  n=1600: B2 fixed: viol 0.000 cost 0.35 fallback 0.00; B4 even split: viol 0.000 cost 0.94 fallback 0.00; B6 posterior: viol 0.000 cost 0.68 fallback 0.00; B7 grid LTT: viol 0.000 cost 0.75 fallback 0.00; PlanCert frontier K=8: viol 0.000 cost 0.73 fallback 0.00
+H7 (a) PlanCert K=8 violation on W2_HS <= 0.13 at every n: PASS
+H7 (b) PlanCert K=8 cost on W2_HS below W2_H at >= 1 n: PASS (n = [1600])
+  n=400: HS 0.80 vs H 0.65 vs S 0.85
+  n=800: HS 0.56 vs H 0.53 vs S 0.88
+  n=1600: HS 0.73 vs H 0.73 vs S 1.09

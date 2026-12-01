@@ -1,0 +1,33 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W5 Rotten Tomatoes filter then join (all),1800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),1800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.105,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),1800,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,1.105,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),1800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.105,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),1800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.105,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),1800,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8837,0.0,0.0
+W5 Rotten Tomatoes filter then join (all),1800,B4 even split,400,0.0,0.0,0.0,0.0095,1.105,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),1800,B6 posterior,400,0.0525,0.0112,0.0346,0.0789,0.6031,0.4408,0.435
+W5 Rotten Tomatoes filter then join (all),7200,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.3493,0.1571,0.9675
+W5 Rotten Tomatoes filter then join (all),7200,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.3493,0.1571,0.9675
+W5 Rotten Tomatoes filter then join (all),7200,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8837,0.0,0.0
+W5 Rotten Tomatoes filter then join (all),7200,B4 even split,400,0.0,0.0,0.0,0.0095,1.3781,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),7200,B6 posterior,400,0.01,0.005,0.0039,0.0254,0.474,0.0057,0.0
+W5 Rotten Tomatoes filter then join (all),7200,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),7200,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.3781,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),7200,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.7953,0.4138,0.01
+W5 Rotten Tomatoes filter then join (all),14400,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),14400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.6506,0.2639,0.8925
+W5 Rotten Tomatoes filter then join (all),14400,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,0.8717,0.136,0.0
+W5 Rotten Tomatoes filter then join (all),14400,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.2075,0.4324,0.395
+W5 Rotten Tomatoes filter then join (all),14400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.2075,0.4324,0.395
+W5 Rotten Tomatoes filter then join (all),14400,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8837,0.0,0.0
+W5 Rotten Tomatoes filter then join (all),14400,B4 even split,400,0.0,0.0,0.0,0.0095,1.7421,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),14400,B6 posterior,400,0.0,0.0,0.0,0.0095,0.8354,0.005,0.0
+W5 Rotten Tomatoes filter then join (all),28800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,1.5875,0.1095,0.015
+W5 Rotten Tomatoes filter then join (all),28800,B2 fixed,400,0.0,0.0,0.0,0.0095,0.8837,0.0,0.0
+W5 Rotten Tomatoes filter then join (all),28800,B4 even split,400,0.0,0.0,0.0,0.0095,2.2971,0.3286,0.0
+W5 Rotten Tomatoes filter then join (all),28800,B6 posterior,400,0.0,0.0,0.0,0.0095,1.5602,0.0044,0.0
+W5 Rotten Tomatoes filter then join (all),28800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W5 Rotten Tomatoes filter then join (all),28800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.5737,0.0047,0.0
+W5 Rotten Tomatoes filter then join (all),28800,PlanCert fixed-seq IUT,400,0.0,0.0,0.0,0.0095,1.5727,0.0034,0.0
+W5 Rotten Tomatoes filter then join (all),28800,PlanCert frontier K=16,400,0.0,0.0,0.0,0.0095,1.587,0.1094,0.015

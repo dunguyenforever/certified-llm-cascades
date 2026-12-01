@@ -1,0 +1,945 @@
+{
+  "X_CERT": 0.85,
+  "Y_COST": 0.4,
+  "a": {
+    "bound": 0.13,
+    "worst": {
+      "2s": {
+        "method": "PlanCert frontier K=8",
+        "n": 1800,
+        "rate": 0.0,
+        "wilson": [
+          0.0,
+          0.0095
+        ]
+      },
+      "3s": {
+        "method": "PlanCert fixed-seq IUT",
+        "n": 1800,
+        "rate": 0.01,
+        "wilson": [
+          0.0039,
+          0.0254
+        ]
+      }
+    },
+    "verdict": "PASS"
+  },
+  "b": {
+    "1800": {
+      "certified": 0.925,
+      "certified_runs": 370,
+      "mean_cost": 0.2605546239451494,
+      "ci": [
+        0.23970906887835167,
+        0.28275305232848497
+      ],
+      "verdict": "PASS"
+    },
+    "7200": {
+      "certified": 1.0,
+      "certified_runs": 400,
+      "mean_cost": 0.24089539287607387,
+      "ci": [
+        0.24041797492703776,
+        0.2413354667407858
+      ],
+      "verdict": "PASS"
+    },
+    "14400": {
+      "certified": 1.0,
+      "certified_runs": 400,
+      "mean_cost": 0.32031474799764353,
+      "ci": [
+        0.31990203211411783,
+        0.3207146803002046
+      ],
+      "verdict": "PASS"
+    },
+    "verdict": "PASS"
+  },
+  "c": {
+    "w6": [
+      392,
+      400
+    ],
+    "w4": [
+      135,
+      400
+    ],
+    "wilson_w6": [
+      0.9610361296222221,
+      0.9898317354020845
+    ],
+    "wilson_w4": [
+      0.29290085318846415,
+      0.3851907550064321
+    ],
+    "verdict": "PASS"
+  },
+  "same_movie_plan": {
+    "cost": 0.25,
+    "recall": 1.0,
+    "precision": 1.0,
+    "recall_vs_gold": 0.8328707523816667,
+    "precision_vs_gold": 0.8872462841617389
+  },
+  "opus_vs_gold": {
+    "agree": 0.9595666666666667,
+    "kappa": 0.8356205002536106,
+    "TP": 11103,
+    "FP": 1411,
+    "FN": 2228,
+    "TN": 75258,
+    "opus_yes_different_movie": 0,
+    "opus_pi": 0.13904444444444444,
+    "gold_pi": 0.1481222222222222,
+    "opus_within_movie": 0.5561777777777778
+  },
+  "auc_vs_opus": {
+    "haiku_all": 0.9777589331732265,
+    "haiku_within_movie": 0.8277552813990731,
+    "minilm_all": 0.9385739552631801,
+    "minilm_within_movie": 0.5241995818278562,
+    "minilm_same_vs_different": 0.9999049863374486
+  },
+  "3s_minus_2s": {
+    "1800": {
+      "mean": -0.014842681610406225,
+      "ci": [
+        -0.032612810076271204,
+        0.004055229482922103
+      ]
+    },
+    "7200": {
+      "mean": -0.06291638490170393,
+      "ci": [
+        -0.06362369273206227,
+        -0.062260433296952196
+      ]
+    },
+    "14400": {
+      "mean": -0.06188425200235647,
+      "ci": [
+        -0.062296164055472496,
+        -0.061484029220124185
+      ]
+    }
+  },
+  "saving": {
+    "2s": {
+      "1800": {
+        "B4 even split": {
+          "mean": -0.04177891874548192,
+          "ci": [
+            -0.08431319001792387,
+            -0.0052709721644051254
+          ]
+        },
+        "B7 grid LTT": {
+          "mean": -0.05101373985774323,
+          "ci": [
+            -0.09516363965810273,
+            -0.013406689518802589
+          ]
+        }
+      },
+      "7200": {
+        "B4 even split": {
+          "mean": 0.010368186633189093,
+          "ci": [
+            0.007682920672925856,
+            0.013042280768774893
+          ]
+        },
+        "B7 grid LTT": {
+          "mean": -0.0013262110265543636,
+          "ci": [
+            -0.00319166488434508,
+            0.00045354965450206266
+          ]
+        }
+      },
+      "14400": {
+        "B4 even split": {
+          "mean": 0.0010609121539394588,
+          "ci": [
+            0.00035445545802170893,
+            0.0018555056983872958
+          ]
+        },
+        "B7 grid LTT": {
+          "mean": -0.00010575418620632231,
+          "ci": [
+            -0.00037930629381942543,
+            8.319752980530076e-05
+          ]
+        }
+      }
+    },
+    "3s": {
+      "1800": {
+        "B4 even split": {
+          "mean": -0.051711576487293395,
+          "ci": [
+            -0.1397422424427405,
+            0.02948408282272637
+          ]
+        },
+        "B7 grid LTT": {
+          "mean": -0.20483176260686897,
+          "ci": [
+            -0.3033405456070688,
+            -0.11329434881673175
+          ]
+        }
+      },
+      "7200": {
+        "B4 even split": {
+          "mean": 0.00217057125003156,
+          "ci": [
+            0.00022512793057811794,
+            0.0042512007271311965
+          ]
+        },
+        "B7 grid LTT": {
+          "mean": 0.0006506497446426571,
+          "ci": [
+            -0.0010620235567644542,
+            0.0025284488686592482
+          ]
+        }
+      },
+      "14400": {
+        "B4 even split": {
+          "mean": 0.0024724867975992864,
+          "ci": [
+            0.0012375389660380367,
+            0.0037508217714640633
+          ]
+        },
+        "B7 grid LTT": {
+          "mean": 0.0011184786602510257,
+          "ci": [
+            -0.00013302939802353067,
+            0.002402336870087905
+          ]
+        }
+      }
+    }
+  },
+  "split": {
+    "2s": {
+      "1800": {
+        "exec": 0.25539730555555556,
+        "labels": 0.02,
+        "label_share": 0.07262235176794576
+      },
+      "7200": {
+        "exec": 0.2238117777777778,
+        "labels": 0.08,
+        "label_share": 0.26332093042987875
+      },
+      "14400": {
+        "exec": 0.222199,
+        "labels": 0.16,
+        "label_share": 0.418630085374373
+      }
+    },
+    "3s": {
+      "1800": {
+        "exec": 0.24055462394514926,
+        "labels": 0.02,
+        "label_share": 0.07675933628493312
+      },
+      "7200": {
+        "exec": 0.16089539287607382,
+        "labels": 0.08,
+        "label_share": 0.3320943545033059
+      },
+      "14400": {
+        "exec": 0.16031474799764353,
+        "labels": 0.16,
+        "label_share": 0.4995086895005443
+      }
+    }
+  },
+  "cells": {
+    "2s": [
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B4 even split",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2643",
+        "sd_cost_ratio": "0.0037",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B2 fixed",
+        "runs": "400",
+        "violation_rate": "1.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.9905",
+        "wilson_hi": "1.0",
+        "mean_cost_ratio": "0.8769",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "1.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "PlanCert frontier K=8",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2754",
+        "sd_cost_ratio": "0.1073",
+        "oracle_fallback": "0.02",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B7 grid LTT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2622",
+        "sd_cost_ratio": "0.0059",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B1 oracle",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "1.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "PlanCert fixed-seq IUT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0162",
+        "sd_cost_ratio": "0.0535",
+        "oracle_fallback": "0.985",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B6 posterior",
+        "runs": "400",
+        "violation_rate": "0.0125",
+        "viol_se": "0.0056",
+        "wilson_lo": "0.0054",
+        "wilson_hi": "0.0289",
+        "mean_cost_ratio": "0.2412",
+        "sd_cost_ratio": "0.0074",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0125"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "1800",
+        "method": "PlanCert frontier K=16",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2754",
+        "sd_cost_ratio": "0.1073",
+        "oracle_fallback": "0.02",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "PlanCert frontier K=16",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3038",
+        "sd_cost_ratio": "0.0055",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B4 even split",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3072",
+        "sd_cost_ratio": "0.0081",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B2 fixed",
+        "runs": "400",
+        "violation_rate": "1.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.9905",
+        "wilson_hi": "1.0",
+        "mean_cost_ratio": "0.8769",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "1.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B7 grid LTT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3034",
+        "sd_cost_ratio": "0.0047",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "PlanCert frontier K=8",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3038",
+        "sd_cost_ratio": "0.0055",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B1 oracle",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "1.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B6 posterior",
+        "runs": "400",
+        "violation_rate": "0.0025",
+        "viol_se": "0.0025",
+        "wilson_lo": "0.0004",
+        "wilson_hi": "0.014",
+        "mean_cost_ratio": "0.299",
+        "sd_cost_ratio": "0.0063",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0025"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "7200",
+        "method": "PlanCert fixed-seq IUT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.025",
+        "sd_cost_ratio": "0.1967",
+        "oracle_fallback": "0.9225",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B4 even split",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3826",
+        "sd_cost_ratio": "0.0031",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B2 fixed",
+        "runs": "400",
+        "violation_rate": "1.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.9905",
+        "wilson_hi": "1.0",
+        "mean_cost_ratio": "0.8769",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "1.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B1 oracle",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "1.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B7 grid LTT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3822",
+        "sd_cost_ratio": "0.0009",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "PlanCert frontier K=8",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3822",
+        "sd_cost_ratio": "0.0005",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "PlanCert fixed-seq IUT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0558",
+        "sd_cost_ratio": "0.2611",
+        "oracle_fallback": "0.86",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B6 posterior",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.378",
+        "sd_cost_ratio": "0.0068",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Opus (all)",
+        "n_cal": "14400",
+        "method": "PlanCert frontier K=16",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3822",
+        "sd_cost_ratio": "0.0005",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      }
+    ],
+    "3s": [
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "PlanCert frontier K=8",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2606",
+        "sd_cost_ratio": "0.2176",
+        "oracle_fallback": "0.075",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "PlanCert fixed-seq IUT",
+        "runs": "400",
+        "violation_rate": "0.01",
+        "viol_se": "0.005",
+        "wilson_lo": "0.0039",
+        "wilson_hi": "0.0254",
+        "mean_cost_ratio": "0.9768",
+        "sd_cost_ratio": "0.1045",
+        "oracle_fallback": "0.3975",
+        "viol_run2_rate": "0.01"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B7 grid LTT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2156",
+        "sd_cost_ratio": "0.0241",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B4 even split",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2604",
+        "sd_cost_ratio": "0.1175",
+        "oracle_fallback": "0.0225",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B6 posterior",
+        "runs": "400",
+        "violation_rate": "0.085",
+        "viol_se": "0.0139",
+        "wilson_lo": "0.0615",
+        "wilson_hi": "0.1164",
+        "mean_cost_ratio": "0.1708",
+        "sd_cost_ratio": "0.015",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.085"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B2 fixed",
+        "runs": "400",
+        "violation_rate": "1.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.9905",
+        "wilson_hi": "1.0",
+        "mean_cost_ratio": "0.8769",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "1.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "PlanCert frontier K=16",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2603",
+        "sd_cost_ratio": "0.2177",
+        "oracle_fallback": "0.075",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "1800",
+        "method": "B1 oracle",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "1.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B6 posterior",
+        "runs": "400",
+        "violation_rate": "0.09",
+        "viol_se": "0.0143",
+        "wilson_lo": "0.0657",
+        "wilson_hi": "0.1221",
+        "mean_cost_ratio": "0.2183",
+        "sd_cost_ratio": "0.018",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.09"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B2 fixed",
+        "runs": "400",
+        "violation_rate": "1.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.9905",
+        "wilson_hi": "1.0",
+        "mean_cost_ratio": "0.8769",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "1.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "PlanCert frontier K=16",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2404",
+        "sd_cost_ratio": "0.0027",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B1 oracle",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "1.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "PlanCert frontier K=8",
+        "runs": "400",
+        "violation_rate": "0.0025",
+        "viol_se": "0.0025",
+        "wilson_lo": "0.0004",
+        "wilson_hi": "0.014",
+        "mean_cost_ratio": "0.2409",
+        "sd_cost_ratio": "0.0046",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0025"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "PlanCert fixed-seq IUT",
+        "runs": "400",
+        "violation_rate": "0.0075",
+        "viol_se": "0.0043",
+        "wilson_lo": "0.0026",
+        "wilson_hi": "0.0218",
+        "mean_cost_ratio": "0.9803",
+        "sd_cost_ratio": "0.2013",
+        "oracle_fallback": "0.23",
+        "viol_run2_rate": "0.0075"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B7 grid LTT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2411",
+        "sd_cost_ratio": "0.0014",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "7200",
+        "method": "B4 even split",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.2414",
+        "sd_cost_ratio": "0.0021",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B6 posterior",
+        "runs": "400",
+        "violation_rate": "0.0725",
+        "viol_se": "0.013",
+        "wilson_lo": "0.051",
+        "wilson_hi": "0.1022",
+        "mean_cost_ratio": "0.2942",
+        "sd_cost_ratio": "0.0186",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0725"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B2 fixed",
+        "runs": "400",
+        "violation_rate": "1.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.9905",
+        "wilson_hi": "1.0",
+        "mean_cost_ratio": "0.8769",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "1.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "PlanCert frontier K=16",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3197",
+        "sd_cost_ratio": "0.0034",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B1 oracle",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "1.0",
+        "sd_cost_ratio": "0.0",
+        "oracle_fallback": "1.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "PlanCert frontier K=8",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3203",
+        "sd_cost_ratio": "0.0041",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B7 grid LTT",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3207",
+        "sd_cost_ratio": "0.0019",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "PlanCert fixed-seq IUT",
+        "runs": "400",
+        "violation_rate": "0.0025",
+        "viol_se": "0.0025",
+        "wilson_lo": "0.0004",
+        "wilson_hi": "0.014",
+        "mean_cost_ratio": "0.9993",
+        "sd_cost_ratio": "0.2685",
+        "oracle_fallback": "0.105",
+        "viol_run2_rate": "0.0025"
+      },
+      {
+        "workload": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+        "n_cal": "14400",
+        "method": "B4 even split",
+        "runs": "400",
+        "violation_rate": "0.0",
+        "viol_se": "0.0",
+        "wilson_lo": "0.0",
+        "wilson_hi": "0.0095",
+        "mean_cost_ratio": "0.3211",
+        "sd_cost_ratio": "0.0005",
+        "oracle_fallback": "0.0",
+        "viol_run2_rate": "0.0"
+      }
+    ]
+  }
+}

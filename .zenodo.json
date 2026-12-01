@@ -1,0 +1,18 @@
+{
+  "title": "PlanCert: code, workload exports and results for \"Selection-Valid Recall and Precision Certificates for Semantic Query Plans\"",
+  "upload_type": "software",
+  "description": "<p>The PlanCert Python package (signed-excess statistics, betting tests, intersection-union certification, split-learned candidate plans), the baselines B1 to B7, the replay harness with its tests, the real-model runners and prompts, the workload exports (IDs, oracle labels and proxy scores only; no conversation or review text), the stored outputs behind every table of the paper, and one command, <code>scripts/reproduce_all.sh</code>, that rebuilds every table from this archive alone, with no model calls and no API keys.</p><p>Data: the W2 labels and scores refer to Wikipedia talk-page conversations (CGA-WIKI via ConvoKit; text CC BY-SA 4.0, not included). The W4, W5 and W6 labels and scores refer to Rotten Tomatoes critic reviews (IDs only; texts not included). See <code>workloads/*/DATA_LICENSE.md</code>.</p>",
+  "creators": [
+    {"name": "Nguyen, Du", "affiliation": "University of Cincinnati"},
+    {"name": "Zhan, Justin", "affiliation": "University of Cincinnati"}
+  ],
+  "license": "MIT",
+  "keywords": [
+    "semantic query processing",
+    "LLM cascades",
+    "recall and precision guarantees",
+    "query optimization",
+    "betting tests",
+    "reproducibility"
+  ]
+}

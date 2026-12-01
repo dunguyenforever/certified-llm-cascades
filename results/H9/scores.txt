@@ -1,0 +1,17 @@
+== H9: second oracle family on W2 (gpt-6.2-sol (second oracle family)) ==
+personal_attack: agreement 0.929, kappa 0.854, positives Opus 2353 new 2488, Opus-yes/new-no 81, Opus-no/new-yes 216
+content_dispute: agreement 0.923, kappa 0.813, positives Opus 2880 new 3045, Opus-yes/new-no 79, Opus-no/new-yes 244
+N 4176; |Y*| Opus 1795, new 1936, agreement on Y* membership 0.917; recall of Y*(Opus) w.r.t. Y*(new) 0.874, precision 0.943
+mean $ per call: {'haiku': 6.987800526819923e-05, 'opus': 0.0029921350574712642, 'gpt-6.2-sol': 0.0007877468869731801}; dropped units: []
+
+H9 (a): plans chosen on Opus labels; violation against Opus | against the new model (Wilson hi), median / max shortfall of the misses against the new model
+  n=400: B1 oracle: 0.000 | 0.000 (0.010), cost 1.00; B2 fixed: 0.000 | 0.000 (0.010), cost 0.35; B4 even split: 0.000 | 0.000 (0.010), cost 1.12; B6 posterior: 0.068 | 0.087 (0.119) miss 0.0224/0.0829, cost 0.29; B7 grid LTT: 0.000 | 0.000 (0.010), cost 1.12; PlanCert frontier K=8: 0.000 | 0.000 (0.010), cost 0.84
+  n=800: B1 oracle: 0.000 | 0.000 (0.010), cost 1.00; B2 fixed: 0.000 | 0.000 (0.010), cost 0.35; B4 even split: 0.000 | 0.000 (0.010), cost 1.20; B6 posterior: 0.115 | 0.145 (0.183) miss 0.0224/0.0271, cost 0.40; B7 grid LTT: 0.000 | 0.000 (0.010), cost 0.55; PlanCert frontier K=8: 0.000 | 0.000 (0.010), cost 0.56
+  n=1600: B1 oracle: 0.000 | 0.000 (0.010), cost 1.00; B2 fixed: 0.000 | 0.000 (0.010), cost 0.35; B4 even split: 0.000 | 0.000 (0.010), cost 0.88; B6 posterior: 0.105 | 0.177 (0.218) miss 0.0204/0.0271, cost 0.64; B7 grid LTT: 0.000 | 0.000 (0.010), cost 0.71; PlanCert frontier K=8: 0.000 | 0.003 (0.014) miss 0.0157/0.0157, cost 0.71
+H9 (a) PlanCert K=8 violation against the new model <= 0.13 at every n: PASS
+
+H9 (b): the new model as the oracle; violation / total cost / fallback; hindsight exec 0.21120225971548998
+  n=400: B2 fixed: 0.000 / 0.41 / 0.00; B4 even split: 0.000 / 1.12 / 1.00; B6 posterior: 0.007 / 0.36 / 0.00 miss 0.0157/0.0224; B7 grid LTT: 0.000 / 1.12 / 1.00; PlanCert frontier K=8: 0.000 / 0.77 / 0.45
+  n=800: B2 fixed: 0.000 / 0.41 / 0.00; B4 even split: 0.000 / 0.97 / 0.18; B6 posterior: 0.018 / 0.47 / 0.00 miss 0.0204/0.0224; B7 grid LTT: 0.000 / 0.57 / 0.00; PlanCert frontier K=8: 0.000 / 0.55 / 0.01
+  n=1600: B2 fixed: 0.000 / 0.41 / 0.00; B4 even split: 0.000 / 0.86 / 0.00; B6 posterior: 0.015 / 0.71 / 0.00 miss 0.0157/0.0224; B7 grid LTT: 0.000 / 0.75 / 0.00; PlanCert frontier K=8: 0.000 / 0.75 / 0.00
+H9 (b) PlanCert K=8 violation with the new oracle <= 0.13 at every n: PASS

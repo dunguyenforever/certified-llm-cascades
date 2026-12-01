@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below and this repository."
+title: "PlanCert: certified cascade plans"
+type: software
+authors:
+  - family-names: Nguyen
+    given-names: Du
+    affiliation: University of Cincinnati
+  - family-names: Zhan
+    given-names: Justin
+    affiliation: University of Cincinnati
+repository-code: "https://github.com/dunguyenforever/certified-llm-cascades"
+license: MIT
+keywords:
+  - semantic query processing
+  - LLM cascades
+  - recall and precision guarantees
+  - query optimization
+preferred-citation:
+  type: article
+  title: "Selection-Valid Recall and Precision Certificates for Semantic Query Plans"
+  authors:
+    - family-names: Nguyen
+      given-names: Du
+      affiliation: University of Cincinnati
+    - family-names: Zhan
+      given-names: Justin
+      affiliation: University of Cincinnati
+  journal: "Proceedings of the VLDB Endowment"
+  year: 2027
+  status: submitted

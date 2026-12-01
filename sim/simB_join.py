@@ -97,6 +97,8 @@ bf = min(costc[best]) / M
 bf0 = min(costc[[i for i in range(C) if Rtrue[i] >= TR]]) / M
 print("hindsight best feasible exec cost ratio (precision .9):", bf, " (recall only):", bf0)
 rows.append(dict(precision_target='hindsight', n_cal=0, design='-', test='-', runs=0, violation_rate=0, viol_se=0,
-                 mean_cost_ratio=round(float(bf), 4), oracle_fallback=round(float(bf0), 4)))
+                 mean_cost_ratio=round(float(bf), 4), oracle_fallback=0, hindsight_recall_only=round(float(bf0), 4)))
+for r in rows:
+    r.setdefault('hindsight_recall_only', '')  # only the hindsight row has a value
 with open('results_simB.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

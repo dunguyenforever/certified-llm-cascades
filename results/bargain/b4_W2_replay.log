@@ -1,0 +1,29 @@
+W2 personal_attack alone: N=4176, |Y*|=2353, grid=170 plans
+[W2 personal_attack alone] n=400 done, 16s
+[W2 personal_attack alone] n=800 done, 41s
+[W2 personal_attack alone] n=1600 done, 96s
+{'workload': 'W2 personal_attack alone', 'n_cal': 400, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.3587, 'sd_cost_ratio': 0.2172, 'oracle_fallback': 0.0675}
+{'workload': 'W2 personal_attack alone', 'n_cal': 400, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.3597, 'sd_cost_ratio': 0.0608, 'oracle_fallback': 0.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 400, 'method': 'B1 oracle', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 800, 'method': 'B1 oracle', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 800, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.3429, 'sd_cost_ratio': 0.0339, 'oracle_fallback': 0.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 800, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.3419, 'sd_cost_ratio': 0.0448, 'oracle_fallback': 0.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 1600, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.5084, 'sd_cost_ratio': 0.0215, 'oracle_fallback': 0.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 1600, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.5062, 'sd_cost_ratio': 0.0143, 'oracle_fallback': 0.0}
+{'workload': 'W2 personal_attack alone', 'n_cal': 1600, 'method': 'B1 oracle', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+hindsight best feasible execution cost / oracle: 0.11889998165317865
+W2 content_dispute alone: N=4176, |Y*|=2880, grid=170 plans
+[W2 content_dispute alone] n=400 done, 16s
+[W2 content_dispute alone] n=800 done, 41s
+[W2 content_dispute alone] n=1600 done, 86s
+{'workload': 'W2 content_dispute alone', 'n_cal': 400, 'method': 'B1 oracle', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 400, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.4383, 'sd_cost_ratio': 0.1431, 'oracle_fallback': 0.0225}
+{'workload': 'W2 content_dispute alone', 'n_cal': 400, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.4512, 'sd_cost_ratio': 0.0725, 'oracle_fallback': 0.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 800, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.4512, 'sd_cost_ratio': 0.0699, 'oracle_fallback': 0.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 800, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.4431, 'sd_cost_ratio': 0.0475, 'oracle_fallback': 0.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 800, 'method': 'B1 oracle', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 1600, 'method': 'B1 oracle', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 1.0, 'sd_cost_ratio': 0.0, 'oracle_fallback': 1.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 1600, 'method': 'PlanCert frontier K=8', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.5845, 'sd_cost_ratio': 0.0535, 'oracle_fallback': 0.0}
+{'workload': 'W2 content_dispute alone', 'n_cal': 1600, 'method': 'B4 even split', 'runs': 400, 'violation_rate': 0.0, 'viol_se': 0.0, 'wilson_lo': 0.0, 'wilson_hi': 0.0095, 'mean_cost_ratio': 0.572, 'sd_cost_ratio': 0.0372, 'oracle_fallback': 0.0}
+hindsight best feasible execution cost / oracle: 0.13614136189484605
+exit 0

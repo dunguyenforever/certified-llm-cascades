@@ -1,0 +1,45 @@
+800 runs to do (400 already in results/bargain/bargain_pr_regions.csv)
+W2_personal_attack: 420 runs done
+W2_personal_attack: 440 runs done
+W2_personal_attack: 460 runs done
+W2_personal_attack: 480 runs done
+W2_personal_attack: 500 runs done
+W2_personal_attack: 520 runs done
+W2_personal_attack: 540 runs done
+W2_personal_attack: 560 runs done
+W2_personal_attack: 580 runs done
+W2_personal_attack: 600 runs done
+W2_personal_attack: 620 runs done
+W2_personal_attack: 640 runs done
+W2_personal_attack: 660 runs done
+W2_personal_attack: 680 runs done
+W2_personal_attack: 700 runs done
+W2_personal_attack: 720 runs done
+W2_personal_attack: 740 runs done
+W2_personal_attack: 760 runs done
+W2_personal_attack: 780 runs done
+W2_personal_attack: 800 runs done
+W2_content_dispute: 820 runs done
+W2_content_dispute: 840 runs done
+W2_content_dispute: 860 runs done
+W2_content_dispute: 880 runs done
+W2_content_dispute: 900 runs done
+W2_content_dispute: 920 runs done
+W2_content_dispute: 940 runs done
+W2_content_dispute: 960 runs done
+W2_content_dispute: 980 runs done
+W2_content_dispute: 1000 runs done
+W2_content_dispute: 1020 runs done
+W2_content_dispute: 1040 runs done
+W2_content_dispute: 1060 runs done
+W2_content_dispute: 1080 runs done
+W2_content_dispute: 1100 runs done
+W2_content_dispute: 1120 runs done
+W2_content_dispute: 1140 runs done
+W2_content_dispute: 1160 runs done
+W2_content_dispute: 1180 runs done
+W2_content_dispute: 1200 runs done
+W2_content_dispute runs 400 all match main run: True oracle region always fully labeled: True
+W2_personal_attack runs 400 all match main run: True oracle region always fully labeled: True
+W4 runs 400 all match main run: True oracle region always fully labeled: True
+exit 0

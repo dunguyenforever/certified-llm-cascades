@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{W2, exploratory runs made after the hypothesis file was frozen (not part of its decision rules): other targets with the Haiku proxy, and two weaker local proxies at $\Tr=\Tp=0.9$. Fine grid ($28{,}900$ plans), $\delta=0.1$, $R=400$, Opus labels as in Table~\ref{tab:w2}. Each cell: violation rate / total cost as a fraction of B1 / fallback rate to the oracle plan. Bold: violation rate above $\delta$. Both weaker proxies score the MiniLM embedding of the conversation, rank-normalized, and are charged the Haiku stage cost; one is the cosine to the predicate question, the other a logistic regression fit on the 300 pilot units.}\label{tab:w2p2}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & $n=400$ & $n=800$ & $n=1{,}600$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Haiku proxy, $\Tr=\Tp=0.8$} (hindsight execution $0.07$)} \\
+\quad B2 Fixed (no guarantee) & 0 / 0.35 / 0 & 0 / 0.35 / 0 & 0 / 0.35 / 0 \\
+\quad B4 Even split & 0 / 1.04 / 0.80 & 0 / 0.54 / 0 & 0 / 0.70 / 0 \\
+\quad B6 Posterior & 0.043 / 0.22 / 0 & 0.025 / 0.34 / 0 & 0.023 / 0.58 / 0 \\
+\quad B7 Grid LTT & 0 / 0.31 / 0 & 0 / 0.39 / 0 & 0 / 0.62 / 0 \\
+\quad \plancert{} $K=8$ & 0 / 0.32 / 0.03 & 0 / 0.39 / 0.00 & 0 / 0.63 / 0 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Haiku proxy, $\Tr=\Tp=0.95$} (hindsight execution $0.22$)} \\
+\quad B2 Fixed (no guarantee) & 0 / 0.35 / 0 & 0 / 0.35 / 0 & 0 / 0.35 / 0 \\
+\quad B4 Even split & 0 / 1.12 / 1.00 & 0 / 1.25 / 1.00 & 0 / 1.46 / 0.85 \\
+\quad B6 Posterior & \textbf{0.175} / 0.41 / 0 & \textbf{0.143} / 0.50 / 0 & \textbf{0.145} / 0.73 / 0 \\
+\quad B7 Grid LTT & 0 / 1.12 / 1.00 & 0 / 1.25 / 1.00 & 0 / 0.91 / 0 \\
+\quad \plancert{} $K=8$ & 0 / 1.12 / 1.00 & 0 / 1.04 / 0.62 & 0 / 0.89 / 0.05 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Trained embedding proxy, $0.9$} (hindsight execution $0.67$)} \\
+\quad B2 Fixed (no guarantee) & \textbf{1.00} / 0.61 / 0 & \textbf{1.00} / 0.61 / 0 & \textbf{1.00} / 0.61 / 0 \\
+\quad B4 Even split & 0 / 1.12 / 1.00 & 0 / 1.24 / 0.91 & 0 / 1.44 / 0 \\
+\quad B6 Posterior & \textbf{0.118} / 0.86 / 0 & 0.098 / 0.96 / 0 & 0.070 / 1.19 / 0 \\
+\quad B7 Grid LTT & 0 / 1.12 / 1.00 & 0 / 1.11 / 0 & 0 / 1.28 / 0 \\
+\quad \plancert{} $K=8$ & 0 / 1.06 / 0.50 & 0 / 1.09 / 0.04 & 0 / 1.28 / 0 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Zero-shot embedding proxy, $0.9$} (hindsight execution $0.82$)} \\
+\quad B2 Fixed (no guarantee) & \textbf{1.00} / 0.62 / 0 & \textbf{1.00} / 0.62 / 0 & \textbf{1.00} / 0.62 / 0 \\
+\quad B4 Even split & 0 / 1.12 / 1.00 & 0 / 1.25 / 1.00 & 0 / 1.49 / 0.96 \\
+\quad B6 Posterior & \textbf{0.168} / 0.99 / 0 & \textbf{0.198} / 1.10 / 0 & \textbf{0.165} / 1.33 / 0 \\
+\quad B7 Grid LTT & 0 / 1.12 / 1.00 & 0 / 1.22 / 0.05 & 0 / 1.42 / 0 \\
+\quad \plancert{} $K=8$ & 0 / 1.11 / 0.60 & 0.003 / 1.20 / 0.09 & 0 / 1.41 / 0.00 \\
+\bottomrule
+\end{tabular}}
+\end{table}

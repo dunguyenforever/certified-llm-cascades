@@ -38,10 +38,35 @@ def tex_int(n):
     return f"{n:,}".replace(",", "{,}")
 
 
+def universe_size():
+    """N from the cached universe if it is built, else from the exported unit list (a fresh clone has no data/)."""
+    meta = os.path.join(ROOT, "data", "W2", "meta.json")
+    if os.path.exists(meta):
+        return json.load(open(meta))["N"]
+    with open(os.path.join(ROOT, "workloads", "W2", "all", "units.csv"), encoding="utf8") as f:
+        return sum(1 for _ in f) - 1
+
+
+def wilson_note(get, ns, methods):
+    """Caption sentence: Wilson 95% intervals of the table's violation rates, as stored in the summary CSV."""
+    cells = [get[(m, n)] for m, _ in methods for n in ns]
+    count = lambda r: round(float(r["violation_rate"]) * int(r["runs"]))
+    zero = sorted({rnd(r["wilson_hi"], 4) for r in cells if count(r) == 0})
+    one = sorted({rnd(r["wilson_hi"], 3) for r in cells if count(r) == 1})
+    s = r"Wilson 95\% intervals: upper bound $" + "$, $".join(zero) + r"$ at 0 violations"
+    if one:
+        s += r" and $" + "$, $".join(one) + r"$ at 1"
+    for m, label in methods:
+        if any(count(get[(m, n)]) > 1 for n in ns):
+            s += "; " + label.split()[0] + r", by $n$: " + ", ".join(
+                f"$[{rnd(get[(m, n)]['wilson_lo'], 3)},{rnd(get[(m, n)]['wilson_hi'], 3)}]$" for n in ns)
+    return s + "."
+
+
 def main():
     rows = list(csv.DictReader(open(os.path.join(RES, "W2_fine_summary.csv"), encoding="utf8")))
     run = json.load(open(os.path.join(RES, "W2_fine_run.json")))
-    N = json.load(open(os.path.join(ROOT, "data", "W2", "meta.json")))["N"]
+    N = universe_size()
     B1 = run["oracle_plan_cost"]
     hind = run["hindsight_exec_cost_ratio"]
     ns = sorted({int(r["n_cal"]) for r in rows})
@@ -51,10 +76,11 @@ def main():
 
     L = [r"\begin{table}[t]", r"\centering\footnotesize\setlength{\tabcolsep}{2.5pt}",
          r"\caption{W2 (two filters, $N=" + tex_int(N) + r"$), fine grid ($" + tex_int(run["grid_size"])
-         + r"$ plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=" + str(rows[0]["runs"]) + r"$. Each cell: violation rate / "
-         r"total cost as a fraction of B1 (execution plus labels) / fallback rate to the oracle plan. Labels alone "
-         r"cost " + labels + r"; the cheapest feasible plan in hindsight costs $" + f"{hind:.3f}"
-         + r"$ to execute. B4 and B6 are our reimplementations in the spirit of BARGAIN and Stretto, not their code."
+         + r"$ plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=" + str(rows[0]["runs"]) + r"$. Cell: violation rate / "
+         r"total cost (execution plus labels) as a fraction of B1 / oracle-fallback rate. Labels alone "
+         r"cost " + labels + r"; the hindsight-optimal execution costs $" + f"{hind:.3f}" + r"$. "
+         + wilson_note(get, ns, METHODS)
+         + r" B4 and B6 are our reimplementations in the spirit of BARGAIN and Stretto, not their code."
          r"}\label{tab:w2}",
          r"\resizebox{\columnwidth}{!}{\begin{tabular}{@{}l" + "c" * len(ns) + r"@{}}", r"\toprule",
          "Method & " + " & ".join(f"$n={tex_int(n)}$" for n in ns) + r" \\", r"\midrule"]

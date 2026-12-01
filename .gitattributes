@@ -1,0 +1,5 @@
+# Text files are stored with LF and checked out with LF on every system, so the shell scripts run under any bash
+# and a rerun's outputs compare cleanly with git diff.
+* text=auto eol=lf
+# The dated amendments are hashed (SHA-256 in HYPOTHESES.md): keep their bytes exactly as committed.
+amendments/** -text

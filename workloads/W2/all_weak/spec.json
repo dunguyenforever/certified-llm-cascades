@@ -1,0 +1,41 @@
+{
+  "name": "W2 CGA-WIKI two filters (weak proxy)",
+  "units": "units.csv",
+  "notes": {
+    "dataset": "Conversations Gone Awry, Wikipedia version (ConvoKit), Zhang et al. 2018",
+    "license": "Wikipedia talk-page text, CC BY-SA 4.0; this file holds IDs and model outputs only",
+    "oracle_model": "claude-opus-5-5",
+    "proxy_model": "sentence-transformers/all-MiniLM-L6-v2, logistic regression on the embedding, fit on the 300 pilot units' Opus labels, rank-normalized",
+    "costs": "oracle = 1; proxy stage cost = measured mean $ per call ratio",
+    "date": "2026-11-24",
+    "variant": "weak proxy (P2, exploratory, post-freeze)"
+  },
+  "predicates": [
+    {
+      "name": "personal_attack",
+      "file": "personal_attack.csv",
+      "oracle_column": "oracle",
+      "score_columns": [
+        "proxy_minilm_lr"
+      ],
+      "stage_costs": [
+        0.023354
+      ],
+      "oracle_cost": 1.0,
+      "oracle2_column": null
+    },
+    {
+      "name": "content_dispute",
+      "file": "content_dispute.csv",
+      "oracle_column": "oracle",
+      "score_columns": [
+        "proxy_minilm_lr"
+      ],
+      "stage_costs": [
+        0.023354
+      ],
+      "oracle_cost": 1.0,
+      "oracle2_column": null
+    }
+  ]
+}

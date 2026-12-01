@@ -1,0 +1,46 @@
+{
+  "name": "W2 CGA-WIKI two filters (all_gptproxy)",
+  "units": "units.csv",
+  "notes": {
+    "dataset": "Conversations Gone Awry, Wikipedia version (ConvoKit), Zhang et al. 2018",
+    "license": "Wikipedia talk-page text, CC BY-SA 4.0; this file holds IDs and model outputs only",
+    "oracle_model": "claude-opus-5-5",
+    "proxy_model": "gpt-6-luna",
+    "amendment": "amendments/2026-11-27_gpt_proxy.md",
+    "mean_cost_per_call_usd": {
+      "gpt-6-luna": 5.252739463601533e-05,
+      "opus": 0.00299
+    },
+    "dropped_units_without_score": [],
+    "costs": "oracle = 1; proxy stage cost = measured mean $ per call / Opus $0.00299",
+    "date": "2026-11-27"
+  },
+  "predicates": [
+    {
+      "name": "personal_attack",
+      "file": "personal_attack.csv",
+      "oracle_column": "oracle",
+      "score_columns": [
+        "proxy_gpt"
+      ],
+      "stage_costs": [
+        0.017568
+      ],
+      "oracle_cost": 1.0,
+      "oracle2_column": null
+    },
+    {
+      "name": "content_dispute",
+      "file": "content_dispute.csv",
+      "oracle_column": "oracle",
+      "score_columns": [
+        "proxy_gpt"
+      ],
+      "stage_costs": [
+        0.017568
+      ],
+      "oracle_cost": 1.0,
+      "oracle2_column": null
+    }
+  ]
+}

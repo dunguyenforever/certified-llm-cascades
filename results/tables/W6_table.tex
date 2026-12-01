@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{W6 (one join over the Rotten Tomatoes reviews of four movies, $N=90{,}000$ pairs, $25\%$ of them same-movie, $\pi=0.139$), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=400$; both arms draw the same samples. Cell: violation rate / total cost (execution plus labels) as a fraction of B1 / oracle-fallback rate. Labels alone cost $0.02$, $0.08$, $0.16$; the hindsight-optimal execution costs $0.207$ with two stages and $0.109$ with three. The same-movie rule runs the oracle on every same-movie pair and rejects the rest, with no labels and no certificate; B2 is the same in both arms. \plancert{} $K=16$ is within $0.001$ of $K=8$ in every cell. Wilson 95\% intervals: upper bound $0.0095$ at 0 violations and $0.014$ at 1; two stages, by $n$: B6 $[0.005,0.029]$, $[0.000,0.014]$, $[0.000,0.010]$; three stages, by $n$: B6 $[0.062,0.116]$, $[0.066,0.122]$, $[0.051,0.102]$; fixed-seq. $[0.004,0.025]$, $[0.003,0.022]$, $[0.000,0.014]$.}\label{tab:w6}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & $n=1{,}800$ & $n=7{,}200$ & $n=14{,}400$ \\
+\midrule
+Same-movie rule (no guarantee) & 0 / 0.25 / 0 & 0 / 0.25 / 0 & 0 / 0.25 / 0 \\
+B2 Fixed (no guarantee) & \textbf{1.000} / 0.88 / 0 & \textbf{1.000} / 0.88 / 0 & \textbf{1.000} / 0.88 / 0 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Two stages: MiniLM, Opus (153 plans)}} \\
+B4 Even split & 0 / 0.26 / 0 & 0 / 0.31 / 0 & 0 / 0.38 / 0 \\
+B6 Posterior & 0.013 / 0.24 / 0 & 0.003 / 0.30 / 0 & 0 / 0.38 / 0 \\
+B7 Grid LTT & 0 / 0.26 / 0 & 0 / 0.30 / 0 & 0 / 0.38 / 0 \\
+\plancert{} $K=8$ & 0 / 0.28 / 0.02 & 0 / 0.30 / 0 & 0 / 0.38 / 0 \\
+\plancert{} fixed-seq. & 0 / 1.02 / 0.99 & 0 / 1.03 / 0.92 & 0 / 1.06 / 0.86 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Three stages: MiniLM, Haiku, Opus (2{,}448 plans)}} \\
+B4 Even split & 0 / 0.26 / 0.02 & 0 / 0.24 / 0 & 0 / 0.32 / 0 \\
+B6 Posterior & 0.085 / 0.17 / 0 & 0.090 / 0.22 / 0 & 0.073 / 0.29 / 0 \\
+B7 Grid LTT & 0 / 0.22 / 0 & 0 / 0.24 / 0 & 0 / 0.32 / 0 \\
+\plancert{} $K=8$ & 0 / 0.26 / 0.08 & 0.003 / 0.24 / 0 & 0 / 0.32 / 0 \\
+\plancert{} fixed-seq. & 0.010 / 0.98 / 0.40 & 0.008 / 0.98 / 0.23 & 0.003 / 1.00 / 0.11 \\
+\bottomrule
+\end{tabular}}
+\end{table}

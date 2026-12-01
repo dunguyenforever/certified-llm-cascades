@@ -1,0 +1,58 @@
+{
+  "name": "W6 Rotten Tomatoes reviews join, MiniLM -> Haiku -> Opus (all)",
+  "units": "units.csv",
+  "notes": {
+    "dataset": "Rotten Tomatoes critic reviews, Kaggle andrezaza/clapper-massive-rotten-tomatoes-movies-and-reviews (v4), the Reviews task of FDJ and SemBench; 4 movies x 75 reviews per side, W4's movies excluded",
+    "license": "marked CC0 on Kaggle; scraped from rottentomatoes.com, texts belong to their authors; this folder holds IDs, labels and scores only",
+    "amendment": "amendments/2026-11-29_W6.md",
+    "oracle_model": "claude-opus-5-5",
+    "proxy_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "pair_proxy_model": "claude-haiku-5-5",
+    "costs": "oracle = 1 = the mean Batch $ per W6 Opus call over this pass ($0.00114830); the embedding stage runs locally and is charged 0; the Haiku stage costs c_H = $0.00003021 / $0.00114830 = 0.026308",
+    "usd_per_call_batch": {
+      "proxy": 3.0209902777777777e-05,
+      "oracle": 0.0011482978888888889
+    },
+    "tokens": {
+      "proxy": {
+        "input_tokens": 45016200,
+        "output_tokens": 1872325
+      },
+      "oracle": {
+        "input_tokens": 43396200,
+        "output_tokens": 1655441
+      }
+    },
+    "haiku_missing_exported_as_0.5": 0,
+    "oracle2": "gold = same movie id and same Rotten Tomatoes scoreSentiment",
+    "same_movie": "1 when both reviews are about the same movie (from records.csv); used only for the same-movie reference plan",
+    "design": {
+      "seed": 20261129,
+      "movies": 4,
+      "reviews_per_side_per_movie": 75,
+      "min_reviews_per_movie": 150,
+      "min_review_chars": 40,
+      "max_review_chars": 1000,
+      "pilot_pairs": 1000,
+      "exclude_movies_of": "workloads/W4/records.csv"
+    },
+    "date": "2026-11-29"
+  },
+  "predicates": [
+    {
+      "name": "same_movie_same_verdict",
+      "file": "same_movie_same_verdict.csv",
+      "oracle_column": "oracle",
+      "score_columns": [
+        "proxy_emb",
+        "proxy_haiku"
+      ],
+      "stage_costs": [
+        0.0,
+        0.02630841967933021
+      ],
+      "oracle_cost": 1.0,
+      "oracle2_column": "gold"
+    }
+  ]
+}

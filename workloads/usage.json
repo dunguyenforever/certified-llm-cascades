@@ -1,0 +1,399 @@
+{
+ "about": "Calls, tokens, dollars and batch times of every model pass behind the paper, written by scripts/make_usage.py from the private call records. Dollars use the runners' price tables (standard rates, batches at half) and include failed attempts and direct retries. A pilot's calls are part of its pass (pilot units were not asked again), except where noted.",
+ "passes": [
+  {
+   "workload": "W2",
+   "hypotheses": "H1-H4",
+   "stage": "oracle, run 1",
+   "model_requested": "claude-opus-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 10368666,
+   "output_tokens": 425298,
+   "usd": 24.9903,
+   "batches": 3,
+   "first_batch_created": "2026-11-24T16:58:55",
+   "last_batch_created": "2026-11-24T17:24:37"
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H8",
+   "stage": "oracle, run 2",
+   "model_requested": "claude-opus-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 10368666,
+   "output_tokens": 421938,
+   "usd": 24.9567,
+   "batches": 2,
+   "first_batch_created": "2026-11-26T12:30:27",
+   "last_batch_created": "2026-11-26T12:30:30"
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H1-H4",
+   "stage": "proxy",
+   "model_requested": "claude-haiku-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-haiku-5-5"
+   ],
+   "input_tokens": 10519002,
+   "output_tokens": 230684,
+   "usd": 0.5836,
+   "batches": 3,
+   "first_batch_created": "2026-11-24T16:59:02",
+   "last_batch_created": "2026-11-24T17:24:46"
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H7",
+   "stage": "middle stage",
+   "model_requested": "claude-sonnet-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 8351,
+   "failed_attempts": 5,
+   "direct_calls": 4,
+   "models_returned": [
+    "claude-sonnet-5-5"
+   ],
+   "input_tokens": 10531066,
+   "output_tokens": 162813,
+   "usd": 11.5573,
+   "batches": 2,
+   "first_batch_created": "2026-11-26T12:30:51",
+   "last_batch_created": "2026-11-26T12:30:54",
+   "usd_answered_in_batches": 11.0939
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H9",
+   "stage": "oracle, second family",
+   "model_requested": "gpt-6.2-sol",
+   "api": "OpenAI Batch API, Chat Completions",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "gpt-6.2-sol"
+   ],
+   "input_tokens": 6078142,
+   "output_tokens": 100224,
+   "usd": 6.5793,
+   "batches": 7,
+   "first_batch_created": "2026-11-26T15:48:21",
+   "last_batch_created": "2026-11-26T16:14:22",
+   "batches_failed_and_resent": 1
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H11",
+   "stage": "proxy, second family",
+   "model_requested": "gpt-6-luna",
+   "api": "OpenAI Batch API, Chat Completions",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "gpt-6-luna"
+   ],
+   "input_tokens": 6119902,
+   "output_tokens": 536532,
+   "cached_input_tokens": 31540,
+   "usd": 0.4387,
+   "batches": 1,
+   "first_batch_created": "2026-11-27T15:23:51",
+   "last_batch_created": "2026-11-27T15:23:51"
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H12",
+   "stage": "proxy, reasoning effort low",
+   "model_requested": "gpt-5-nano",
+   "api": "OpenAI Batch API, Chat Completions",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "gpt-5-nano-2025-08-07"
+   ],
+   "input_tokens": 6119902,
+   "output_tokens": 1206498,
+   "cached_input_tokens": 135936,
+   "usd": 0.3912,
+   "batches": 1,
+   "first_batch_created": "2026-11-29T10:34:46",
+   "last_batch_created": "2026-11-29T10:34:46"
+  },
+  {
+   "workload": "W2",
+   "hypotheses": "H12",
+   "stage": "proxy, reasoning effort minimal",
+   "model_requested": "gpt-5-nano",
+   "api": "OpenAI Batch API, Chat Completions",
+   "calls_answered": 8352,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "gpt-5-nano-2025-08-07"
+   ],
+   "input_tokens": 6119902,
+   "output_tokens": 167035,
+   "cached_input_tokens": 618752,
+   "usd": 0.1725,
+   "batches": 1,
+   "first_batch_created": "2026-11-29T10:34:55",
+   "last_batch_created": "2026-11-29T10:34:55"
+  },
+  {
+   "workload": "W4",
+   "hypotheses": "H1, H2, H6",
+   "stage": "oracle",
+   "model_requested": "claude-opus-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 90000,
+   "failed_attempts": 42271,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 42739800,
+   "output_tokens": 1074027,
+   "usd": 96.2199,
+   "batches": 28,
+   "first_batch_created": "2026-11-25T22:02:14",
+   "last_batch_created": "2026-11-25T22:46:07"
+  },
+  {
+   "workload": "W5",
+   "hypotheses": "H10",
+   "stage": "oracle",
+   "model_requested": "claude-opus-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 300,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 112486,
+   "output_tokens": 7144,
+   "usd": 0.2964,
+   "batches": 1,
+   "first_batch_created": "2026-11-27T15:15:57",
+   "last_batch_created": "2026-11-27T15:15:57"
+  },
+  {
+   "workload": "W5",
+   "hypotheses": "H10",
+   "stage": "proxy",
+   "model_requested": "claude-haiku-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 300,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-haiku-5-5"
+   ],
+   "input_tokens": 117886,
+   "output_tokens": 4523,
+   "usd": 0.007,
+   "batches": 1,
+   "first_batch_created": "2026-11-27T15:15:57",
+   "last_batch_created": "2026-11-27T15:15:57"
+  },
+  {
+   "workload": "W6",
+   "hypotheses": "H13",
+   "stage": "oracle",
+   "model_requested": "claude-opus-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 90000,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 43396200,
+   "output_tokens": 1655441,
+   "usd": 103.3468,
+   "batches": 20,
+   "first_batch_created": "2026-11-29T10:31:44-0500",
+   "last_batch_created": "2026-11-29T10:58:24-0500"
+  },
+  {
+   "workload": "W6",
+   "hypotheses": "H13",
+   "stage": "proxy",
+   "model_requested": "claude-haiku-5-5",
+   "api": "Anthropic Message Batches",
+   "calls_answered": 90000,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-haiku-5-5"
+   ],
+   "input_tokens": 45016200,
+   "output_tokens": 1872325,
+   "usd": 2.7189,
+   "batches": 19,
+   "first_batch_created": "2026-11-29T10:31:44-0500",
+   "last_batch_created": "2026-11-29T10:58:04-0500"
+  }
+ ],
+ "pilots": [
+  {
+   "workload": "W2",
+   "what": "pilot on 300 conversations, before commit 723f7b3",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "calls_answered": 1200,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 1551724,
+   "output_tokens": 45521,
+   "usd": 1.8951,
+   "batches": 2,
+   "first_batch_created": "2026-11-24T16:58:55",
+   "last_batch_created": "2026-11-24T16:59:02"
+  },
+  {
+   "workload": "W4",
+   "what": "pilot on 1000 pairs, before commit 0823004",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "calls_answered": 1000,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 476737,
+   "output_tokens": 12113,
+   "usd": 1.0746,
+   "batches": 1,
+   "first_batch_created": "2026-11-25T22:02:14",
+   "last_batch_created": "2026-11-25T22:02:14"
+  },
+  {
+   "workload": "W6",
+   "what": "pilot on 1000 pairs, before the amendment's commit",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "calls_answered": 2000,
+   "failed_attempts": 0,
+   "direct_calls": 0,
+   "models_returned": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 983646,
+   "output_tokens": 36224,
+   "usd": 1.1674,
+   "batches": 1,
+   "first_batch_created": "2026-11-29T10:31:44-0500",
+   "last_batch_created": "2026-11-29T10:31:44-0500"
+  }
+ ],
+ "other_calls": [
+  {
+   "workload": "W2",
+   "what": "H9 cost pilot (direct calls)",
+   "models": [
+    "gpt-5.5-2026-04-23",
+    "gpt-6.1-sol",
+    "gpt-6.2-sol"
+   ],
+   "calls": 60,
+   "usd": 0.1718
+  },
+  {
+   "workload": "W2",
+   "what": "H11 smoke test (direct calls)",
+   "models": [
+    "gpt-5-nano-2025-08-07",
+    "gpt-6-luna",
+    "gpt-6.2-sol"
+   ],
+   "calls": 30,
+   "usd": 0.0179
+  },
+  {
+   "workload": "W2",
+   "what": "H12 smoke test, effort minimal (direct calls)",
+   "models": [
+    "gpt-5-nano-2025-08-07"
+   ],
+   "calls": 5,
+   "usd": 0.0002
+  },
+  {
+   "workload": "W5",
+   "what": "smoke test (direct calls)",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "calls": 10,
+   "usd": 0.0102
+  },
+  {
+   "workload": "W6",
+   "what": "smoke test (direct calls)",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "calls": 4,
+   "usd": 0.0067
+  }
+ ],
+ "amendments": [
+  {
+   "hypotheses": "H10",
+   "file": "amendments/2026-11-27_W5.md",
+   "sha256": "ba9533cc393953a16d38fa7db715201e85a569934cea12e5b885fe2075b2bb32",
+   "sealed": "2026-11-27T15:14:43-0500",
+   "first_call": "2026-11-27T15:15:09"
+  },
+  {
+   "hypotheses": "H12",
+   "file": "amendments/2026-11-29_weak_proxy.md",
+   "sha256": "2986cc934eeeb5c46b9d0cabfcf83ee3b545c620d297205f2904249b74c06273",
+   "sealed": "2026-11-29T10:24:37-0500",
+   "committed": "2026-11-29T10:33:51-05:00",
+   "checked_before_pass": "2026-11-29T10:34:19-0500"
+  },
+  {
+   "hypotheses": "H13",
+   "file": "amendments/2026-11-29_W6.md",
+   "sha256": "d602e0cc5259314fef5291d38c4c2c647f618f175b9008eca81d7d6539114d01",
+   "sealed": "2026-11-29T10:55:02-0500",
+   "committed": "2026-11-29T10:56:34-05:00",
+   "checked_before_pass": "2026-11-29T10:56:58-0500"
+  }
+ ],
+ "total_usd": 272.47
+}

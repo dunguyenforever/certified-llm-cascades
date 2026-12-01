@@ -1,0 +1,19 @@
+workload,n_cal,method,runs,violation_rate,viol_se,wilson_lo,wilson_hi,mean_cost_ratio,sd_cost_ratio,oracle_fallback
+W2 CGA-WIKI two filters (all_gptref),400,B4 even split,400,0.0,0.0,0.0,0.0095,1.12,0.0,1.0
+W2 CGA-WIKI two filters (all_gptref),400,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all_gptref),400,B2 fixed,400,0.0,0.0,0.0,0.0095,0.4116,0.0,0.0
+W2 CGA-WIKI two filters (all_gptref),400,B7 grid LTT,400,0.0,0.0,0.0,0.0095,1.12,0.0,1.0
+W2 CGA-WIKI two filters (all_gptref),400,B6 posterior,400,0.0075,0.0043,0.0026,0.0218,0.3641,0.0189,0.0
+W2 CGA-WIKI two filters (all_gptref),400,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.7661,0.3234,0.4475
+W2 CGA-WIKI two filters (all_gptref),800,B4 even split,400,0.0,0.0,0.0,0.0095,0.9685,0.1451,0.1775
+W2 CGA-WIKI two filters (all_gptref),800,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all_gptref),800,B2 fixed,400,0.0,0.0,0.0,0.0095,0.4116,0.0,0.0
+W2 CGA-WIKI two filters (all_gptref),800,B6 posterior,400,0.0175,0.0066,0.0085,0.0357,0.4739,0.0159,0.0
+W2 CGA-WIKI two filters (all_gptref),800,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.5689,0.0341,0.0
+W2 CGA-WIKI two filters (all_gptref),800,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.5542,0.1006,0.015
+W2 CGA-WIKI two filters (all_gptref),1600,B1 oracle,400,0.0,0.0,0.0,0.0095,1.0,0.0,1.0
+W2 CGA-WIKI two filters (all_gptref),1600,B2 fixed,400,0.0,0.0,0.0,0.0095,0.4116,0.0,0.0
+W2 CGA-WIKI two filters (all_gptref),1600,B6 posterior,400,0.015,0.0061,0.0069,0.0323,0.7083,0.0112,0.0
+W2 CGA-WIKI two filters (all_gptref),1600,B7 grid LTT,400,0.0,0.0,0.0,0.0095,0.7528,0.0105,0.0
+W2 CGA-WIKI two filters (all_gptref),1600,PlanCert frontier K=8,400,0.0,0.0,0.0,0.0095,0.753,0.0207,0.0
+W2 CGA-WIKI two filters (all_gptref),1600,B4 even split,400,0.0,0.0,0.0,0.0095,0.86,0.034,0.0

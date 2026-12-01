@@ -32,19 +32,40 @@ def fmt_f(x):
     return "0" if x == 0 else ("1.00" if x == 1 else rnd(x, 2))
 
 
+def tex_int(n):
+    return f"{int(n):,}".replace(",", "{,}")
+
+
+def wilson_note(get, ns, methods):
+    """Caption sentence: Wilson 95% intervals of the table's violation rates, as stored in the summary CSV."""
+    cells = [get[(m, n)] for m, _ in methods for n in ns]
+    count = lambda r: round(float(r["violation_rate"]) * int(r["runs"]))
+    zero = sorted({rnd(r["wilson_hi"], 4) for r in cells if count(r) == 0})
+    one = sorted({rnd(r["wilson_hi"], 3) for r in cells if count(r) == 1})
+    s = r"Wilson 95\% intervals: upper bound $" + "$, $".join(zero) + r"$ at 0 violations"
+    if one:
+        s += r" and $" + "$, $".join(one) + r"$ at 1"
+    for m, label in methods:
+        if any(count(get[(m, n)]) > 1 for n in ns):
+            s += "; " + label.split()[0] + r", by $n$: " + ", ".join(
+                f"$[{rnd(get[(m, n)]['wilson_lo'], 3)},{rnd(get[(m, n)]['wilson_hi'], 3)}]$" for n in ns)
+    return s + "."
+
+
 def main():
     rows = list(csv.DictReader(open(os.path.join(RES, "W4_join_summary.csv"), encoding="utf8")))
     run = json.load(open(os.path.join(RES, "W4_join_run.json")))
-    N = run["oracle_plan_cost"]
+    N = run["oracle_plan_cost"]          # B1 makes one oracle call per pair, so this is the number of pairs
     ns = sorted({int(r["n_cal"]) for r in rows})
     get = {(r["method"], int(r["n_cal"])): r for r in rows}
     labels = ", ".join(f"${n / N:.2f}$" for n in ns)
     L = [r"\begin{table}[t]", r"\centering\footnotesize\setlength{\tabcolsep}{2.5pt}",
-         r"\caption{W4 (one join over Rotten Tomatoes reviews, $N=90{,}000$ pairs, " + f"{run['grid_size']}"
-         + r" plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=" + str(rows[0]["runs"]) + r"$. Each cell: violation rate / "
-         r"total cost as a fraction of B1 (execution plus labels) / fallback rate to the oracle plan. Labels alone "
-         r"cost " + labels + r"; the cheapest feasible plan in hindsight costs $"
-         + f"{run['hindsight_exec_cost_ratio']:.3f}" + r"$ to execute. With one operator, B4 is a Bonferroni test "
+         r"\caption{W4 (one join over Rotten Tomatoes reviews, $N=" + tex_int(N) + r"$ pairs, " + f"{run['grid_size']}"
+         + r" plans), $\Tr=\Tp=0.9$, $\delta=0.1$, $R=" + str(rows[0]["runs"]) + r"$. Cell: violation rate / "
+         r"total cost (execution plus labels) as a fraction of B1 / oracle-fallback rate. Labels alone "
+         r"cost " + labels + r"; the hindsight-optimal execution costs $"
+         + f"{run['hindsight_exec_cost_ratio']:.3f}" + r"$. " + wilson_note(get, ns, METHODS)
+         + r" With one operator, B4 is a Bonferroni test "
          r"over the same grid as B7, with $\delta$ split between a recall test and a false-accept test. B4 and B6 are "
          r"our reimplementations in the spirit of BARGAIN and Stretto, not their code.}\label{tab:w4}",
          r"\resizebox{\columnwidth}{!}{\begin{tabular}{@{}l" + "c" * len(ns) + r"@{}}", r"\toprule",

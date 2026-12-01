@@ -1,0 +1,13 @@
+[15:05:34] replay results/P4_settings/W2_t50_fine
+merged 4 shards: 6000 raw rows -> results/P4_settings/W2_t50_fine_raw.csv, _summary.csv, _run.json
+[15:09:07] replay results/P4_settings/W4_t50_join
+merged 4 shards: 6000 raw rows -> results/P4_settings/W4_t50_join_raw.csv, _summary.csv, _run.json
+[15:09:24] replay results/P4_settings/W2_t70_fine
+merged 4 shards: 6000 raw rows -> results/P4_settings/W2_t70_fine_raw.csv, _summary.csv, _run.json
+[15:13:04] replay results/P4_settings/W4_t70_join
+merged 4 shards: 6000 raw rows -> results/P4_settings/W4_t70_join_raw.csv, _summary.csv, _run.json
+[15:13:18] replay results/P4_settings/W2_t90_fine
+merged 4 shards: 6000 raw rows -> results/P4_settings/W2_t90_fine_raw.csv, _summary.csv, _run.json
+[15:16:22] replay results/P4_settings/W4_t90_join
+merged 4 shards: 6000 raw rows -> results/P4_settings/W4_t90_join_raw.csv, _summary.csv, _run.json
+[15:16:36] done

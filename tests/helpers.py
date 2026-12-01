@@ -26,7 +26,7 @@ def space_for(U, grid=COARSE):
     return PlanSpace(U, [[grid() for _ in range(p.n_stages)] for p in U.predicates])
 
 
-# Appendix A, Table 8: oracle outputs and proxy decisions (A accept, R reject, O oracle, - not reached)
+# The twelve-unit example of sim/toy_example.py (Appendix A of earlier drafts): oracle outputs and proxy decisions (A accept, R reject, O oracle, - not reached)
 TOY = [  # x, o1, o2, d1, d2
     (1, 1, 1, "A", "A"), (2, 1, 1, "O", "O"), (3, 1, 1, "O", "R"), (4, 1, 0, "A", "A"),
     (5, 1, 1, "R", "-"), (6, 1, 1, "A", "A"), (7, 0, 1, "R", "-"), (8, 0, 0, "O", "-"),

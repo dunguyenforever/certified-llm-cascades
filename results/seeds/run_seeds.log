@@ -1,0 +1,7 @@
+[15:05:24] replay results/seeds/W2_fine_seed20261205
+merged 4 shards: 4800 raw rows -> results/seeds/W2_fine_seed20261205_raw.csv, _summary.csv, _run.json
+[15:30:15] replay results/seeds/W2_fine_seed20261305
+merged 4 shards: 4800 raw rows -> results/seeds/W2_fine_seed20261305_raw.csv, _summary.csv, _run.json
+[15:56:02] replay results/seeds/W4_join_seed20261205
+merged 4 shards: 20400 raw rows -> results/seeds/W4_join_seed20261205_raw.csv, _summary.csv, _run.json
+[16:13:07] all done

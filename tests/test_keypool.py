@@ -3,7 +3,7 @@ import contextlib
 import tempfile
 from pathlib import Path
 
-from plancert.keypool import KeyPool, NoKeysLeft, load_keys, retire_reason
+from plancert.keypool import KeyPool, NoKeysLeft, load_keys, openai_key, retire_reason
 
 
 class FakeErr(Exception):
@@ -30,6 +30,14 @@ def _write(text):
 def test_load_skips_comments_and_placeholders():
     p = _write("# c\n\na = k1\nb = PASTE-KEY-HERE\nk3\n")
     assert load_keys(p) == [("a", "k1"), ("key2", "k3")]
+
+
+def test_openai_line_is_kept_apart():
+    p = _write("a = k1\nOPENAI_API_KEY = sk-test\n")
+    assert load_keys(p) == [("a", "k1")]           # never offered to Anthropic
+    assert openai_key(p) == "sk-test"
+    with raises(NoKeysLeft):
+        openai_key(_write("a = k1\nOPENAI_API_KEY = PASTE-KEY-HERE\n"))
 
 
 def test_only_placeholders_raises():

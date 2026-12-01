@@ -2,7 +2,7 @@
 
 Cell: violation rate / cost ratio, old -> new. Differences come from estimated-cost selection, new data realizations, and Monte Carlo noise (SE of a rate near 0.1 is about 0.015 at 400 reps).
 
-## Table 4 indep
+## tab:simA, indep
 
 | method | n=400 | n=800 | n=1600 |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Cell: violation rate / cost ratio, old -> new. Differences come from estimated-c
 | PlanCert frontier K=8 | 0.000 / 1.00 -> 0.000 / 1.00 | 0.000 / 0.81 -> 0.000 / 0.80 | 0.000 / 0.66 -> 0.000 / 0.67 |
 | PlanCert frontier K=16 | 0.000 / 1.00 -> 0.000 / 1.00 | 0.000 / 0.81 -> 0.000 / 0.80 | 0.003 / 0.66 -> 0.000 / 0.66 |
 
-## Table 4 corr
+## tab:simA, corr
 
 | method | n=400 | n=800 | n=1600 |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Cell: violation rate / cost ratio, old -> new. Differences come from estimated-c
 | PlanCert frontier K=8 | 0.000 / 0.88 -> 0.000 / 0.86 | 0.000 / 0.66 -> 0.000 / 0.65 | 0.000 / 0.57 -> 0.000 / 0.56 |
 | PlanCert frontier K=16 | 0.000 / 0.88 -> 0.000 / 0.86 | 0.000 / 0.66 -> 0.000 / 0.65 | 0.000 / 0.56 -> 0.000 / 0.56 |
 
-## Table 5 fine
+## tab:simAfine (fine grid, indep)
 
 | method | n=400 | n=800 | n=1600 |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Cell: violation rate / cost ratio, old -> new. Differences come from estimated-c
 | PlanCert fixed-seq IUT | 0.000 / 0.88 -> 0.000 / 0.88 | 0.005 / 0.82 -> 0.000 / 0.82 | 0.010 / 0.79 -> 0.010 / 0.79 |
 | PlanCert frontier K=8 | 0.000 / 1.00 -> 0.000 / 1.00 | 0.000 / 0.86 -> 0.000 / 0.83 | 0.000 / 0.68 -> 0.000 / 0.68 |
 
-## Table 6
+## tab:simB
 
 | precision | design | n=20000 | n=80000 | n=160000 |
 |---|---|---|---|---|

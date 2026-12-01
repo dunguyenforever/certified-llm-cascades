@@ -38,20 +38,23 @@ def main():
     jobs = []
     for s in range(a.sims):
         for arm, (stages, grid) in ARMS.items():
-            uni = os.path.join(ROOT, "data", "W6sim", f"s{s}_{arm}")
-            cmd = [py, os.path.join(HERE, "make_synthetic.py"), "pilotfit", uni, "--fit", a.fit, "--stages", stages,
-                   "--seed", str(20261129 + s)] + (["--bootstrap"] if s else [])
-            subprocess.run(cmd, check=True, env=env)
+            # The scripts run from ROOT with paths relative to it, so logs and *_run.json files hold no absolute path.
+            uni = f"data/W6sim/s{s}_{arm}"
+            cmd = [py, os.path.join(HERE, "make_synthetic.py"), "pilotfit", uni, "--fit", os.path.abspath(a.fit),
+                   "--stages", stages, "--seed", str(20261129 + s)] + (["--bootstrap"] if s else [])
+            subprocess.run(cmd, check=True, env=env, cwd=ROOT)
             out = os.path.join(a.out, f"s{s}_{arm}")
+            rel_out = os.path.relpath(os.path.abspath(out), ROOT).replace(os.sep, "/")
             jobs.append((s, arm, out, [py, os.path.join(HERE, "run_replay.py"), uni, "--grid", grid, "--ns", a.ns,
                                        "--R", str(a.R), "--K", "8", "--methods", a.methods,
-                                       "--seed", str(20261105 + s), "--out", out]))
+                                       "--seed", str(20261105 + s), "--out", rel_out]))
     t0 = time.time()
     running, queue = [], list(jobs)
     while queue or running:
         while queue and len(running) < a.jobs:
             s, arm, out, cmd = queue.pop(0)
-            running.append((subprocess.Popen(cmd, env=env, stdout=open(out + ".log", "w"), stderr=subprocess.STDOUT),
+            running.append((subprocess.Popen(cmd, env=env, cwd=ROOT, stdout=open(out + ".log", "w"),
+                                             stderr=subprocess.STDOUT),
                             s, arm, out))
         time.sleep(5)
         for j in list(running):

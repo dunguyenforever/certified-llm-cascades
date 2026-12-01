@@ -1,0 +1,28 @@
+{
+  "args": {
+    "universe": "data/W5",
+    "ns": "1800,7200,14400,28800",
+    "R": 400,
+    "recall": 0.9,
+    "precision": 0.9,
+    "delta": 0.1,
+    "grid": "three,join",
+    "f": 0.3,
+    "eps": 0.02,
+    "K": "8,16",
+    "methods": "B1 oracle;B2 fixed;B4 even split;B6 posterior;B7 grid LTT;PlanCert frontier K=8;PlanCert frontier K=16;PlanCert fixed-seq IUT",
+    "labels": "rows",
+    "h8": false,
+    "importance": false,
+    "seed": 20261105,
+    "shard": null,
+    "log_plans": true,
+    "out": "results/W5/W5_filter_join",
+    "shards": 4
+  },
+  "grid_size": 2448,
+  "hindsight_exec_cost_ratio": 0.08382110010803169,
+  "oracle_plan_cost": 19777.251257978212,
+  "seconds": 3525.6,
+  "seconds_total_cpu": 14081.6
+}

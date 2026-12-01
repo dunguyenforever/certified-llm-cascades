@@ -1,13 +1,16 @@
 """Sim A: two semantic filters in sequence, plan-level recall and precision against the oracle plan.
 SYNTHETIC scores. Usage: python3 simA_pipeline.py SCENARIO NRUNS   (SCENARIO in indep, corr)
-Seed: 20261105 + scenario offset. Writes results_simA_<scenario>.csv and log."""
+Seed: 20261105 + scenario offset. Writes results_simA_<scenario>.csv and log.
+Original prototype, kept for provenance: every number in the paper comes from the plancert package
+(scripts/paper_sim_tables.sh); this script selects plans by their true cost (see the README)."""
 import sys, os, time, numpy as np, csv, itertools
 from scipy.stats import beta as bd
 from lib import bet_lower_reject
 
 scenario = sys.argv[1]; NRUNS = int(sys.argv[2])
 SEED = int(os.environ.get('SEED_OFFSET', 0)) + 20261105 + (0 if scenario == 'indep' else 1000)
-FRAC = float(os.environ.get('FRAC', 0.5)); MARGIN = float(os.environ.get('MARGIN', 0.0)); NS = [int(v) for v in os.environ.get('NS', '400,800,1600').split(',')]
+# Defaults set to the paper's f = 0.3 and eps = 0.02 on Nov 27, 2026 (they were FRAC = 0.5 and MARGIN = 0.0).
+FRAC = float(os.environ.get('FRAC', 0.3)); MARGIN = float(os.environ.get('MARGIN', 0.02)); NS = [int(v) for v in os.environ.get('NS', '400,800,1600').split(',')]
 ONLY = os.environ.get('ONLY')
 N = 100000; TR = 0.90; TP = 0.90; DELTA = 0.10
 rng = np.random.default_rng(SEED)

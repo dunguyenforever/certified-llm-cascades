@@ -1,0 +1,24 @@
+{
+  "universe": "data/W2",
+  "predicate": "personal_attack",
+  "grid": "fine",
+  "grid_size": 170,
+  "ns": [
+    400,
+    800,
+    1600
+  ],
+  "R": 400,
+  "seed": 20261105,
+  "recall": 0.9,
+  "precision": 0.9,
+  "delta": 0.1,
+  "methods": [
+    "B1 oracle",
+    "B4 even split",
+    "PlanCert frontier K=8"
+  ],
+  "hindsight_exec_cost_ratio": 0.11889998165317865,
+  "oracle_plan_cost": 4176.0,
+  "seconds": 95.8
+}
