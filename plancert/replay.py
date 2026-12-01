@@ -1,4 +1,4 @@
-"""Replay protocol (Sections 7.5 and 7.6).
+"""Replay protocol (Section 7.3).
 
 The universe cache gives exact population recall, precision and cost for any plan, so a repetition only draws a
 fresh calibration sample and runs each method on it: no model calls. Methods share the sampled units within a

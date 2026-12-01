@@ -1,5 +1,5 @@
 """Cached universe: one realization of the oracle outputs plus every proxy-stage score (Section 3 and the
-replay protocol of Section 7.6). Everything downstream is computed from this cache with no model calls.
+replay protocol of Section 7.3). Everything downstream is computed from this cache with no model calls.
 
 On disk a universe is a directory with
     meta.json      name, N, predicate names, stage costs, oracle costs, free-form notes

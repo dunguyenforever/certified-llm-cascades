@@ -92,7 +92,7 @@ def propose_frontier(space: PlanSpace, idxA, w_ht, N_scale, t: Targets, K: int, 
 
 
 def propose_path(space: PlanSpace, idxA, w_ht, N_scale, t: Targets, eps: float, max_steps: int = 10_000) -> List[Plan]:
-    """Coordinate moves (Section 5.3): start at the oracle plan, repeatedly take the single-threshold move with the
+    """Coordinate moves (Section 5): start at the oracle plan, repeatedly take the single-threshold move with the
     best estimated cost saving per unit of slack spent, while plug-in targets still clear eps. Never enumerates
     the grid, so it works for multi-stage cascades with huge grids. Returned conservative first."""
     cur = space.oracle_plan

@@ -1,4 +1,4 @@
-"""Cascade configurations and plan evaluation (Sections 3 and 4.7).
+"""Cascade configurations and plan evaluation (Sections 3 and 4.4).
 
 A predicate j with S_j proxy stages has one StageGrid per stage. A stage configuration is a pair (a, b) with
 a <= b: a unit reaching the stage is rejected if s < a, accepted if s >= b, otherwise passed on. A stage with
@@ -141,7 +141,7 @@ class PlanSpace:
 
     def grid_stats(self, idx: np.ndarray, w: Optional[np.ndarray] = None, max_elems: int = 40_000_000
                    ) -> Dict[str, np.ndarray]:
-        """Weighted sums over units for every plan in the grid (Section 4.7), as arrays of shape self.shape:
+        """Weighted sums over units for every plan in the grid (Section 4.4), as arrays of shape self.shape:
         tp = sum w 1[x in Y*] 1[x in Yhat], kept = sum w 1[x in Yhat], cost = sum w cost(x); plus pos = sum w 1[x in Y*]."""
         idx = np.asarray(idx)
         w = np.ones(len(idx)) if w is None else np.asarray(w, float)

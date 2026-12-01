@@ -100,7 +100,7 @@ def reject(Z: np.ndarray, zmin: float, zmax: float, alpha, test: str = "betting"
 
 
 class BettingTest:
-    """Streaming form of betting_reject for anytime labeling (Section 4.6): feed one row of Z at a time.
+    """Streaming form of betting_reject for anytime labeling (Section 4.4): feed one row of Z at a time.
     `rejected` latches once the wealth has reached 1/alpha."""
 
     def __init__(self, K: int, zmin: float, alpha, c: float = 0.5):

@@ -1,4 +1,4 @@
-"""Baselines B1-B7 (Section 7.3). All are our constructions in the spirit of the cited methods, not their code,
+"""Baselines B1-B7 (Section 7.2). All are our constructions in the spirit of the cited methods, not their code,
 unless a released implementation is plugged in later. Each takes (space, idx, targets, q) and returns a
 PlanCertResult so that the replay harness treats every method the same way.
 """

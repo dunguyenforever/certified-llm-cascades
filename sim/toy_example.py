@@ -1,4 +1,4 @@
-"""Hand-checkable twelve-unit toy plan, cited in Section 4.1 of the paper (Appendix A of earlier drafts). Pure bookkeeping, no randomness."""
+"""Hand-checkable twelve-unit toy plan (Appendix A of earlier drafts; the submitted paper no longer contains it). Pure bookkeeping, no randomness."""
 o1 = [1,1,1,1,1,1,0,0,0,0,1,0]; o2 = [1,1,1,0,1,1,1,0,0,1,1,0]
 d1 = ['A','O','O','A','R','A','R','O','A','R','O','R']      # proxy decision at predicate 1
 d2 = {1:'A',2:'O',3:'R',4:'A',6:'A',9:'A',11:'O'}           # decision at predicate 2, only for units that reach it

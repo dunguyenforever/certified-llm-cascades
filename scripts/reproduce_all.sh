@@ -103,7 +103,7 @@ real() {
     --labels all --h8 --log-plans --methods "$W5M"
   replay results/W6/W6_3s_join_three W6_3s --ns 1800,7200,14400 --R 400 --seed 20261105 --grid join+three --K 8,16 \
     --labels all --h8 --log-plans --methods "$W5M"
-  # exploratory: other seeds (Section 7, "Exploratory: other seeds")
+  # exploratory: other seeds (Section 7.5, "Ablations")
   for s in 20261205 20261305; do
     replay results/seeds/W2_fine_seed$s W2 --ns 400,800,1600 --R 400 --seed $s --grid fine --K 8 --methods "$SEEDM"
   done
@@ -156,7 +156,7 @@ tables() {
   log "tables written to results/tables/ (tab:example to results/example/)"
 }
 
-gstar() {   # g* check and the split of the gap to the hindsight optimum (Section 4.7); minutes, not seconds
+gstar() {   # g* check and the split of the gap to the hindsight optimum (Section 4.5); minutes, not seconds
   log "g* check and hindsight gap"
   $PY scripts/check_gstar.py > results/gstar_check.log 2>&1
   mkdir -p results/hindsight_gap

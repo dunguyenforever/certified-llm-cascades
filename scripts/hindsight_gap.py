@@ -1,11 +1,11 @@
-"""Where the gap between PlanCert and the hindsight optimum comes from (red TO-DO item on Table tab:simA).
+"""Where the gap between PlanCert and the hindsight optimum comes from (Section 4.5 and Table tab:simA).
 
 For each stored run (setup A coarse and fine, setup B, W2, W4) and each calibration size n, four execution costs on
 the whole universe, each as a fraction of the always-oracle plan B1, are compared with PlanCert frontier K=8:
 
   hindsight    cheapest plan with recall >= tau_R and precision >= tau_P (Table tab:simA's last row).
   floor        cheapest plan with precision >= tau_P whose recall margin g = Rec - tau_R satisfies the lower bound
-               of the proposition (main6 Section 4.7):  n pi g^2 >= kl(1/2, delta) tau_R (tau_R + g) (1 - tau_R) (1 - q0),
+               of Proposition 4.5 (Section 4.5):  n pi g^2 >= kl(1/2, delta) tau_R (tau_R + g) (1 - tau_R) (1 - q0),
                q0 = tp (1 - tau_R) / (tau_R |R|), with |R| the units the plan's proxy stages reject. Plans with
                q0 >= 1 cannot be pushed below tau_R by relabeling R, so the bound does not constrain them.
                No valid procedure can certify, with probability at least 1/2, every plan below this margin.
