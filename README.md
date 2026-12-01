@@ -69,7 +69,7 @@ It builds each real universe from its export in `workloads/`, reruns every repla
 
 The BARGAIN comparison (`bargain`, and its summary in `tables`) needs BARGAIN's released library at commit `3502b1a`, cloned from github.com/ucbepic/BARGAIN into `../external/BARGAIN-3502b1a` or pointed to by `BARGAIN_ROOT`, and the package tqdm, which the library imports (`pip install -e .[bargain]`). Without the library both are skipped and `results/bargain/` keeps the stored runs and summary.
 
-To see what a rerun changed, use `git status` and `git diff`: `.gitattributes` makes Git compare text files without regard to line endings, which differ between the operating system that wrote the stored outputs (Windows) and yours.
+To see what a rerun changed, use `git diff --stat`: `.gitattributes` makes Git compare text files without regard to line endings, which differ between the operating system that wrote the stored outputs (Windows) and yours. On Windows, `git status` can still list rebuilt files whose only change is their line endings; `git diff --stat` shows none of them, and `git add -A` clears them.
 
 The steps one at a time: simulations (synthetic data, CPU only; 8 parallel jobs, about 30 minutes), then the tables:
 ```
